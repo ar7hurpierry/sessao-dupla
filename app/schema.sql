@@ -145,3 +145,18 @@ begin
 end $$;
 revoke all on function public.delete_account() from public, anon;
 grant execute on function public.delete_account() to authenticated;
+
+-- mantém o projeto gratuito em uso: seis vezes por dia o próprio banco chama a API do site, que faz uma leitura mínima
+-- (em outro projeto, troque o endereço e a chave pública)
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+create or replace function public.vivo() returns boolean
+language sql stable security definer set search_path='' as
+$$ select exists(select 1 from public.lists) $$;
+revoke all on function public.vivo() from public;
+grant execute on function public.vivo() to anon;
+select cron.schedule('sessao-dupla-vivo','17 */4 * * *',$c$
+  select net.http_post(url:='https://xlnrbfejidppmajwkmji.supabase.co/rest/v1/rpc/vivo',
+    headers:='{"Content-Type":"application/json","apikey":"sb_publishable_YnnV5NrIzasECWqbn_GtaQ_cSJGyrQU"}'::jsonb, body:='{}'::jsonb);
+$c$);
+select cron.schedule('sessao-dupla-limpa','41 5 * * 0',$c$ delete from cron.job_run_details where end_time < now() - interval '30 days' $c$);

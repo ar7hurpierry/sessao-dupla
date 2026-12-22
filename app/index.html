@@ -573,7 +573,7 @@ window.tmdb=(()=>{const K='0d9878c4d26ad4fceecc0ed43383d0ae',A='https://api.them
  async function pega(id,m){const me=D;let d;try{d=await get(`/${m}/${id}`,'&append_to_response=watch/providers')}catch{toast('Não consegui buscar esse título. Tente de novo.');return}if(D!==me)return;
   const nome=d.title||d.name,g=(d.genres||[]).map(x=>x.name),ani=(d.genres||[]).some(x=>x.id===16),ps=onde(d);
   me.t=nome;me.tq=nome;me.tid=m+':'+id;me.y=(d.release_date||d.first_air_date||'').slice(0,4);me.k=ani?'animacao':m==='tv'?'serie':'filme';
-  for(const x of g.flatMap(canon))if(!me.gs.includes(x))me.gs.push(x);for(const x of ps)if(!me.s.includes(x))me.s.push(x);
+  for(const x of g.flatMap(canon))if(!me.gs.includes(x))me.gs.push(x);for(const x of ps)if(!me.s.includes(x))me.s.push(x);me.sa=ps;me.tr=Date.now();
   if(d.poster_path){me.img=me.src=`${I}w500${d.poster_path}`;me.loc='';me.cp=null;me.job=null;try{const i=await load(me.img);me.tc=vivid(tiny(i))}catch{me.tc=''}}
   if(D!==me)return;const ct=document.querySelector('#sf .ct');if(ct){ct.innerHTML=formHTML();form()}bump();toast(ps.length?'Preenchido, com onde assistir.':'Preenchido. Confira onde assistir.')}
  function liga(){const b=box();if(!b)return;b.onclick=e=>{const x=e.target.closest('button[data-id]');if(x)pega(x.dataset.id,x.dataset.m)}}
@@ -624,7 +624,7 @@ let sending=false;async function send(){if(sending)return;const t=D.t.trim(),u=u
  if(u===null){$('fe').textContent='Esse link não parece certo. Copie de novo do navegador.';$('fu').focus();return}
  if(!D.id){const x=[...items.values()].find(x=>flat(x.t)===flat(t)&&x.k===D.k&&(x.y||'')===D.y.trim());if(x&&!D.dup){D.dup=1;toast('Esse já está na lista. Toque de novo para adicionar assim mesmo.');return}}
  sending=true;const z=$('fz'),lbl=z.textContent;z.textContent='Salvando';const me=D;if(me.job&&!await me.job){sending=false;if(z.isConnected)z.textContent=lbl;return}
- const o={t,k:me.k,y:me.y.trim(),g:me.gs.join(', '),gs:me.gs,s:me.s,u:u||'',ep:me.ep.trim(),w:me.w||'',a:me.a,img:me.img||'',src:me.src||'',cp:me.cp||null,tc:me.tc||'',tid:me.tid&&t===me.tq?me.tid:''},id=me.id;
+ const o={t,k:me.k,y:me.y.trim(),g:me.gs.join(', '),gs:me.gs,s:me.s,u:u||'',ep:me.ep.trim(),w:me.w||'',a:me.a,img:me.img||'',src:me.src||'',cp:me.cp||null,tc:me.tc||'',tid:me.tid&&t===me.tq?me.tid:'',...(me.sa?{sa:me.sa,tr:me.tr||0}:{})},id=me.id;
  if(id){const ok=await patch(id,o);sending=false;if(!ok){if(z.isConnected)z.textContent=lbl;return}const was=items.get(id);items.set(id,{...was,...o});me.ok=1;tidy([...(me.ups||[]),...(me.was||[])],[o.img,o.src]);draw();sync(was);closeCard();return}
  hold=true;const ref=db?.collection('titles').doc(),full={...o,by:uid||'',at:Date.now(),r:{}},ok=await save(()=>ref.set(full));sending=false;hold=false;if(!ok){if(z.isConnected)z.textContent=lbl;draw();return}
  V.tab=o.w?'v':'q';V.q='';$('q').value='';if(!pass({...full,id:ref.id},F(),V.tab))wipe();keep();
@@ -835,7 +835,7 @@ const ideias=window.ideias=(()=>{
  async function sai(x){if(!still.matches){x.style.pointerEvents='none';await x.animate({opacity:[1,0],transform:['none','translateX(-18px)']},{duration:200,easing:IN,fill:'forwards'}).finished.catch(()=>{})}
   const p=x.parentNode;if(!p)return;const D=[...p.querySelectorAll('.rk')].filter(y=>y.offsetTop>x.offsetTop),h=x.getBoundingClientRect().height;x.remove();D.slice(0,4).forEach(y=>y.animate({transform:[`translateY(${h}px)`,'none']},{duration:ms(380),easing:CARD}));if(!p.querySelector('.rk')&&C.r)pinta(C.r,true)}
  async function poe(k,x){let f=C.f[k];const b=x.querySelector('[data-q]');if(b.disabled)return;b.disabled=true;b.textContent='Salvando';if(f.lv)f=await Promise.race([ficha(k).catch(()=>f),pausa(2500).then(()=>f)]);const img='https://image.tmdb.org/t/p/w500'+f.p;let tc='';try{tc=vivid(tiny(await load(img)))}catch{}
-  const gs=[...new Set(f.g.flatMap(canon))],ref=db?.collection('titles').doc(),o={t:f.t,k:KD(k),y:f.y,g:gs.join(', '),gs,s:f.s,u:'',ep:'',w:'',a:Math.floor(Math.random()*9000),img,src:img,cp:null,tc,tid:k,by:uid||'',at:Date.now(),r:{}};
+  const gs=[...new Set(f.g.flatMap(canon))],ref=db?.collection('titles').doc(),o={t:f.t,k:KD(k),y:f.y,g:gs.join(', '),gs,s:f.s,u:'',ep:'',w:'',a:Math.floor(Math.random()*9000),img,src:img,cp:null,tc,tid:k,sa:f.s,tr:Date.now(),by:uid||'',at:Date.now(),r:{}};
   if(!await save(()=>ref.set(o))){b.disabled=false;b.textContent='Queremos ver';return}
   toast(f.t+' entrou em Queremos ver.');sai(x)}
  async function nao(k,x){const f=C.f[k];if(!who(uid)){toast('Diga seu nome primeiro, no círculo do topo.');return}if(!await save(()=>db.doc('people/'+uid).update({nx:{[k]:1}})))return;
@@ -852,7 +852,20 @@ const ideias=window.ideias=(()=>{
   pre=new AbortController();try{await monta(pre.signal,r=>{for(const x of livres(r.L).slice(0,3)){const i=new Image;i.src='https://image.tmdb.org/t/p/w185'+C.f[x.k].p}},true)}catch{}}
  function abre(btn){if(hold)return;pre?.abort();pag=[];vistos.clear();abertos.clear();if(!openCard(btn,'rc','Para vocês','<div id="rcc" data-i></div>',()=>{const c=$('rcc');c.onclick=e=>{const j=e.target.closest('[data-j]');if(j){const id=j.dataset.j;closeCard().then(()=>openView(id));return}
    const x=e.target.closest('.rk'),k=x?.dataset.k;if(!k)return;if(e.target.closest('[data-q]'))poe(k,x);else if(e.target.closest('[data-n]'))nao(k,x);else{const o=e.target.closest('[data-o]');if(o){const a=!abertos.has(k);a?abertos.add(k):abertos.delete(k);o.textContent=a?'Fechar sinopse':'Sinopse';o.setAttribute('aria-expanded',a);x.querySelector('.so1').hidden=!a}}};carrega()},()=>{ctl?.abort();ctl=null}))return}
- const api={abre,adianta,ms:0};return api})();
+ /* Renovação dos dados do TMDB: ao abrir o site, relê até 10 títulos que não são conferidos há mais de 30 dias.
+    O streaming acompanha o que mudou, mas o que a pessoa marcou ou tirou à mão continua como ela deixou. */
+ let renovando=false;async function renova(){if(renovando||!ready||ro||document.hidden)return;renovando=true;let n=0;
+  const velhos=[...items.values()].filter(d=>Date.now()-(d.tr||d.at||0)>NF*HOJE).sort((a,b)=>(a.tr||a.at||0)-(b.tr||b.at||0));
+  try{for(const d of velhos){if(n>=10)break;const id=await codigo(d).catch(()=>null);if(!id)continue;n++;
+   const f=await tmdb.pede('/'+id.replace(':','/'),'&append_to_response=watch/providers').catch(()=>null);if(!f)continue;
+   // não atropela quem está editando ou acabou de mudar este título
+   while(D||hold)await pausa(1500);const a=items.get(d.id);if(!a)continue;
+   const novo=tmdb.onde(f),s=sv(a),auto=Array.isArray(a.sa)?a.sa:s.filter(k=>novo.includes(k)),fim=[...s.filter(k=>novo.includes(k)||!auto.includes(k)),...novo.filter(k=>!s.includes(k)&&!auto.includes(k))],o={tid:id,sa:novo,tr:Date.now()};
+   if(js(fim)!==js(s))o.s=fim;if(!a.y)o.y=(f.release_date||f.first_air_date||'').slice(0,4);
+   // pôster oficial que saiu do ar é trocado pelo atual; recorte e imagem colada ficam como estão
+   if(f.poster_path&&a.img===a.src&&/^https:\/\/image\.tmdb\.org\//.test(a.img||'')&&!a.img.endsWith(f.poster_path)&&!await load(a.img).then(()=>1,()=>0)&&navigator.onLine)o.img=o.src='https://image.tmdb.org/t/p/w500'+f.poster_path;
+   if(!await patch(d.id,o))break;await pausa(250)}}finally{guarda();renovando=false}}
+ const api={abre,adianta,renova,ms:0};return api})();
 $('pvc').onclick=e=>ideias.abre(e.currentTarget);
 
 /* ---- pessoas ---- */
@@ -899,7 +912,7 @@ async function start(s){
  db=dbx;as=ax;uid=await us?.id?.().catch(()=>null)??null;const cw=await us?.can?.('data.write').catch(()=>null);ro=cw===false;
  // convidado de fora pode editar e mesmo assim não ter id: aí vale o que este aparelho guardou
  const link=cw==null&&!(await us?.canEdit?.().catch(()=>false));let mine=null;try{mine=localStorage.sdEu||null}catch{}if(!/^g_[a-z0-9]{8,}$/.test(mine||''))mine=null;
- let g1=false,g2=false;const go=()=>{if(!(g1&&g2)||ready)return;ready=true;if(mine&&!who(uid))uid=mine;if(!uid)uid='g_'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');clearTimeout(slow);setTimeout(()=>ideias.adianta(),2500);say(link&&!who(uid)?VER:ro?'Você está com acesso só de leitura. Peça para mudarem seu acesso para Editor e você poderá adicionar e dar notas.':'');faces();draw(true);
+ let g1=false,g2=false;const go=()=>{if(!(g1&&g2)||ready)return;ready=true;if(mine&&!who(uid))uid=mine;if(!uid)uid='g_'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');clearTimeout(slow);setTimeout(()=>ideias.adianta(),2500);setTimeout(()=>ideias.renova(),9000);say(link&&!who(uid)?VER:ro?'Você está com acesso só de leitura. Peça para mudarem seu acesso para Editor e você poderá adicionar e dar notas.':'');faces();draw(true);
   if(s?.D)openForm(null,s.D,$('add'));else if(!ro&&!link&&!who(uid)&&!asked){asked=true;ask()}};
  const bad=()=>{clearTimeout(slow);say('A conexão com a lista caiu. Feche e abra a página para continuar.')};
  db.collection('titles').onSnapshot(q=>{const was=items.get(O.id),old=items;let ch=q.docs.length!==old.size;items=new Map(q.docs.map(x=>{const d=norm(x,old.get(x.id));if(d!==old.get(x.id))ch=true;return[x.id,d]}));

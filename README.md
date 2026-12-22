@@ -46,6 +46,7 @@ A pasta [`app`](app/) é a versão de uso real, que qualquer casal pode usar. É
 
 - **Contas e listas de duas pessoas.** Quem cria a lista recebe um link de convite; a segunda pessoa entra por ele e a lista se fecha. As regras de acesso ficam no próprio banco (Row Level Security), então cada casal só lê e escreve a própria lista, mesmo que alguém use a chave pública do site.
 - **Perfil** com nome, cor e foto ajustável (arrastar, pinça ou barra), ou só a inicial. A foto é reduzida no aparelho e só quem está na lista a vê.
+- **Manutenção automática.** O streaming e os dados de cada título são conferidos no TMDB a cada 30 dias, sem desfazer o que foi marcado à mão, e um agendamento no banco (`pg_cron` + `pg_net`) mantém o projeto gratuito em uso.
 - **Privacidade.** [Aviso claro](https://ar7hurpierry.github.io/sessao-dupla/app/privacidade.html) do que é guardado e botão para apagar a própria conta. Quem fica na lista mantém os títulos.
 - **Recuperação de senha** por link no e-mail. O envio padrão do Supabase só atende a equipe do projeto; para outras pessoas, configure um SMTP próprio e a Site URL em Authentication.
 - **Tempo real.** As mudanças chegam pelo Supabase Realtime, e a nota de cada pessoa é gravada por uma função no banco que junta os campos, sem apagar a do outro.
