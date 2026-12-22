@@ -105,6 +105,7 @@ nav{position:relative;left:auto;bottom:auto;width:324px;height:52px;box-shadow:n
 </style>
 <p id="note" role="status" hidden></p>
 <main id="main"><div id="grid"></div><table id="sheet" hidden></table><div id="empty" hidden></div></main>
+<p class="cr">Pôsteres e dados de títulos: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Este app usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
 </div>
 
 <style>
@@ -181,6 +182,14 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 #gate .sw{text-align:center;font-size:15px}#gate .sw button{text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:500}
 #gate .cp{display:flex;gap:8px}#gate .cp input{flex:1;font-size:14px}
 </style>
+<style>
+.tm{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:-6px -2px 0;padding:2px}.tm::-webkit-scrollbar{display:none}
+.tm button{flex:none;width:104px;display:grid;gap:5px;text-align:left;font-size:13px;line-height:1.25;border-radius:8px;padding:0}
+.tm img,.tm i{width:104px;aspect-ratio:2/3;border-radius:7px;object-fit:cover;background:var(--soft);display:block;transition:transform .35s var(--pop)}
+.tm button:hover img{transform:translateY(-3px)}.tm b{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tm span{color:var(--mut)}
+.tm .q{font-size:14px;color:var(--mut);padding:6px 2px}
+.cr{font-size:13px;color:var(--mut);text-align:center;padding:28px 0 8px;max-width:60ch;margin:auto}.cr a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style>
 <div id="gate" hidden><div class="gc" id="gx"></div></div>
 <dialog id="conv"><div class="dv"><h2>Convide a outra pessoa</h2><p style="color:var(--mut);font-size:15px">Mande este link. Ela cria a conta dela e entra direto nesta lista. Cada lista é só de duas pessoas.</p><input class="f" id="cl1" readonly aria-label="Link do convite"><div class="row"><button class="b k" id="cc">Copiar link</button><a class="b" id="cw" target="_blank" rel="noopener">WhatsApp</a></div><div class="row"><button class="b" id="cfx">Fechar</button><button class="lk" id="sair">Sair da conta</button></div></div></dialog>
 
@@ -224,7 +233,7 @@ const db={collection:c=>({onSnapshot(f){ouv[c].add(f);if(pronto[c])setTimeout(()
 // pôster guardado no próprio título, pequeno para caber com folga no plano gratuito
 const encolher=async b=>{const i=await createImageBitmap(b),c=document.createElement('canvas'),s=Math.min(1,600/i.height,400/i.width);c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.74)};
 const arquivos={upload:async b=>({id:await encolher(b)}),delete:async()=>({deleted:false})};
-window.imagemDemo=id=>/^data:image\/jpeg;base64,/.test(id||'')?id:'';
+window.imagemDemo=id=>/^data:image\/jpeg;base64,/.test(id||'')||/^https:\/\/image\.tmdb\.org\/t\/p\/w\d+\/[\w.-]+$/.test(id||'')?id:'';
 const conta={id:async()=>ME,can:async()=>true,canEdit:async()=>true};
 window.backend={use:async n=>({db,user:conta,assets:arquivos})[n]};
 window.lista={sb,abrir:async(id,me)=>{L=id;ME=me;await carregar();ouvir()},get id(){return L}};
@@ -278,7 +287,7 @@ const LOC=new Map,ar=()=>2/3;
 const pk=d=>d.img||d.loc?'po im':'po';
 function poster(d,fix,now){
  const n=Math.abs(d.a|0),r=fix||ar(d);
- const im=d.loc||LOC.get(d.img)||(/^[\w.~:@+-]+$/.test(d.img||'')?(window.imagemDemo?.(d.img)||'/_blob/'+d.img):'');if(im)return`<img src="${im}" alt="" draggable="false" ${now?'decoding="sync"':'loading="lazy" decoding="async"'}>`;
+ const im=d.loc||LOC.get(d.img)||window.imagemDemo?.(d.img)||(/^[\w.~:@+-]+$/.test(d.img||'')?'/_blob/'+d.img:'');if(im)return`<img src="${im}" alt="" draggable="false" crossorigin="anonymous" ${now?'decoding="sync"':'loading="lazy" decoding="async"'}>`;
  const H=300/r,p=PAL[n%10],f=FONT[Math.floor(R(n,3)*5)],A=ART[Math.floor(R(n,9)*10)],t=(d.t||'').trim();
  const wd=Math.max(3,...t.split(/\s+/).map(w=>w.length)),room=Math.max(22,(H-212)/3),
  sz=Math.min(26,84/(wd*f[1]*1.06),Math.sqrt(84*room/(Math.max(4,t.length)*f[1]))*.86);
@@ -323,7 +332,7 @@ const GEN=['Ação','Comédia','Comédia romântica','Drama','Romance','Suspense
 const flat=s=>fold(s).replace(/[^\p{L}\p{N}+]+/gu,' ').trim();
 const gkey=s=>flat(s).split(' ').map(w=>w.length>3?w.replace(/s$/,''):w).join(' ');
 const GK=new Map(GEN.map(g=>[gkey(g),[g]]));
-for(const[a,...b]of[['acao e aventura','Ação','Aventura'],['romantico','Romance'],['filme de romance','Romance'],['heroi','Super-herói'],['super heroi','Super-herói'],['horror','Terror'],['sci fi','Ficção científica'],['ficcao','Ficção científica'],['thriller','Suspense'],['western','Faroeste'],['k drama','Dorama'],['historia','Histórico'],['animacoes','Animação'],['desenho','Animação'],['desenho animado','Animação'],['comedia de romance','Comédia romântica'],['romcom','Comédia romântica'],['rom com','Comédia romântica'],['nacional','Brasileiro'],['standup','Stand-up']])GK.set(gkey(a),b);
+for(const[a,...b]of[['acao e aventura','Ação','Aventura'],['romantico','Romance'],['filme de romance','Romance'],['heroi','Super-herói'],['super heroi','Super-herói'],['horror','Terror'],['sci fi','Ficção científica'],['ficcao','Ficção científica'],['thriller','Suspense'],['western','Faroeste'],['k drama','Dorama'],['historia','Histórico'],['animacoes','Animação'],['desenho','Animação'],['desenho animado','Animação'],['comedia de romance','Comédia romântica'],['romcom','Comédia romântica'],['rom com','Comédia romântica'],['nacional','Brasileiro'],['standup','Stand-up'],['sci fi fantasy','Ficção científica','Fantasia'],['action adventure','Ação','Aventura'],['war politic','Guerra'],['kid','Infantil'],['reality','Reality show'],['soap','Novela'],['talk','Programa de TV'],['new','Programa de TV'],['cinema tv','Programa de TV'],['thriller','Suspense']])GK.set(gkey(a),b);
 const canonPeek=s=>{s=s.trim().replace(/\s+/g,' ').slice(0,30);const k=gkey(s);return k?GK.get(k)||[s[0].toUpperCase()+s.slice(1)]:[]};
 const canon=s=>{s=String(s).trim().replace(/\s+/g,' ').slice(0,30);const k=gkey(s);if(!k)return[];if(!GK.has(k))GK.set(k,[s[0].toUpperCase()+s.slice(1)]);return GK.get(k)};
 // cada título é um objeto que só muda quando o conteúdo muda: o que dele se calcula fica guardado
@@ -498,6 +507,7 @@ function openForm(d,raw,btn){if(ro)return toast('Este acesso só deixa ver.');if
  if(ok&&!matchMedia('(pointer:coarse)').matches)K.done=()=>{if(!document.activeElement?.closest?.('.ct'))$('ft1')?.focus({preventScroll:true})}}
 const formHTML=()=>`<div class="pl"><div id="pv"></div><div class="pb" data-i><div id="fv" contenteditable="true" inputmode="none" role="textbox" aria-label="Colar imagem do pôster" spellcheck="false" data-p="Colar imagem"></div><button class="b" id="fi">Escolher foto</button><button class="b k" id="fq">Ajustar</button><button class="b" id="fa">Trocar arte</button><button class="b" id="fr">Tirar imagem</button></div><p class="hp" id="fh" data-i></p><input type="file" id="ff" accept="image/*" hidden></div>
  <div class="fs"><label class="l" for="ft1" data-i>Título<input class="f" id="ft1" maxlength="120" autocomplete="off" value="${E(D.t)}" placeholder="Nome do filme, série ou animação"></label>
+ <div id="tm" class="tm" hidden></div>
  <div class="seg" id="fk" role="group" aria-label="Tipo" data-i><i></i>${Object.keys(KIND).map(k=>`<button data-k="${k}" aria-pressed="${D.k===k}">${KIND[k]}</button>`).join('')}</div>
  <div class="l" data-i><span>Onde está disponível</span><div class="ch" id="fc">${Object.keys(ST).map(k=>`<button data-s="${k}" style="--s:${ST[k][1]}" aria-pressed="${D.s.includes(k)}">${ST[k][0]}</button>`).join('')}</div><a class="lk" id="fj" target="_blank" rel="noopener" style="color:var(--mut)">Não sabe onde tem? Procure no JustWatch</a></div>
  <div data-i><label class="l" for="fu">Link direto para assistir<input class="f" id="fu" inputmode="url" autocomplete="off" maxlength="1500" value="${E(D.u)}" placeholder="Cole o link da página do título"></label><p class="er" id="fe" role="alert"></p></div>
@@ -511,7 +521,7 @@ function form(){pv();
  up=()=>{if(!D||!$('fk'))return;$('fj').href=D.t.trim()?JW+encodeURIComponent(D.t.trim()):'https://www.justwatch.com/br';$('fpl').hidden=D.k==='filme'||!!D.w;$('fd').hidden=!D.w;$('fw').innerHTML=D.w?ICO.ok+'Já assistimos':'Já assistimos?';$('fw').classList.toggle('k',!!D.w);$('fw').setAttribute('aria-pressed',!!D.w);const i=!!(D.img||D.loc);$('fa').hidden=i;$('fr').hidden=$('fq').hidden=!i;$('fi').hidden=$('fv').hidden=$('fh').hidden=!as;$('fk').style.setProperty('--k',Object.keys(KIND).indexOf(D.k))};up();
  $('fh').textContent=matchMedia('(pointer:coarse)').matches?'Copie a imagem em qualquer site ou app, toque e segure em Colar imagem e escolha Colar.':'Copie a imagem em qualquer site e aperte Ctrl V aqui.';
  const bind=(id,k,f)=>$(id).oninput=e=>{D[k]=e.target.value;f&&f()};
- bind('ft1','t',()=>{if(!D.img&&!D.loc)pv();up()});bind('fy','y');genre();$('fq').onclick=adjust;bind('fp','ep');bind('fd','w');
+ bind('ft1','t',()=>{if(!D.img&&!D.loc)pv();up();tmdb.busca()});tmdb.liga();bind('fy','y');genre();$('fq').onclick=adjust;bind('fp','ep');bind('fd','w');
  $('fu').oninput=e=>{D.u=e.target.value;$('fe').textContent='';const u=url(D.u),k=u&&svc(u);if(k&&k!=='outro'&&!D.s.includes(k)){D.s.push(k);$('fc').querySelector(`[data-s=${k}]`).setAttribute('aria-pressed',true)}};
  $('fk').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.k=b.dataset.k;for(const x of $('fk').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);up()};
  $('fc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s,on=D.s.includes(k);D.s=on?D.s.filter(x=>x!==k):[...D.s,k];b.setAttribute('aria-pressed',!on)};
@@ -532,8 +542,26 @@ function genre(){let all=false;const box=$('fg'),inp=$('fx'),A=[...new Set([...c
  draw();inp.oninput=draw;$('fm').onclick=()=>{all=!all;draw()};box.onclick=e=>{const b=e.target.closest('button');b&&pick(b)};
  // Enter escolhe o que combina; se já estava marcado, continua marcado
  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=box.querySelector('button');if(inp.value.trim()&&b)pick(b,true);else inp.blur()}}}
+
+// Busca de títulos no TMDB: pôster oficial, ano, gênero e onde assistir no Brasil
+window.tmdb=(()=>{const K='0d9878c4d26ad4fceecc0ed43383d0ae',A='https://api.themoviedb.org/3',I='https://image.tmdb.org/t/p/';
+ const PV={8:'netflix',119:'prime',9:'prime',337:'disney',1899:'hbo',384:'hbo',307:'globoplay',350:'apple',2:'apple',531:'paramount',283:'crunchy',11:'mubi',192:'youtube'};
+ let tm,ctl,ultimo='';const get=(p,q='')=>fetch(`${A}${p}?api_key=${K}&language=pt-BR${q}`,{signal:ctl?.signal}).then(r=>r.ok?r.json():Promise.reject(r.status));
+ const box=()=>document.getElementById('tm');
+ function busca(){clearTimeout(tm);const q=(D?.t||'').trim();if(!box())return;if(D.tid&&q===D.tq)return;if(q.length<2){box().hidden=true;return}
+  tm=setTimeout(async()=>{ctl?.abort();ctl=new AbortController();
+   try{const r=await get('/search/multi','&include_adult=false&query='+encodeURIComponent(q)),L=r.results.filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).slice(0,8),b=box();if(!b||!D)return;
+    b.innerHTML=L.length?L.map(x=>{const n=x.title||x.name,y=(x.release_date||x.first_air_date||'').slice(0,4);return`<button type="button" data-id="${+x.id}" data-m="${x.media_type}"><img src="${I}w185${E(x.poster_path)}" alt="" loading="lazy"><b>${E(n)}</b><span>${E([y,x.media_type==='tv'?'Série':'Filme'].filter(Boolean).join(' · '))}</span></button>`}).join(''):'<p class="q">Nada encontrado. Você pode colar a imagem do pôster.</p>';b.hidden=false}catch(e){if(e?.name!=='AbortError')box()&&(box().hidden=true)}},280)}
+ async function pega(id,m){const me=D;let d;try{d=await get(`/${m}/${id}`,'&append_to_response=watch/providers')}catch{toast('Não consegui buscar esse título. Tente de novo.');return}if(D!==me)return;
+  const nome=d.title||d.name,g=(d.genres||[]).map(x=>x.name),ani=(d.genres||[]).some(x=>x.id===16),br=d['watch/providers']?.results?.BR,ps=[...(br?.flatrate||[]),...(br?.free||[]),...(br?.ads||[])].map(p=>PV[p.provider_id]).filter(Boolean);
+  me.t=nome;me.tq=nome;me.tid=m+':'+id;me.y=(d.release_date||d.first_air_date||'').slice(0,4);me.k=ani?'animacao':m==='tv'?'serie':'filme';
+  for(const x of g.flatMap(canon))if(!me.gs.includes(x))me.gs.push(x);for(const x of ps)if(!me.s.includes(x))me.s.push(x);
+  if(d.poster_path){me.img=me.src=`${I}w500${d.poster_path}`;me.loc='';me.cp=null;me.job=null;try{const i=await load(me.img);me.tc=vivid(tiny(i))}catch{me.tc=''}}
+  if(D!==me)return;const ct=document.querySelector('#sf .ct');if(ct){ct.innerHTML=formHTML();form()}bump();toast(ps.length?'Preenchido, com onde assistir.':'Preenchido. Confira onde assistir.')}
+ function liga(){const b=box();if(!b)return;b.onclick=e=>{const x=e.target.closest('button[data-id]');if(x)pega(x.dataset.id,x.dataset.m)}}
+ return{busca,liga}})();
 /* ---- pôster: todo mundo 2 por 3, com enquadramento ajustável ---- */
-const load=u=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=u});
+const load=u=>new Promise((r,j)=>{const i=new Image;i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src=u});
 const shrink=(b,max)=>{const w=b.naturalWidth||b.width,h=b.naturalHeight||b.height,s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c};
 const blobOf=(c,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',q));
 let picAt=-1e4;async function pic(f){if(!f||!as||!D||performance.now()-picAt<900)return;picAt=performance.now();const me=D;let c;try{c=shrink(f instanceof HTMLImageElement?f:await createImageBitmap(f).catch(()=>{const u=URL.createObjectURL(f);return load(u).finally(()=>URL.revokeObjectURL(u))}),1500)}catch{toast('Não consegui usar essa imagem. Tente outra, em JPG ou PNG.');return}if(D===me)crop(c,null,true)}
