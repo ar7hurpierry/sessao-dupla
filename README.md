@@ -63,6 +63,8 @@ Com duas pessoas e poucas notas em comum, a filtragem colaborativa clássica nã
 5. **Diversidade:** seleção por relevância marginal (MMR), com até três sugestões por motivo a cada dez e uma por franquia.
 6. **Explicação:** cada sugestão mostra o título que mais pesou na escolha.
 
+O carregamento tem duas etapas. A primeira consulta só os dez títulos de que o casal mais gosta e mostra ideias logo, com fichas leves (gêneros, nota do público e sinal do TMDB). A segunda lê as fichas completas enquanto a área está aberta e refina a seleção. Cada pedido tem prazo e endereço reserva, para um atraso isolado não segurar a tela.
+
 O resultado fica guardado no aparelho por um dia e é refeito quando uma nota muda. Os pesos foram escolhidos à mão; ainda não há avaliação offline.
 
 ## Rodar localmente
