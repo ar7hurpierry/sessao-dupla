@@ -44,10 +44,12 @@ Um detalhe que precisou de cuidado: quando uma pessoa salva a nota, só a nota d
 
 A pasta [`app`](app/) é a versão de uso real, que qualquer casal pode usar. É o mesmo front-end, com a camada de dados trocada por um adaptador para o [Supabase](https://supabase.com):
 
-- **Contas e listas de duas pessoas.** Quem cria a lista recebe um link de convite; a segunda pessoa entra por ele e a lista se fecha. As regras de acesso ficam no próprio banco (Row Level Security), então cada casal só lê e escreve a própria lista, mesmo que alguém use a chave pública do site.
+- **Contas e listas de duas pessoas.** Quem cria a lista recebe um link de convite; a segunda pessoa entra por ele e a lista se fecha. As regras de acesso ficam no próprio banco (Row Level Security), então cada casal só lê e escreve a própria lista, mesmo que alguém use a chave pública do site. O banco também só aceita imagem em JPEG embutido ou pôster do TMDB, para ninguém esconder código no endereço de uma imagem.
 - **Perfil** com nome, cor e foto ajustável (arrastar, pinça ou barra), ou só a inicial. A foto é reduzida no aparelho e só quem está na lista a vê.
 - **Manutenção automática.** O streaming e os dados de cada título são conferidos no TMDB a cada 30 dias, sem desfazer o que foi marcado à mão, e um agendamento no banco (`pg_cron` + `pg_net`) mantém o projeto gratuito em uso.
 - **Privacidade.** [Aviso claro](https://ar7hurpierry.github.io/sessao-dupla/app/privacidade.html) do que é guardado e botão para apagar a própria conta. Quem fica na lista mantém os títulos.
+- **Entrada com Face ID, digital ou Windows Hello** (passkeys do Supabase Auth). É oferecida depois do primeiro login e pode ser ligada ou desligada no perfil. E-mail e senha continuam valendo. Para usar em outro endereço, ligue em Authentication → Passkeys com o domínio do site.
+- **Abre na hora e funciona sem internet para consulta.** O aparelho guarda uma cópia da lista; ao abrir, ela aparece antes de qualquer pedido, e a conferência baixa só o que mudou, comparando a hora da última mudança que o banco carimba em cada item.
 - **Recuperação de senha** por link no e-mail. O envio padrão do Supabase só atende a equipe do projeto; para outras pessoas, configure um SMTP próprio e a Site URL em Authentication.
 - **Tempo real.** As mudanças chegam pelo Supabase Realtime, e a nota de cada pessoa é gravada por uma função no banco que junta os campos, sem apagar a do outro.
 - **Busca no TMDB.** Ao digitar o nome, aparecem pôsteres oficiais; escolher um preenche pôster, ano, tipo, gêneros e onde assistir no Brasil.

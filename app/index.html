@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sessão dupla</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"><link rel="preconnect" href="https://xlnrbfejidppmajwkmji.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link data-f media="print" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Bowlby+One&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Syne:wght@800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#262626,#f1f1f1);--mut:light-dark(#6b6b6b,#a3a3a3);--soft:light-dark(#f6f6f6,#1e1e1e);--line:light-dark(#e6e6e6,#303030);--btn:light-dark(#262626,#f1f1f1);--onbtn:light-dark(#fff,#161616);--red:light-dark(#c92a12,#ff8068);--out:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.5,.64,1)}
@@ -130,7 +130,7 @@ textarea.f{padding:11px 14px;min-height:76px;resize:vertical;line-height:1.45}
 @media(max-width:860px){#ov{display:block;overflow-y:auto;overscroll-behavior:contain}#bk{position:fixed}#st{padding:72px 24px 26px}#big{width:min(62vw,260px)}#pn{overflow:visible;border-radius:18px 18px 0 0;box-shadow:0 -1px 0 var(--line),0 -14px 40px -20px #0005;padding:22px 18px 40px;min-height:50vh}#pn .tp{position:fixed;top:12px;left:12px;right:12px;z-index:3;margin:0}#bd h2{font-size:29px}#pn .tp .ic{box-shadow:0 1px 6px #0003;background:var(--bg)}}
 dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 24px 70px -10px #0007}dialog[open]{animation:dl .5s var(--out)}@keyframes dl{from{opacity:0;transform:translateY(26px) scale(.96)}}dialog::backdrop{background:#0007}dialog form,dialog .dv{display:grid;gap:18px}dialog h2{font-size:25px;font-weight:500;letter-spacing:-.03em;line-height:1.12}dialog ol{margin:0;padding-left:20px;display:grid;gap:8px}
 .co{display:flex;gap:8px}.co label{position:relative;width:44px;height:44px}.co input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.co span{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);transform:scale(.72);transition:transform .35s var(--pop)}.co :checked+span{transform:none;box-shadow:inset 0 0 0 4px var(--bg),0 0 0 2px var(--c)}.co :focus-visible+span{outline:2px solid var(--ink);outline-offset:4px}
-#to{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,90px);opacity:0;background:var(--btn);color:var(--onbtn);border-radius:9px;padding:4px 8px 4px 18px;display:flex;gap:12px;align-items:center;min-height:50px;font-size:15px;transition:transform .5s var(--out),opacity .3s;max-width:calc(100vw - 32px);pointer-events:none}#to.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}#to button{font-weight:600;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px}#to span{padding:8px 10px 8px 0}
+#to{position:fixed;z-index:60;inset:auto auto 24px 50%;margin:0;border:0;height:auto;overflow:visible;transform:translate(-50%,90px);opacity:0;background:var(--btn);color:var(--onbtn);border-radius:9px;padding:4px 8px 4px 18px;display:flex;gap:12px;align-items:center;min-height:50px;font-size:15px;transition:transform .5s var(--out),opacity .3s;max-width:calc(100vw - 32px);pointer-events:none}#to.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}#to button{font-weight:600;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px}#to span{padding:8px 10px 8px 0}
 </style>
 <style>
 .b.k,.b.o{border-radius:99px}
@@ -169,10 +169,10 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 </style>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Título" hidden><div id="bk"></div><div id="st"><div id="big"></div></div><div id="pn"><div class="tp"><button class="ic" id="cl" aria-label="Fechar"><svg class="i"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div id="bd"></div></div></div>
 <div id="ca" role="dialog" aria-modal="true" hidden><div id="cb"></div><div id="cd"><div id="cs"></div><div id="cf"></div><div id="sf"></div></div></div>
-<dialog id="who"><form id="wf"><div class="wh"><h2 id="wt">Como você quer aparecer aqui?</h2><button type="button" id="wfx" aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pf"><div id="pe" role="group" aria-label="Sua foto. Arraste para ajustar, ou use as setas do teclado"></div><div class="pa"><button type="button" class="b" id="pb">Escolher foto</button><button type="button" class="lk" id="px" hidden>Usar só a inicial</button><input type="file" id="pi" accept="image/*" hidden></div></div><label class="l" id="pl" for="pz" hidden>Tamanho da foto<input type="range" id="pz" min="1" max="4" step="0.01" value="1"></label><div class="row" id="wj" hidden></div><label class="l" for="wn">Seu nome<input class="f" id="wn" maxlength="24" autocomplete="off" required></label><div class="l">Sua cor<div class="co" id="wc"></div></div><div class="row"><button class="b k">Salvar</button><button type="button" class="b" id="wx">Agora não</button></div><button type="button" class="lk" id="wcv" onclick="this.closest('dialog').close();convidar()">Convidar a outra pessoa</button><p class="cta" hidden><span>Conta: <b data-em></b></span><button type="button" class="lk" data-sair>Sair da conta</button></p><details class="cr"><summary>Créditos</summary><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" width="92" height="12" loading="lazy"></a><p>Pôsteres e dados dos títulos: TMDB. Onde assistir: <a href="https://www.justwatch.com/br" target="_blank" rel="noopener">JustWatch</a>, por meio do TMDB.</p><p lang="en">This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p></details><div class="pz2"><a class="lk" href="privacidade.html">Privacidade</a><button type="button" class="lk" id="dl">Apagar minha conta</button></div></form></dialog>
+<dialog id="who"><form id="wf"><div class="wh"><h2 id="wt">Como você quer aparecer aqui?</h2><button type="button" id="wfx" aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pf"><div id="pe" role="group" aria-label="Sua foto. Arraste para ajustar, ou use as setas do teclado"></div><div class="pa"><button type="button" class="b" id="pb">Escolher foto</button><button type="button" class="lk" id="px" hidden>Usar só a inicial</button><input type="file" id="pi" accept="image/*" hidden></div></div><label class="l" id="pl" for="pz" hidden>Tamanho da foto<input type="range" id="pz" min="1" max="4" step="0.01" value="1"></label><div class="row" id="wj" hidden></div><label class="l" for="wn">Seu nome<input class="f" id="wn" maxlength="24" autocomplete="off" required></label><div class="l">Sua cor<div class="co" id="wc"></div></div><div class="row"><button class="b k">Salvar</button><button type="button" class="b" id="wx">Agora não</button></div><button type="button" class="lk" id="wcv" onclick="this.closest('dialog').close();convidar()">Convidar a outra pessoa</button><div id="fcs" hidden></div><p class="cta" hidden><span>Conta: <b data-em></b></span><button type="button" class="lk" data-sair>Sair da conta</button></p><details class="cr"><summary>Créditos</summary><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" width="92" height="12" loading="lazy"></a><p>Pôsteres e dados dos títulos: TMDB. Onde assistir: <a href="https://www.justwatch.com/br" target="_blank" rel="noopener">JustWatch</a>, por meio do TMDB.</p><p lang="en">This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p></details><div class="pz2"><a class="lk" href="privacidade.html">Privacidade</a><button type="button" class="lk" id="dl">Apagar minha conta</button></div></form></dialog>
 <dialog id="del"><form id="df"><h2>Apagar sua conta?</h2><p id="dt"></p><p>Não dá para desfazer.</p><label class="l" for="di">Para confirmar, digite apagar<input class="f" id="di" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><p class="er" id="de" role="alert"></p><div class="row"><button class="b dg" id="dk" disabled>Apagar para sempre</button><button type="button" class="b" id="dx">Cancelar</button></div></form></dialog>
 <dialog id="inv"><div class="dv"><h2>Chame a segunda pessoa</h2><ol><li>Na versão em uso, a segunda pessoa recebe um convite com permissão de edição.</li><li>Ela abre o link, entra com a conta dela e escolhe o próprio nome e cor.</li><li>A partir daí, o que uma adiciona ou avalia aparece na hora para a outra.</li></ol><p style="color:var(--mut);font-size:15px">Esta é uma demonstração: os dados são de exemplo e ficam só neste navegador.</p><div><button class="b k" id="ix">Entendi</button></div></div></dialog>
-<div id="to" role="status"><span></span><button hidden>Desfazer</button></div>
+<div id="to" role="status" popover="manual"><span></span><button hidden>Desfazer</button></div>
 
 <style>
 #gate{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;padding:24px 16px;overflow:auto}
@@ -180,7 +180,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 #gate .lg{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}#gate .lg svg{width:50px;height:34px}
 #gate h2{font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1.1}#gate p{color:var(--mut);font-size:15px}
 #gate .er{color:var(--red);font-size:14px;min-height:1px}#gate form{display:grid;gap:12px}#gate .b{width:100%}
-#who .cta,.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;margin:0;font-size:14px;color:var(--mut)}.cta[hidden]{display:none!important}.cta b{font-weight:500;color:var(--ink);overflow-wrap:anywhere}.cta .lk{min-height:44px}#who .cta{border-top:1px solid var(--line);padding-top:10px}.cta+.cr{margin-top:4px}
+#who .cta,.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;margin:0;font-size:14px;color:var(--mut)}.cta[hidden]{display:none!important}.cta b{font-weight:500;color:var(--ink);overflow-wrap:anywhere}.cta .lk{min-height:44px}#who .cta,#fcs{border-top:1px solid var(--line);padding-top:10px}#fcs{font-size:14px;color:var(--mut)}#fcs p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;min-height:44px}#fcs p[hidden]{display:none}#fcs p.er{color:var(--red)}#fcs b{font-weight:500;color:var(--ink)}.cta+.cr{margin-top:4px}
 #gate .pv2{font-size:14px;line-height:1.5;color:var(--mut)}#gate .pv2 a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 #gate .sw{text-align:center;font-size:15px}#gate .sw button{text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:500}
 #gate .cp{display:flex;gap:8px}#gate .cp input{flex:1;font-size:14px}
@@ -207,52 +207,73 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 <div id="gate" hidden><div class="gc" id="gx"></div></div>
 <dialog id="conv"><div class="dv"><h2>Convide a outra pessoa</h2><p style="color:var(--mut);font-size:15px">Mande este link. Ela cria a conta dela e entra direto nesta lista. Cada lista é só de duas pessoas.</p><input class="f" id="cl1" readonly aria-label="Link do convite"><div class="row"><button class="b k" id="cc">Copiar link</button><a class="b" id="cw" target="_blank" rel="noopener">WhatsApp</a></div><div class="row"><button class="b" id="cfx">Fechar</button></div></div></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
 <script>
 // Camada de dados: Supabase. Cada lista é de duas pessoas, e só elas leem e escrevem nela.
 (()=>{
-const CFG={url:'https://xlnrbfejidppmajwkmji.supabase.co',key:'sb_publishable_YnnV5NrIzasECWqbn_GtaQ_cSJGyrQU'};
+if(!window.supabase){const g=document.getElementById('gate');g.hidden=false;g.firstChild.innerHTML='<h2>Sem conexão</h2><p>O site não carregou por completo. Confira a internet e tente de novo.</p><button class="b k" onclick="location.reload()">Tentar de novo</button>';addEventListener('online',()=>location.reload());return}
+const CFG={url:'https://xlnrbfejidppmajwkmji.supabase.co',key:'sb_publishable_YnnV5NrIzasECWqbn_GtaQ_cSJGyrQU'},CK='sdL',TK='sb-'+new URL(CFG.url).hostname.split('.')[0]+'-auth-token';
 window.volta=/[#&]type=recovery\b/.test(location.hash)?'nova':/error_code=/.test(location.hash)?'venceu':'';
-const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
-window.sbc=sb;
+// nenhum pedido fica preso para sempre numa rede ruim
+const prazo=(u,o={})=>fetch(u,o.signal||!AbortSignal.timeout?o:{...o,signal:AbortSignal.timeout(30000)});
+const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,experimental:{passkey:true}},global:{fetch:prazo}});
 const plano=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const juntar=(a,b)=>{const o={...a};for(const k in b)o[k]=plano(b[k])&&plano(a?.[k])?juntar(a[k],b[k]):b[k];return o};
 const novoId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>(x%36).toString(36)).join('');
-let L=null,ME=null;const S={titles:new Map,people:new Map},ouv={titles:new Set,people:new Set},pronto={titles:false,people:false};
+// S: conteúdo. VS: hora da última mudança de cada item, dada pelo banco. mud: conta o que mudou neste aparelho
+const TB={titles:'titles',people:'members'},ID={titles:'id',people:'user_id'},duo=f=>({titles:f(),people:f()});
+let L=null,ME=null,mud=0;const S=duo(()=>new Map),VS=duo(()=>new Map),ouv=duo(()=>new Set),pronto={titles:false,people:false};
 const foto=c=>{const docs=[...S[c]].map(([id,v])=>({id,data:()=>v}));return{docs,size:docs.length,metadata:{fromCache:!pronto[c]}}};
-const avisar=c=>{const q=foto(c);ouv[c].forEach(f=>f(q))};
-const erro=e=>{const m=String(e?.message||e||'');throw{code:/permission|policy|rls|jwt/i.test(m)?'invalid_argument':/fetch|network|timeout/i.test(m)?'unavailable':'unavailable',message:m}};
-async function carregar(){
- const[t,m]=await Promise.all([sb.from('titles').select('id,data').eq('list_id',L),sb.from('members').select('user_id,data').eq('list_id',L)]);
- if(t.error||m.error)throw t.error||m.error;
- S.titles=new Map(t.data.map(r=>[r.id,r.data]));S.people=new Map(m.data.filter(r=>r.data&&r.data.n).map(r=>[r.user_id,r.data]));pronto.titles=pronto.people=true;avisar('titles');avisar('people')}
-let canal=null,recarga=null;
-function ouvir(){
- canal?.unsubscribe();
- canal=sb.channel('lista-'+L)
-  .on('postgres_changes',{event:'*',schema:'public',table:'titles',filter:'list_id=eq.'+L},p=>{
-    if(p.eventType==='DELETE'){if(S.titles.delete(p.old.id))avisar('titles')}else{S.titles.set(p.new.id,p.new.data);avisar('titles')}})
-  .on('postgres_changes',{event:'DELETE',schema:'public',table:'titles'},p=>{if(p.old?.list_id===L&&S.titles.delete(p.old.id))avisar('titles')})
-  .on('postgres_changes',{event:'*',schema:'public',table:'members',filter:'list_id=eq.'+L},p=>{if(p.new?.user_id&&p.new.data?.n){S.people.set(p.new.user_id,p.new.data);avisar('people')}})
-  .on('postgres_changes',{event:'DELETE',schema:'public',table:'members'},p=>{if(p.old?.list_id===L&&p.old.user_id!==ME&&S.people.delete(p.old.user_id))carregar().catch(()=>avisar('people'))})
-  .subscribe(s=>{if(s==='SUBSCRIBED'){clearTimeout(recarga);recarga=setTimeout(()=>carregar().catch(()=>{}),300)}});
-}
-// ao voltar ao app depois de um tempo, confere se perdeu alguma mudança
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&L)carregar().catch(()=>{})});
-const db={collection:c=>({onSnapshot(f){ouv[c].add(f);if(pronto[c])setTimeout(()=>f(foto(c)),0);return()=>ouv[c].delete(f)},doc:()=>db.doc(c+'/'+novoId())}),
- doc:p=>{const[c,id]=p.split('/');return{id,
-  async set(v){if(c==='people'){if(id!==ME)erro('policy');const r=await sb.from('members').update({data:v}).eq('list_id',L).eq('user_id',ME);if(r.error)erro(r.error);S.people.set(id,v);avisar('people');return}
-   const r=await sb.from('titles').upsert({list_id:L,id,data:v,updated_at:new Date().toISOString()});if(r.error)erro(r.error);S.titles.set(id,v);avisar('titles')},
-  async update(v){if(!S[c].has(id))throw{code:'invalid_argument'};if(c==='people')return this.set(juntar(S.people.get(id),v));
-   const r=await sb.rpc('merge_title',{l:L,i:id,p:v});if(r.error)erro(r.error);S.titles.set(id,juntar(S.titles.get(id),v));avisar('titles')},
-  async delete(){const r=await sb.from('titles').delete().eq('list_id',L).eq('id',id);if(r.error)erro(r.error);if(S.titles.delete(id))avisar('titles')}}}};
+let gt;const avisar=c=>{const q=foto(c);ouv[c].forEach(f=>f(q));clearTimeout(gt);gt=setTimeout(guardar,900)};
+// cópia da lista neste aparelho: ao abrir o site ela aparece na hora, e a internet só confere o que mudou
+function guardar(){if(!L||!ME||!pronto.titles)return;try{const j=JSON.stringify({v:1,me:ME,l:L,c:window.codigoLista||'',e:lista.email||'',...Object.fromEntries(['titles','people'].map(c=>[c,[...S[c]].map(([id,d])=>[id,VS[c].get(id)||'',d])]))});if(j.length>15e5)throw 0;localStorage[CK]=j}catch{try{localStorage.removeItem(CK)}catch{}}}
+const erro=e=>{const m=String(e?.message||e||'');throw{code:/nao encontrado/.test(m)?'gone':/permission|policy|rls|jwt|violates/i.test(m)?'invalid_argument':'unavailable',message:m}};
+// leitura: uma segunda tentativa rápida. A espera padrão da biblioteca chega a 7 segundos antes de avisar que a internet caiu
+const le=async f=>{const r=await f().retry(false);if(!r.error||r.status>0||navigator.onLine===false)return r;await new Promise(o=>setTimeout(o,700));return f().retry(false)};
+const todos=async(c,sel)=>{const o=[];for(let i=0;;i+=1000){const r=await le(()=>sb.from(TB[c]).select(sel).eq('list_id',L).order(ID[c]).range(i,i+999));if(r.error)throw r.error;o.push(...r.data);if(r.data.length<1000)return o}};
+// primeira vez: tudo. Depois: só a relação de horários e, com ela, o que for diferente
+async function busca(c){const k=ID[c],cheio=!S[c].size,R=await todos(c,k+',updated_at'+(cheio?',data':''));let novos=R;
+ if(!cheio){const ids=R.filter(r=>VS[c].get(r[k])!==r.updated_at).map(r=>r[k]);novos=[];for(let i=0;i<ids.length;i+=60){const r=await le(()=>sb.from(TB[c]).select(k+',updated_at,data').eq('list_id',L).in(k,ids.slice(i,i+60)));if(r.error)throw r.error;novos.push(...r.data)}}
+ return{ids:new Set(R.map(r=>r[k])),novos}}
+async function carregar(n=0){const l0=L,m0=mud,R=await Promise.all([busca('titles'),busca('people')]);if(l0!==L)return;
+ // algo mudou enquanto a resposta vinha, então ela pode estar velha: pergunta de novo
+ if(m0!==mud){if(n<3)return carregar(n+1);if(pronto.titles)return sincroniza(2000)}
+ const antes=pronto.titles;pronto.titles=pronto.people=true;['titles','people'].forEach((c,i)=>{const{ids,novos}=R[i];let ch=!antes;for(const id of[...S[c].keys()])if(!ids.has(id)){S[c].delete(id);VS[c].delete(id);ch=true}
+  for(const r of novos){const id=r[ID[c]];VS[c].set(id,r.updated_at);if(c==='titles'||r.data?.n){S[c].set(id,r.data);ch=true}}if(ch)avisar(c)})}
+let st;const sincroniza=(ms=300)=>{clearTimeout(st);st=setTimeout(()=>L&&carregar().catch(()=>{}),ms)};
+let canal=null,ligado=false,nc=0;
+function ouvir(){const velho=canal;canal=null;ligado=false;if(velho)Promise.resolve(sb.removeChannel(velho)).catch(()=>{});
+ const chega=(c,r)=>{const id=r?.[ID[c]];if(!id)return;if(!r.data)return sincroniza();mud++;VS[c].set(id,r.updated_at||'');if(c==='people'&&!r.data.n)return;S[c].set(id,r.data);avisar(c)},
+  sai=(c,r)=>{const id=r?.[ID[c]];if(r?.list_id!==L||c==='people'&&id===ME)return;if(S[c].delete(id)){mud++;VS[c].delete(id);avisar(c);if(c==='people')sincroniza()}};
+ const c=canal=sb.channel('lista-'+L+'-'+ ++nc);
+ for(const t of['titles','people']){for(const event of['INSERT','UPDATE'])c.on('postgres_changes',{event,schema:'public',table:TB[t],filter:'list_id=eq.'+L},p=>chega(t,p.new));
+  // o banco não filtra exclusões: a conferência da lista é feita aqui
+  c.on('postgres_changes',{event:'DELETE',schema:'public',table:TB[t]},p=>sai(t,p.old))}
+ c.subscribe(s=>{if(c!==canal)return;ligado=s==='SUBSCRIBED';if(ligado)sincroniza()})}
+// ao voltar ao site, confere se perdeu alguma mudança
+let vi=0;document.addEventListener('visibilitychange',()=>{if(document.hidden||!L)return;const n=Date.now();if(n-vi<3000)return;vi=n;if(canal&&!ligado)ouvir();sincroniza(0)});
+const grava=async f=>{mud++;try{const r=await f();if(r.error)erro(r.error)}catch(e){if(typeof e?.code==='string')throw e;erro(e)}finally{mud++}};
+const db={collection:c=>({onSnapshot(f){ouv[c].add(f);if(pronto[c]||S[c].size)setTimeout(()=>f(foto(c)),0);return()=>ouv[c].delete(f)},doc:()=>db.doc(c+'/'+novoId())}),
+ doc:p=>{const[c,id]=p.split('/'),fica=v=>{S[c].set(id,v);VS[c].set(id,'');avisar(c)};return{id,
+  async set(v){if(c==='people'){if(id!==ME)erro('policy');await grava(()=>sb.from('members').update({data:v}).eq('list_id',L).eq('user_id',ME))}
+   else await grava(()=>sb.from('titles').upsert({list_id:L,id,data:v}));fica(v)},
+  async update(v){if(!S[c].has(id))throw{code:'gone'};
+   await grava(()=>c==='people'?sb.rpc('merge_me',{l:L,p:v}):sb.rpc('merge_title',{l:L,i:id,p:v}));fica(juntar(S[c].get(id),v))},
+  async delete(){await grava(()=>sb.from('titles').delete().eq('list_id',L).eq('id',id));VS[c].delete(id);if(S[c].delete(id))avisar(c)}}}};
 // pôster guardado no próprio título, pequeno para caber com folga no plano gratuito
 const encolher=async b=>{const i=await createImageBitmap(b),c=document.createElement('canvas'),s=Math.min(1,600/i.height,400/i.width);c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.74)};
 const arquivos={upload:async b=>({id:await encolher(b)}),delete:async()=>({deleted:false})};
-window.imagemDemo=id=>/^data:image\/jpeg;base64,/.test(id||'')||/^https:\/\/image\.tmdb\.org\/t\/p\/w\d+\/[\w.-]+$/.test(id||'')?id:'';
+window.imagemDemo=id=>/^(data:image\/jpeg;base64,[A-Za-z0-9+/=]+|https:\/\/image\.tmdb\.org\/t\/p\/w\d+\/[\w.-]+)$/.test(id||'')?id:'';
 const conta={id:async()=>ME,can:async()=>true,canEdit:async()=>true};
 window.backend={use:async n=>({db,user:conta,assets:arquivos})[n]};
-window.lista={sb,abrir:async(id,me)=>{L=id;ME=me;await carregar();ouvir()},get id(){return L}};
+window.lista={sb,le,email:'',get id(){return L},get pronta(){return pronto.titles},
+ temLogin(){try{return JSON.parse(localStorage[TK]).user.id}catch{return''}},
+ // a cópia só serve para quem está com o login neste aparelho
+ local(){try{const c=JSON.parse(localStorage[CK]);return c.v===1&&c.me===this.temLogin()&&c.people.length?c:null}catch{return null}},
+ usar(c){L=c.l;ME=c.me;this.email=c.e;window.codigoLista=c.c;for(const t of['titles','people'])for(const[id,v,d]of c[t]){S[t].set(id,d);VS[t].set(id,v)}},
+ async abrir(id,me){L=id;ME=me;await carregar();ouvir()},
+ // sair ou apagar a conta: nada da lista fica neste aparelho
+ esquece(){L=null;clearTimeout(gt);clearTimeout(st);try{for(const k of Object.keys(localStorage))if(/^sd/.test(k))localStorage.removeItem(k)}catch{}}};
 })();
 </script>
 <script>
@@ -303,7 +324,7 @@ const LOC=new Map,ar=()=>2/3;
 const pk=d=>d.img||d.loc?'po im':'po';
 function poster(d,fix,now){
  const n=Math.abs(d.a|0),r=fix||ar(d);
- const im=d.loc||LOC.get(d.img)||window.imagemDemo?.(d.img)||(/^[\w.~:@+-]+$/.test(d.img||'')?'/_blob/'+d.img:'');if(im)return`<img src="${im}" alt="" draggable="false" crossorigin="anonymous" ${now?'decoding="sync"':'loading="lazy" decoding="async"'}>`;
+ const im=(/^blob:/.test(d.loc)?d.loc:'')||LOC.get(d.img)||window.imagemDemo?.(d.img)||(/^[\w.~:@+-]+$/.test(d.img||'')?'/_blob/'+d.img:'');if(im)return`<img src="${E(im)}" alt="" draggable="false" crossorigin="anonymous" ${now?'decoding="sync"':'loading="lazy" decoding="async"'}>`;
  const H=300/r,p=PAL[n%10],f=FONT[Math.floor(R(n,3)*5)],A=ART[Math.floor(R(n,9)*10)],t=(d.t||'').trim();
  const wd=Math.max(3,...t.split(/\s+/).map(w=>w.length)),room=Math.max(22,(H-212)/3),
  sz=Math.min(26,84/(wd*f[1]*1.06),Math.sqrt(84*room/(Math.max(4,t.length)*f[1]))*.86);
@@ -316,23 +337,25 @@ try{const o=JSON.parse(localStorage.sd2||'{}'),b=blankF();V={tab:o.tab==='v'?'v'
 const keep=()=>{try{localStorage.sd2=JSON.stringify(V)}catch{}};
 const who=id=>people.find(p=>p.id===id);
 const pc=p=>{const c=COL.includes(p?.c)?p.c:'#777';return`--c:${c};--ct:${ct(c)}`};
-const FT=new Map;function foto(p){const f=p?.f;if(!f||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f))return'';let o=FT.get(p.id);if(!o||o.f!==f){const b=atob(f.slice(23)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);o={f,u:URL.createObjectURL(new Blob([a],{type:'image/jpeg'}))};FT.set(p.id,o)}return o.u}
+const FT=new Map;function foto(p){const f=p?.f;if(!f||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f))return'';let o=FT.get(p.id);if(!o||o.f!==f){const b=atob(f.slice(23)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);if(o)setTimeout(u=>URL.revokeObjectURL(u),6e4,o.u);o={f,u:URL.createObjectURL(new Blob([a],{type:'image/jpeg'}))};FT.set(p.id,o)}return o.u}
 const inicial=n=>E((n||'?').trim().slice(0,1).toUpperCase());
 const av=p=>{const u=foto(p);return`<span class="av" style="${pc(p)}${u?`;background-image:url(${u});background-size:cover;background-position:center`:''}">${u?'':inicial(p?.n)}</span>`};
 const duo=()=>{const m=who(uid),o=people.filter(p=>p.id!==uid);return m?[m,...o]:o};
 const note=(d,id)=>{const n=d.r?.[id]?.n;return typeof n==='number'?n:null};
 const mean=d=>{const a=people.map(p=>note(d,p.id)).filter(n=>n!==null);return a.length?a.reduce((x,y)=>x+y)/a.length:-1};
-let tt;function toast(m,undo){const t=$('to'),b=t.children[1];t.children[0].textContent=m;b.hidden=!undo;b.onclick=()=>{t.classList.remove('on');undo()};t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),undo?7000:3600)}
+let tt;function toast(m,undo){const t=$('to'),b=t.children[1];t.children[0].textContent=m;b.hidden=!undo;
+ // vai para a camada do topo, senão a janela aberta cobre o aviso
+ if(t.showPopover){if(t.matches(':popover-open'))t.hidePopover();t.showPopover();void t.offsetWidth}b.onclick=()=>{t.classList.remove('on');undo()};t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),undo?7000:3600)}
 async function save(fn,no){if(!db){toast('Ainda não conectou. Tente de novo em instantes.');return false}
  try{await fn();return true}catch(e){if(e?.code==='unavailable'){await new Promise(r=>setTimeout(r,500+Math.random()*500));try{await fn();return true}catch(x){e=x}}
  if(e?.code==='invalid_argument'&&no){no();return false}
- toast(e?.code==='quota_exceeded'?'O espaço desta lista acabou.':e?.code==='invalid_argument'?'Este acesso só deixa ver. Abra e aceite o convite de Editor.':'Não consegui salvar. Confira a conexão e tente de novo.');return false}}
+ toast(e?.code==='quota_exceeded'?'O espaço desta lista acabou.':e?.code==='gone'?'Esse título não está mais na lista.':e?.code==='invalid_argument'?'Não deu para salvar essa mudança. Recarregue a página e tente de novo.':'Não consegui salvar. Confira a conexão e tente de novo.');return false}}
 // grava uma mudança por vez em cada título
 let PV=0,PS='';
 // devolve o mesmo objeto quando o documento não mudou, e assim nada é refeito à toa
-const RAW=new WeakMap,JS=new WeakMap,js=d=>{let j=JS.get(d);if(!j)JS.set(d,j=JSON.stringify(d));return j};
+const RAW=new WeakMap,JS=new WeakMap,ord=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort((a,b)=>a[0]<b[0]?-1:1)):v,js=d=>{let j=JS.get(d);if(!j)JS.set(d,j=JSON.stringify(d,ord));return j};
 function norm(x,old){const d=x.data(),c=RAW.get(d);if(c)return c;let o={...d,id:x.id,t:String(d.t??''),at:+d.at||0,w:/^\d{4}-\d\d-\d\d$/.test(d.w)?d.w:''};if(old&&js(old)===js(o))o=old;RAW.set(d,o);return o}
-const line=new Map;function patch(id,data){const p=(line.get(id)||Promise.resolve()).then(()=>save(()=>db.doc('titles/'+id).update(data)));line.set(id,p);return p}
+const line=new Map;function patch(id,data,quieto){const f=()=>db.doc('titles/'+id).update(data),p=(line.get(id)||Promise.resolve()).then(()=>quieto?f().then(()=>true,()=>false):save(f));line.set(id,p);p.then(()=>line.get(id)===p&&line.delete(id));return p}
 
 /* ---- links ---- */
 const sv=d=>(Array.isArray(d.s)?d.s:[]).filter(k=>ST[k]);
@@ -396,6 +419,7 @@ function draw(jump){if(hold)return;
  $('nq').children[0].textContent=all.length-seen-late;if(!$('nv').children[0].classList.contains('rl'))$('nv').children[0].textContent=seen;
  $('nq').setAttribute('aria-pressed',V.tab==='q');$('nv').setAttribute('aria-pressed',V.tab==='v');
  if(!ready)return;
+ for(const f of Object.values(V.f))if(f.p&&people.length&&!who(f.p)){f.p='';keep()}
  const L=list(),em=!L.length;$('bar').hidden=!all.length;if(all.length)bar(L.length);
  $('pvc').hidden=V.tab!=='q'||ro||!!V.q;$('srt').hidden=V.tab==='v';$('srt').disabled=em;
  if($('vw')._s!==V.sheet){const t=V.sheet?'Ver como mural':'Ver como planilha';$('vw')._s=V.sheet;$('vw').innerHTML=V.sheet?ICO.mur:ICO.tab;$('vw').setAttribute('aria-label',t);$('vw').title=t}
@@ -520,7 +544,7 @@ $('cb').onclick=()=>{if(!D||!(D.t||D.img||D.u))closeCard()};
 /* ---- adicionar e editar ---- */
 const fresh=()=>({t:'',k:F().k||'filme',y:'',gs:[...F().g],s:[...F().s],u:'',ep:'',w:V.tab==='v'?today():'',a:Math.floor(Math.random()*9000),img:'',src:'',cp:null,tc:'',id:null});
 function pv(){const x=$('pv');x.style.setProperty('--ar',ar(D));x.innerHTML=`<div class="po" style="aspect-ratio:${ar(D)}">${poster(D,0,1)}</div>`}
-function openForm(d,raw,btn){if(ro)return toast('Este acesso só deixa ver.');if(hold)return;
+function openForm(d,raw,btn){if(ro)return toast('Este acesso só deixa ver.');if(hold||!$('ca').hidden||K.busy)return;
  D=raw||(d?{...fresh(),...d,s:[...sv(d)],gs:[...gens(d)],w:d.w||'',was:[d.img,d.src],tq:d.t}:fresh());const ok=openCard(btn||$('add'),'fo',D.id?'Editar título':'Adicionar título',formHTML(),form,()=>{uncrop();if(D&&!D.ok)tidy(D.ups||[],[]);D=null;if(uid&&ready&&!who(uid))ask()});
  if(ok&&!matchMedia('(pointer:coarse)').matches)K.done=()=>{if(!document.activeElement?.closest?.('.ct'))$('ft1')?.focus({preventScroll:true})}}
 const formHTML=()=>`<div class="pl"><div id="pv"></div><div class="pb" data-i><div id="fv" contenteditable="true" inputmode="none" role="textbox" aria-label="Colar imagem do pôster" spellcheck="false" data-p="Colar imagem"></div><button class="b" id="fi">Escolher foto</button><button class="b k" id="fq">Ajustar</button><button class="b" id="fa">Trocar arte</button><button class="b" id="fr">Tirar imagem</button></div><p class="hp" id="fh" data-i></p><input type="file" id="ff" accept="image/*" hidden></div>
@@ -564,13 +588,13 @@ function genre(){let all=false;const box=$('fg'),inp=$('fx'),A=[...new Set([...c
 // Busca de títulos no TMDB: pôster oficial, ano, gênero e onde assistir no Brasil
 window.tmdb=(()=>{const K='0d9878c4d26ad4fceecc0ed43383d0ae',A='https://api.themoviedb.org/3',I='https://image.tmdb.org/t/p/';
  const PV={8:'netflix',119:'prime',9:'prime',337:'disney',1899:'hbo',384:'hbo',307:'globoplay',350:'apple',2:'apple',531:'paramount',283:'crunchy',11:'mubi',192:'youtube',1796:'netflix',2100:'prime',1825:'hbo',2243:'apple',1853:'paramount'};
- let tm,ctl,ultimo='';const get=(p,q='')=>fetch(`${A}${p}?api_key=${K}&language=pt-BR${q}`,{signal:ctl?.signal}).then(r=>r.ok?r.json():Promise.reject(r.status));
+ let tm,ctl;
  const box=()=>document.getElementById('tm');
  function busca(){clearTimeout(tm);const q=(D?.t||'').trim();if(!box())return;if(D.tid&&q===D.tq)return;if(q.length<2){box().hidden=true;return}
   tm=setTimeout(async()=>{ctl?.abort();ctl=new AbortController();
-   try{const r=await get('/search/multi','&include_adult=false&query='+encodeURIComponent(q)),L=r.results.filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,8),b=box();if(!b||!D)return;
-    b.innerHTML=L.length?L.map(x=>{const n=x.title||x.name,y=(x.release_date||x.first_air_date||'').slice(0,4);return`<button type="button" data-id="${+x.id}" data-m="${x.media_type}"><img src="${I}w185${E(x.poster_path)}" alt="" loading="lazy"><b>${E(n)}</b><span>${E([y,x.media_type==='tv'?'Série':'Filme'].filter(Boolean).join(' · '))}</span></button>`}).join(''):'<p class="q">Nada encontrado. Você pode colar a imagem do pôster.</p>';b.hidden=false}catch(e){if(e?.name!=='AbortError')box()&&(box().hidden=true)}},280)}
- async function pega(id,m){const me=D;let d;try{d=await get(`/${m}/${id}`,'&append_to_response=watch/providers')}catch{toast('Não consegui buscar esse título. Tente de novo.');return}if(D!==me)return;
+   try{const r=await pede('/search/multi','&include_adult=false&query='+encodeURIComponent(q),ctl.signal),L=r.results.filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,8),b=box();if(!b||!D)return;
+    b.innerHTML=L.length?L.map(x=>{const n=x.title||x.name,y=(x.release_date||x.first_air_date||'').slice(0,4);return`<button type="button" data-id="${+x.id}" data-m="${x.media_type}"><img src="${I}w185${E(x.poster_path)}" alt="" loading="lazy"><b>${E(n)}</b><span>${E([y,x.media_type==='tv'?'Série':'Filme'].filter(Boolean).join(' · '))}</span></button>`}).join(''):'<p class="q">Nada encontrado. Você pode colar a imagem do pôster.</p>';b.hidden=false}catch(e){const b=box();if(e?.name!=='AbortError'&&b){b.innerHTML='<p class="q">Não consegui buscar agora. Você pode preencher à mão.</p>';b.hidden=false}}},280)}
+ async function pega(id,m){clearTimeout(tm);ctl?.abort();const me=D;let d;try{d=await pede(`/${m}/${id}`,'&append_to_response=watch/providers')}catch{toast('Não consegui buscar esse título. Tente de novo.');return}if(D!==me)return;
   const nome=d.title||d.name,g=(d.genres||[]).map(x=>x.name),ani=(d.genres||[]).some(x=>x.id===16),ps=onde(d);
   me.t=nome;me.tq=nome;me.tid=m+':'+id;me.y=(d.release_date||d.first_air_date||'').slice(0,4);me.k=ani?'animacao':m==='tv'?'serie':'filme';
   for(const x of g.flatMap(canon))if(!me.gs.includes(x))me.gs.push(x);for(const x of ps)if(!me.s.includes(x))me.s.push(x);me.sa=ps;me.tr=Date.now();
@@ -625,8 +649,9 @@ let sending=false;async function send(){if(sending)return;const t=D.t.trim(),u=u
  if(!D.id){const x=[...items.values()].find(x=>flat(x.t)===flat(t)&&x.k===D.k&&(x.y||'')===D.y.trim());if(x&&!D.dup){D.dup=1;toast('Esse já está na lista. Toque de novo para adicionar assim mesmo.');return}}
  sending=true;const z=$('fz'),lbl=z.textContent;z.textContent='Salvando';const me=D;if(me.job&&!await me.job){sending=false;if(z.isConnected)z.textContent=lbl;return}
  const o={t,k:me.k,y:me.y.trim(),g:me.gs.join(', '),gs:me.gs,s:me.s,u:u||'',ep:me.ep.trim(),w:me.w||'',a:me.a,img:me.img||'',src:me.src||'',cp:me.cp||null,tc:me.tc||'',tid:me.tid&&t===me.tq?me.tid:'',...(me.sa?{sa:me.sa,tr:me.tr||0}:{})},id=me.id;
- if(id){const ok=await patch(id,o);sending=false;if(!ok){if(z.isConnected)z.textContent=lbl;return}const was=items.get(id);items.set(id,{...was,...o});me.ok=1;tidy([...(me.ups||[]),...(me.was||[])],[o.img,o.src]);draw();sync(was);closeCard();return}
+ if(id){const ok=await patch(id,o);sending=false;if(!ok){if(z.isConnected)z.textContent=lbl;return}const was=items.get(id);items.set(id,{...was,...o});me.ok=1;tidy([...(me.ups||[]),...(me.was||[])],[o.img,o.src]);draw();sync(was);if(D===me)closeCard();else toast('Alterações salvas.');return}
  hold=true;const ref=db?.collection('titles').doc(),full={...o,by:uid||'',at:Date.now(),r:{}},ok=await save(()=>ref.set(full));sending=false;hold=false;if(!ok){if(z.isConnected)z.textContent=lbl;draw();return}
+ if(D!==me){me.ok=1;tidy(me.ups||[],[o.img,o.src]);draw();toast('Adicionado à lista.');return}
  V.tab=o.w?'v':'q';V.q='';$('q').value='';if(!pass({...full,id:ref.id},F(),V.tab))wipe();keep();
  items.has(ref.id)||items.set(ref.id,{...full,id:ref.id});const a=$('pv').getBoundingClientRect();flying=V.sheet?null:ref.id;draw();
  // o pôster sai do cartão e pousa no lugar dele no mural
@@ -670,6 +695,7 @@ function openRate(id,btn){const d=items.get(id);if(!d||hold)return;if(ro)return 
   const end=e=>{if(!drag)return;const g=drag;drag=null;if(g.m<5&&e.type==='pointerup'){const b=R.getBoundingClientRect();return snap(rv+(e.clientX-b.left-b.width/2)/(G*4))}const a=g.h[0],z=g.h.at(-1),sp=e.timeStamp-z[0]>60?0:(z[1]-a[1])/Math.max(8,z[0]-a[0]);snap(rv-sp*90/(G*4))};R.onpointerup=R.onpointercancel=end;
   $('rg').oninput=e=>snap(+e.target.value);
   const go=async n=>{if(hold)return;const w=/^\d{4}-/.test($('rd').value)?$('rd').value:today(),r={c:$('rc').value.trim().slice(0,280)};if(n!==null)r.n=n;const b=$('rs');b.textContent='Salvando';hold=true;const ok=await patch(id,{w,ep:'',r:{[uid]:r}});if(!ok){hold=false;b.textContent='Salvar nota';draw();return}
+   if(!b.isConnected){hold=false;draw();sync(d);toast('Nota salva.');return}
    if(d.w){hold=false;draw();sync(d);closeCard();return}launch(id,d)};
   $('rs').onclick=()=>go(val);$('rn')&&($('rn').onclick=()=>go(null))},()=>{f?.kill();cancelAnimationFrame(raf)})}
 
@@ -848,13 +874,13 @@ const ideias=window.ideias=(()=>{
   const mostra=async r=>{foi=true;clearTimeout(lento);pag=[];if(cedo)return pinta(r);const L=livres(r.L).slice(0,10);pag=L;const f=620-(performance.now()-t0);if(f>0)await wait(f);if(ctl===me&&$('rcc')===c)pinta(r)};
   try{await monta(me.signal,mostra)}catch(e){clearTimeout(lento);if(foi||me.signal.aborted||$('rcc')!==c)return;$('rn').innerHTML='<p class="hp">Não consegui buscar as ideias agora. Confira a conexão.</p><button class="b" id="rten">Tentar de novo</button>';$('rten').onclick=carrega}}
  // adianta só a primeira etapa, uma vez, quando a lista já abriu e está parada. São uns 20 pedidos pequenos; depois fica guardado
- let pre=null;async function adianta(){if(pre||ctl||!ready||document.hidden||V.tab!=='q'||!items.size||navigator.connection?.saveData||performance.now()-ls<1200||!$('ca').hidden||!$('ov').hidden)return ready&&!pre?void setTimeout(adianta,4000):0;
+ let pre=null;async function adianta(){if(pre||ctl||!ready||document.hidden||V.tab!=='q'||!items.size||performance.now()-ls<1200||!$('ca').hidden||!$('ov').hidden)return ready&&!pre?void setTimeout(adianta,4000):0;if(navigator.connection?.saveData)return;
   pre=new AbortController();try{await monta(pre.signal,r=>{for(const x of livres(r.L).slice(0,3)){const i=new Image;i.src='https://image.tmdb.org/t/p/w185'+C.f[x.k].p}},true)}catch{}}
  function abre(btn){if(hold)return;pre?.abort();pag=[];vistos.clear();abertos.clear();if(!openCard(btn,'rc','Para vocês','<div id="rcc" data-i></div>',()=>{const c=$('rcc');c.onclick=e=>{const j=e.target.closest('[data-j]');if(j){const id=j.dataset.j;closeCard().then(()=>openView(id));return}
    const x=e.target.closest('.rk'),k=x?.dataset.k;if(!k)return;if(e.target.closest('[data-q]'))poe(k,x);else if(e.target.closest('[data-n]'))nao(k,x);else{const o=e.target.closest('[data-o]');if(o){const a=!abertos.has(k);a?abertos.add(k):abertos.delete(k);o.textContent=a?'Fechar sinopse':'Sinopse';o.setAttribute('aria-expanded',a);x.querySelector('.so1').hidden=!a}}};carrega()},()=>{ctl?.abort();ctl=null}))return}
  /* Renovação dos dados do TMDB: ao abrir o site, relê até 10 títulos que não são conferidos há mais de 30 dias.
     O streaming acompanha o que mudou, mas o que a pessoa marcou ou tirou à mão continua como ela deixou. */
- let renovando=false;async function renova(){if(renovando||!ready||ro||document.hidden)return;renovando=true;let n=0;
+ let renovando=false;async function renova(){if(renovando||!ready||ro||document.hidden||!lista.pronta)return;renovando=true;let n=0;
   const velhos=[...items.values()].filter(d=>Date.now()-(d.tr||d.at||0)>NF*HOJE).sort((a,b)=>(a.tr||a.at||0)-(b.tr||b.at||0));
   try{for(const d of velhos){if(n>=10)break;const id=await codigo(d).catch(()=>null);if(!id)continue;n++;
    const f=await tmdb.pede('/'+id.replace(':','/'),'&append_to_response=watch/providers').catch(()=>null);if(!f)continue;
@@ -864,7 +890,7 @@ const ideias=window.ideias=(()=>{
    if(js(fim)!==js(s))o.s=fim;if(!a.y)o.y=(f.release_date||f.first_air_date||'').slice(0,4);
    // pôster oficial que saiu do ar é trocado pelo atual; recorte e imagem colada ficam como estão
    if(f.poster_path&&a.img===a.src&&/^https:\/\/image\.tmdb\.org\//.test(a.img||'')&&!a.img.endsWith(f.poster_path)&&!await load(a.img).then(()=>1,()=>0)&&navigator.onLine)o.img=o.src='https://image.tmdb.org/t/p/w500'+f.poster_path;
-   if(!await patch(d.id,o))break;await pausa(250)}}finally{guarda();renovando=false}}
+   if(!await patch(d.id,o,true))break;await pausa(250)}}finally{guarda();renovando=false}}
  const api={abre,adianta,renova,ms:0};return api})();
 $('pvc').onclick=e=>ideias.abre(e.currentTarget);
 
@@ -889,7 +915,7 @@ const perfil=(()=>{let im=null,z=1,x=0,y=0,mudou=false,fo='',nova=0;const L=132,
  return{abre,dados,mexeu:()=>mudou}})();
 $('wc').innerHTML=COL.map((c,i)=>`<label style="--c:${c}"><input type="radio" name="cor" id="cor${i}" value="${c}" aria-label="Cor ${i+1}"><span></span></label>`).join('');
 const VER='Este acesso só deixa ver. Para adicionar filmes e dar nota, entre com uma conta que tenha permissão de edição.';
-const guard=()=>{try{if(uid.startsWith('g_'))localStorage.sdEu=uid}catch{}};let asked=false,then=null;function ask(cb){if($('who').open||!uid)return;then=cb||null;const m=who(uid),used=people.map(p=>p.c);$('wn').value=m?.n||$('wn').value;const G=m?[]:people.filter(p=>p.id.startsWith('g_'));$('wj').hidden=!G.length;$('wj').innerHTML=G.map(p=>`<button type="button" class="b" data-j="${E(p.id)}">${av(p)}Sou ${E(p.n)}</button>`).join('');const c=m?.c||COL.find(c=>!used.includes(c))||COL[0];$('cor'+Math.max(0,COL.indexOf(c))).checked=true;$('wx').textContent=m?'Cancelar':'Agora não';$('wt').textContent=m?'Seu perfil':'Como você quer aparecer aqui?';perfil.abre(m);$('who').showModal()}
+const guard=()=>{try{if(uid.startsWith('g_'))localStorage.sdEu=uid}catch{}};let asked=false,then=null;function ask(cb){if($('who').open||!uid)return;then=cb||null;const m=who(uid),used=people.map(p=>p.c);$('wn').value=m?.n||$('wn').value;const G=m?[]:people.filter(p=>p.id.startsWith('g_'));$('wj').hidden=!G.length;$('wj').innerHTML=G.map(p=>`<button type="button" class="b" data-j="${E(p.id)}">${av(p)}Sou ${E(p.n)}</button>`).join('');const c=m?.c||COL.find(c=>!used.includes(c))||COL[0];$('cor'+Math.max(0,COL.indexOf(c))).checked=true;$('wx').textContent=m?'Cancelar':'Agora não';$('wt').textContent=m?'Seu perfil':'Como você quer aparecer aqui?';perfil.abre(m);$('who').showModal();window.chaves?.()}
 $('wf').onsubmit=async e=>{e.preventDefault();const n=$('wn').value.trim();if(!n)return;const c=document.querySelector('[name=cor]:checked').value,at=who(uid)?.at||Date.now(),ft=perfil.dados();if(await save(()=>who(uid)?db.doc('people/'+uid).update({n,c,at,...ft}):db.doc('people/'+uid).set({n,c,at,...ft}),()=>{ro=true;$('who').close();say(VER);scrollTo({top:0,behavior:'smooth'})})){guard();say('');$('who').close();const f=then;then=null;f&&setTimeout(f,ms(250))}};
 $('wj').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;uid=b.dataset.j;guard();PV++;$('who').close();faces();draw();const f=then;then=null;f&&setTimeout(f,ms(250))};
 $('wx').onclick=$('wfx').onclick=()=>{then=null;$('who').close()};
@@ -903,7 +929,7 @@ $('duo').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('inv'in 
 
 /* ---- início ---- */
 const say=m=>{$('note').hidden=!m;$('note').textContent=m||''};
-function ghosts(){const g=$('grid'),n=innerWidth<600?2:4;g.style.height='560px';for(let i=0;i<n*2;i++){const x=document.createElement('div');x.className='gh';const w=100/n;x.style.cssText=`left:${i%n*w}%;width:calc(${w}% - 14px);top:${i<n?0:[300,240,330,270][i%4]}px;height:${i<n?[284,224,314,254][i%4]:240}px;animation-delay:${i*90}ms`;g.append(x)}}
+function ghosts(){if(ready||document.querySelector('.gh'))return;const g=$('grid'),n=innerWidth<600?2:4;g.style.height='560px';for(let i=0;i<n*2;i++){const x=document.createElement('div');x.className='gh';const w=100/n;x.style.cssText=`left:${i%n*w}%;width:calc(${w}% - 14px);top:${i<n?0:[300,240,330,270][i%4]}px;height:${i<n?[284,224,314,254][i%4]:240}px;animation-delay:${i*90}ms`;g.append(x)}}
 async function start(s){
  ghosts();$('bar').hidden=true;
  const slow=setTimeout(()=>say('A lista está demorando a responder. Ela aparece aqui assim que a conexão voltar.'),10000);
@@ -917,23 +943,51 @@ async function start(s){
  const bad=()=>{clearTimeout(slow);say('A conexão com a lista caiu. Feche e abra a página para continuar.')};
  db.collection('titles').onSnapshot(q=>{const was=items.get(O.id),old=items;let ch=q.docs.length!==old.size;items=new Map(q.docs.map(x=>{const d=norm(x,old.get(x.id));if(d!==old.get(x.id))ch=true;return[x.id,d]}));
   if(!q.metadata.fromCache||q.size){g1=true;if(!q.metadata.fromCache&&ready&&!ro&&$('note').textContent!==VER)say('')}if(!ready)go();else if(ch){draw();sync(was)}},bad);
- db.collection('people').onSnapshot(q=>{const P=q.docs.map(x=>({...x.data(),id:x.id})).map(p=>({...p,n:String(p.n||'Alguém')})).sort((a,b)=>(a.at||0)-(b.at||0)),sg=JSON.stringify(P.map(({nx,...p})=>p)),ch=sg!==PS;if(ch){PS=sg;people=P;PV++}else for(const p of people)p.nx=P.find(x=>x.id===p.id)?.nx;if(!q.metadata.fromCache||q.size)g2=true;if(!ready)return go();if(ch){faces();draw();if(O.mode==='view'&&!hold&&items.has(O.id))view(items.get(O.id),true)}},bad)}
+ db.collection('people').onSnapshot(q=>{const P=q.docs.map(x=>({...x.data(),id:x.id})).map(p=>({...p,n:String(p.n||'Alguém')})).sort((a,b)=>(a.at||0)-(b.at||0)),sg=JSON.stringify(P.map(({nx,...p})=>p),ord),ch=sg!==PS;if(ch){PS=sg;people=P;PV++}else for(const p of people)p.nx=P.find(x=>x.id===p.id)?.nx;if(!q.metadata.fromCache||q.size)g2=true;if(!ready)return go();if(ch){faces();draw();if(O.mode==='view'&&!hold&&items.has(O.id))view(items.get(O.id),true)}},bad)}
 
 // Entrada: conta, depois a lista do casal (criar ou entrar por convite)
 (async()=>{
-const sb=lista.sb,g=$('gate'),x=$('gx'),q=new URLSearchParams(location.search),conv=q.get('convite')||(()=>{try{return localStorage.sdConvite||''}catch{return''}})();
+if(!window.lista)return;
+const sb=lista.sb,g=$('gate'),x=$('gx'),q=new URLSearchParams(location.search);let conv=q.get('convite')||(()=>{try{return localStorage.sdConvite||''}catch{return''}})();
 if(q.get('convite')){try{localStorage.sdConvite=q.get('convite')}catch{}history.replaceState(null,'',location.pathname)}
 const LOGO=document.querySelector('.logo svg').outerHTML;
 const tela=h=>{x.innerHTML=`<div class="lg">${LOGO}Sessão dupla</div>`+h;g.hidden=false;x.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'})};
-const msg=e=>{const m=String(e?.message||e);return /Invalid login/i.test(m)?'E-mail ou senha incorretos.':/already registered|already exists/i.test(m)?'Esse e-mail já tem conta. Toque em "Já tenho conta".':/at least 6|Password should be at/i.test(m)?'A senha precisa de pelo menos 6 caracteres.':/lista cheia/.test(m)?'Essa lista já tem duas pessoas.':/convite invalido/.test(m)?'Esse convite não existe mais. Peça um novo link.':/confirm/i.test(m)?'Confirme seu e-mail pelo link que chegou e volte aqui.':/not authorized/i.test(m)?'Ainda não consigo mandar e-mail para esse endereço. Avise quem cuida do site.':/different from the old/i.test(m)?'Escolha uma senha diferente da antiga.':/session missing|expired/i.test(m)?'Esse link não vale mais. Peça outro.':/rate limit|security purposes/i.test(m)?'Muitas tentativas. Espere um pouco e tente de novo.':'Não deu certo. Confira a conexão e tente de novo.'};
+// falta de internet é diferente de conta sem lista, senha errada ou convite vencido
+const rede=e=>e?.name==='AuthRetryableFetchError'||e?.status>=500||/fetch|network|timeout|timed out|abort|load failed/i.test(String(e?.message||e||''));
+const msg=e=>{const m=String(e?.message||e);return rede(e)?'Sem conexão. Confira a internet e tente de novo.':/Invalid login/i.test(m)?'E-mail ou senha incorretos.':/already registered|already exists/i.test(m)?'Esse e-mail já tem conta. Toque em "Entrar".':/at least 6|Password should be at/i.test(m)?'A senha precisa de pelo menos 6 caracteres.':/lista cheia/.test(m)?'Essa lista já tem duas pessoas.':/convite invalido/.test(m)?'Esse convite não existe mais. Peça um novo link.':/confirm/i.test(m)?'Confirme seu e-mail pelo link que chegou e volte aqui.':/not authorized/i.test(m)?'Ainda não consigo mandar e-mail para esse endereço. Avise quem cuida do site.':/different from the old/i.test(m)?'Escolha uma senha diferente da antiga.':/session missing|expired/i.test(m)?'Esse link não vale mais. Peça outro.':/rate limit|security purposes/i.test(m)?'Muitas tentativas. Espere um pouco e tente de novo.':/invalid format|validate email|email address/i.test(m)?'Esse e-mail não parece certo.':/weak|easy to guess/i.test(m)?'Essa senha é fácil de adivinhar. Escolha outra.':'Não deu certo. Tente de novo daqui a pouco.'};
+/* ---- Face ID (chave de acesso): o aparelho confere a pessoa e assina o pedido; o site nunca recebe o rosto nem a digital ---- */
+const UA=navigator.userAgent,[APA,BIO]=/iPhone/.test(UA)?['iPhone','Face ID']:/iPad/.test(UA)||/Mac/.test(UA)&&navigator.maxTouchPoints>1?['iPad','Face ID ou Touch ID']:/Android/.test(UA)?['Android','digital ou rosto']:/Mac/.test(UA)?['Mac','Touch ID']:/Windows/.test(UA)?['Windows','Windows Hello']:['este aparelho','chave de acesso'];
+const temFace=(async()=>!!await window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.())().catch(()=>false);
+// lembra só se este aparelho já ativou ou recusou, para não oferecer de novo
+const lembra=v=>{try{if(v===undefined)return localStorage.face||'';v?localStorage.face=v:localStorage.removeItem('face')}catch{return''}};
+const msgF=e=>{const c=String(e?.code||''),n=e?.cause?.name||e?.name;return c==='passkey_disabled'?`A entrada com ${BIO} está desligada agora. Use a senha.`:c==='webauthn_credential_not_found'?'Essa chave não vale mais. Entre com a senha e ative de novo no seu perfil.':c==='too_many_passkeys'?'Sua conta já tem o máximo de aparelhos. Desative um deles antes.':/challenge/.test(c)?'Demorou demais. Tente de novo.':n==='NotAllowedError'||/ABORTED/.test(c)?'':/^(ERROR_|webauthn)/.test(c)?`Este aparelho não conseguiu usar ${BIO}. Continue com a senha.`:msg(e)};
+async function ativaFace(){const r=await sb.auth.registerPasskey().catch(error=>({error}));
+ if(r.error){if(r.error.code==='webauthn_credential_exists'||/PREVIOUSLY_REGISTERED/.test(r.error.code)){lembra('sim');return''}return msgF(r.error)||'Não foi ativado. Você pode tentar de novo quando quiser.'}
+ lembra('sim');await sb.auth.passkey.update({passkeyId:r.data.id,friendlyName:APA}).catch(()=>{});return''}
+async function comFace(e){const b=e.currentTarget,t=b.textContent;b.disabled=true;b.textContent='Aguarde';$('lr').textContent='';const r=await sb.auth.signInWithPasskey().catch(error=>({error}));
+ if(r.error||!r.data?.session){if(r.error?.code==='webauthn_credential_not_found')lembra('');$('lr').textContent=msgF(r.error)||`Não deu para entrar assim. Se ${BIO} ainda não foi ativado para a sua conta, entre com a senha e ative no seu perfil.`;b.disabled=false;b.textContent=t;return}lembra('sim');entrar()}
+// oferecida uma vez, logo depois de entrar com a senha
+async function oferece(){if(lembra()||!await temFace)return;const r=await sb.auth.passkey.list().catch(error=>({error}));if(r.error||r.data?.some(k=>k.friendly_name===APA))return;
+ tela(`<h2>Entrar com ${BIO} da próxima vez?</h2><p>Você entra sem digitar a senha. Ela continua valendo, e o site nunca recebe seu rosto nem sua digital: quem confere é o próprio aparelho.</p><p class="er" id="lr" role="alert"></p><button class="b k" id="fs">Ativar ${BIO}</button><p class="sw"><button id="fn">Agora não</button></p>`);
+ await new Promise(ok=>{$('fn').onclick=()=>{lembra('nao');ok()};$('fs').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Aguarde';const m=await ativaFace();if(!m){toast(BIO+' ativado.');return ok()}$('lr').textContent=m;b.disabled=false;b.textContent='Tentar de novo'}})}
+// no perfil: mostra onde está ativado, ativa e desativa
+window.chaves=async()=>{const p=$('fcs'),eu=sb.auth;if(!p)return;const r=await eu.passkey.list().catch(error=>({error}));if(r.error){p.hidden=true;return}
+ const L=r.data||[],dia=s=>new Date(s).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.','').replace(' de ',' '),pode=await temFace&&(lembra()!=='sim'||!L.length);
+ p.innerHTML=L.map(k=>`<p><span>Sem senha: <b>${E(k.friendly_name||'aparelho')}</b>, ${dia(k.created_at)}</span><button type="button" class="lk" data-k="${E(k.id)}">Desativar</button></p>`).join('')+(pode?`<p><span>Entrar sem digitar a senha</span><button type="button" class="lk" data-liga>Ativar ${BIO}</button></p>`:'')+'<p class="er" role="alert" hidden></p>';p.hidden=!L.length&&!pode;
+ const er=p.querySelector('.er'),diz=m=>{er.hidden=!m;er.textContent=m||''};
+ p.onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;diz('');
+  if('liga'in b.dataset){const t=b.textContent;b.disabled=true;b.textContent='Aguarde';const m=await ativaFace();if(m){diz(m);b.disabled=false;b.textContent=t;return}toast(BIO+' ativado.');return chaves()}
+  if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Desativar mesmo?';setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.ok;b.textContent='Desativar'}},3500);return}
+  b.disabled=true;const r=await eu.passkey.delete({passkeyId:b.dataset.k}).catch(error=>({error}));if(r.error){diz(msg(r.error));b.disabled=false;delete b.dataset.ok;b.textContent='Desativar';return}lembra('');toast('Desativado. Para entrar nesse aparelho, use a senha.');chaves()}};
 function login(novo){
  tela(`<h2>${conv?'Você foi convidado para uma lista':novo?'Crie sua conta':'Entre na sua conta'}</h2><p>${conv?'Crie uma conta ou entre na sua. Depois vocês veem e avaliam os mesmos filmes.':'Guardem juntos os filmes, séries e animações que querem ver, e deem nota ao que já viram.'}</p>
- <form id="lf"><label class="l" for="le">E-mail<input class="f" id="le" type="email" autocomplete="email" required></label><label class="l" for="lp">Senha<input class="f" id="lp" type="password" minlength="6" autocomplete="${novo?'new-password':'current-password'}" required></label><p class="er" id="lr" role="alert"></p><button class="b k">${novo?'Criar conta':'Entrar'}</button></form>${novo?'':'<p class="sw" style="margin:-8px 0 -10px"><button id="ls">Esqueci a senha</button></p>'}
+ <form id="lf"><label class="l" for="le">E-mail<input class="f" id="le" type="email" autocomplete="email" required></label><label class="l" for="lp">Senha<input class="f" id="lp" type="password" minlength="6" autocomplete="${novo?'new-password':'current-password'}" required></label><p class="er" id="lr" role="alert"></p><button class="b k">${novo?'Criar conta':'Entrar'}</button><button type="button" class="b o" id="lf1" hidden>Entrar com ${BIO}</button></form>${novo?'':'<p class="sw" style="margin:-8px 0 -10px"><button id="ls">Esqueci a senha</button></p>'}
  <p class="sw">${novo?'Já tem conta?':'Primeira vez aqui?'} <button id="lt">${novo?'Entrar':'Criar conta'}</button></p><p class="sw pv2">${novo?'Ao criar a conta, você concorda com o uso dos dados descrito em ':''}<a href="privacidade.html">Privacidade e créditos</a>${novo?'.':''}</p>`);
  $('lt').onclick=()=>login(!novo);if($('ls'))$('ls').onclick=()=>esqueci($('le').value.trim());
- $('lf').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('lf').querySelector('.k');b.disabled=true;b.textContent='Aguarde';const a={email:$('le').value.trim(),password:$('lp').value};
+ const f=$('lf1');f.onclick=comFace;if(!novo)temFace.then(t=>{f.hidden=!t;if(t&&lembra()==='sim'){f.className='b k';$('lf').prepend(f);f.after($('lr'));$('lf').querySelector('.b.k:not(#lf1)').className='b o'}});
+ $('lf').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('lf').querySelector('.b:not(#lf1)');b.disabled=true;$('lr').textContent='';b.textContent='Aguarde';const a={email:$('le').value.trim(),password:$('lp').value};
   const r=novo?await sb.auth.signUp(a):await sb.auth.signInWithPassword(a);
-  if(r.error||!r.data.session){$('lr').textContent=r.error?msg(r.error):msg('confirm');b.disabled=false;b.textContent=novo?'Criar conta':'Entrar';return}entrar()}}
+  if(r.error||!r.data.session){$('lr').textContent=r.error?msg(r.error):msg('confirm');b.disabled=false;b.textContent=novo?'Criar conta':'Entrar';return}await oferece();entrar()}}
 function esqueci(em='',aviso=''){
  tela(`<h2>Esqueceu a senha?</h2><p>${aviso||'Diga o e-mail da sua conta. Mandamos um link para você criar uma senha nova.'}</p>
  <form id="lf"><label class="l" for="le">E-mail<input class="f" id="le" type="email" autocomplete="email" value="${E(em)}" required></label><p class="er" id="lr" role="alert"></p><button class="b k">Mandar o link</button></form><p class="sw"><button id="lt">Voltar para entrar</button></p>`);
@@ -945,29 +999,54 @@ function novaSenha(){
  tela(`<h2>Crie uma senha nova</h2><p>Use pelo menos 6 caracteres. Sua lista e suas notas continuam iguais.</p>
  <form id="lf"><label class="l" for="lp">Senha nova<input class="f" id="lp" type="password" minlength="6" autocomplete="new-password" required></label><p class="er" id="lr" role="alert"></p><button class="b k">Salvar e entrar</button></form>`);
  $('lf').onsubmit=async e=>{e.preventDefault();const b=$('lf').querySelector('.k');b.disabled=true;b.textContent='Aguarde';const r=await sb.auth.updateUser({password:$('lp').value});
-  if(r.error){$('lr').textContent=msg(r.error);b.disabled=false;b.textContent='Salvar e entrar';return}entrar()}}
-async function entrar(){
- const{data:{session:s}}=await sb.auth.getSession();if(volta){history.replaceState(null,'',location.pathname);const v=volta;volta='';if(v==='nova'&&s)return novaSenha();if(!s)return esqueci('','Esse link não vale mais ou já foi usado. Peça outro com o e-mail da sua conta.')}if(!s)return login(!!conv);const me=s.user.id;
- let id=null;
- if(conv){const r=await sb.rpc('join_list',{c:conv});try{localStorage.removeItem('sdConvite')}catch{}if(r.error){tela(`<h2>Não deu para entrar</h2><p>${msg(r.error)}</p><button class="b k" id="go">Continuar</button>`);await new Promise(ok=>$('go').onclick=ok)}else id=r.data}
- if(!id){const r=await sb.from('members').select('list_id').eq('user_id',me).limit(1);id=r.data?.[0]?.list_id||null}
- if(!id){tela(`<h2>Comece a lista de vocês</h2><p>Crie a lista e depois mande o convite para a outra pessoa.</p><button class="b k" id="nl">Criar nossa lista</button><p class="er" id="lr"></p><p class="sw"><button id="sa">Sair da conta</button></p>`);
-  $('sa').onclick=sair;await new Promise(ok=>$('nl').onclick=async()=>{$('nl').disabled=true;const r=await sb.rpc('create_list');if(r.error){$('lr').textContent=msg(r.error);$('nl').disabled=false;return}id=r.data.id;ok()})}
- let L=await sb.from('lists').select('code,legacy').eq('id',id).single();window.codigoLista=L.data?.code||'';
+  if(r.error){$('lr').textContent=msg(r.error);b.disabled=false;b.textContent='Salvar e entrar';return}await oferece();entrar()}}
+// tudo o que depende da internet passa por aqui. Se falhar, a lista guardada continua na tela, ou aparece um botão para tentar de novo
+let aberto=false,indo=false,espera=2;
+async function entrar(){if(indo)return;indo=true;try{await abreLista();espera=2}catch(e){
+  if(aberto){say('Sem conexão. Esta é a cópia da lista neste aparelho, e ela se atualiza sozinha quando a internet voltar.');setTimeout(()=>document.hidden||entrar(),espera*1000);espera=Math.min(60,espera*2)}
+  else{tela(`<h2>${rede(e)?'Sem conexão':'Não consegui abrir sua lista'}</h2><p>${rede(e)?'Confira a internet. Sua lista e suas notas continuam guardadas.':'Suas notas continuam guardadas. Tente de novo daqui a pouco.'}</p><button class="b k" id="nt">Tentar de novo</button>`);$('nt').onclick=e=>{e.currentTarget.disabled=true;e.currentTarget.textContent='Tentando';entrar()}}
+ }finally{indo=false}}
+const falta=()=>!lista.pronta&&($('nt')||aberto);addEventListener('online',()=>falta()&&entrar());document.addEventListener('visibilitychange',()=>!document.hidden&&aberto&&falta()&&entrar());
+const certo=async p=>{const r=await p;if(r.error)throw r.error;return r.data};
+const mostra=()=>{document.querySelectorAll('[data-em]').forEach(e=>e.textContent=lista.email);document.querySelectorAll('.cta').forEach(e=>e.hidden=false);
+ if(!g.hidden)g.animate({opacity:[1,0]},{duration:300,fill:'forwards'}).finished.then(()=>{g.hidden=true;g.getAnimations().forEach(a=>a.cancel())});if(!aberto){aberto=true;start()}};
+async function abreLista(){
+ // com login e cópia neste aparelho, a lista aparece antes de qualquer pedido à internet
+ if(!aberto&&!volta&&!conv){const c=lista.local();if(c){lista.usar(c);mostra()}else if(lista.temLogin())ghosts()}
+ if(navigator.onLine===false)throw Error('network');
+ const{data:{session:s},error}=await sb.auth.getSession();if(error&&rede(error))throw error;
+ if(volta){history.replaceState(null,'',location.pathname);const v=volta;volta='';if(v==='nova'&&s)return novaSenha();if(!s)return esqueci('','Esse link não vale mais ou já foi usado. Peça outro com o e-mail da sua conta.')}
+ if(!s){if(aberto){lista.esquece();return location.reload()}return login(!!conv)}
+ const me=s.user.id,minha=async()=>(await certo(lista.le(()=>sb.from('members').select('list_id,n:data->>n,lists(code,legacy)').eq('user_id',me).order('joined_at',{ascending:false}).limit(1))))[0];
+ let M=await minha();
+ if(conv){const larga=()=>{conv='';try{localStorage.removeItem('sdConvite')}catch{}};
+  if(M?.lists?.code===conv)larga();
+  else{let vai=true;
+   // quem já tem uma lista com títulos decide antes de trocar
+   if(M){const r=await lista.le(()=>sb.from('titles').select('id',{count:'exact',head:true}).eq('list_id',M.list_id));if(r.error)throw r.error;if(r.count){tela(`<h2>Trocar de lista?</h2><p>Você já tem uma lista com ${r.count} ${r.count===1?'título':'títulos'}. Se aceitar este convite, o site passa a abrir a lista nova. A atual continua guardada, e volta se você abrir o convite dela.</p><button class="b k" id="go">Ficar na minha lista</button><button class="b o" id="tr">Aceitar o convite</button>`);vai=await new Promise(ok=>{$('go').onclick=()=>ok(false);$('tr').onclick=()=>ok(true)})}}
+   if(!vai)larga();
+   else{const r=await sb.rpc('join_list',{c:conv});if(r.error&&rede(r.error))throw r.error;larga();
+    if(r.error){tela(`<h2>Não deu para entrar</h2><p>${msg(r.error)}</p><button class="b k" id="go">Continuar</button>`);await new Promise(ok=>$('go').onclick=ok)}else M=await minha()}}}
+ if(!M){tela(`<h2>Comece a lista de vocês</h2><p>Crie a lista e depois mande o convite para a outra pessoa.</p><button class="b k" id="nl">Criar nossa lista</button><p class="er" id="lr" role="alert"></p><p class="sw"><button id="sa">Sair da conta</button></p>`);
+  $('sa').onclick=sair;await new Promise(ok=>$('nl').onclick=async()=>{$('nl').disabled=true;const r=await sb.rpc('create_list');if(r.error){$('lr').textContent=msg(r.error);$('nl').disabled=false;return}ok()});M=await minha()}
+ const id=M.list_id;
+ // a conta passou para outra lista em outro aparelho: a cópia daqui não serve mais
+ if(aberto&&lista.id!==id){lista.esquece();return location.reload()}
+ window.codigoLista=M.lists?.code||'';lista.email=s.user.email||'';
  // lista trazida de outro lugar: cada um diz quem era, e as notas antigas passam para a conta nova
- const leg=Object.entries(L.data?.legacy||{}),eu=await sb.from('members').select('data').eq('list_id',id).eq('user_id',me).single();
- if(leg.length&&!eu.data?.data?.n){tela(`<h2>Quem é você?</h2><p>Esta lista já tem filmes e notas. Escolha seu nome para as suas notas continuarem com você.</p><div class="row">${leg.map(([k,v])=>`<button class="b k" data-o="${E(k)}" style="flex:1">${E(v.n||'?')}</button>`).join('')}</div><p class="er" id="lr"></p><p class="sw"><button id="nn">Não sou nenhum dos dois</button></p>`);
+ const leg=Object.entries(M.lists?.legacy||{});
+ if(leg.length&&!M.n){tela(`<h2>Quem é você?</h2><p>Esta lista já tem filmes e notas. Escolha seu nome para as suas notas continuarem com você.</p><div class="row">${leg.map(([k,v])=>`<button class="b k" data-o="${E(k)}" style="flex:1">${E(v.n||'?')}</button>`).join('')}</div><p class="er" id="lr" role="alert"></p><p class="sw"><button id="nn">Não sou nenhum dos dois</button></p>`);
   await new Promise(ok=>{$('nn').onclick=ok;x.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('claim_person',{l:id,old:b.dataset.o});if(r.error){$('lr').textContent=msg(r.error);b.disabled=false;return}ok()})})}
- document.querySelectorAll('[data-em]').forEach(e=>e.textContent=s.user.email||'');document.querySelectorAll('.cta').forEach(e=>e.hidden=false);
- await lista.abrir(id,me);
- g.animate({opacity:[1,0]},{duration:300,fill:'forwards'}).finished.then(()=>{g.hidden=true;g.getAnimations().forEach(a=>a.cancel())});start()}
+ await lista.abrir(id,me);mostra()}
+// login encerrado de verdade (senha trocada, conta apagada em outro aparelho): volta para a entrada em vez de só falhar ao salvar
+let saindo=false;sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&aberto&&!saindo){saindo=true;lista.esquece();location.reload()}});
 // apagar a conta: tudo acontece numa função do banco, que só age sobre quem está logado
 $('dl').onclick=()=>{$('who').close();const o=people.find(p=>p.id!==uid);$('dt').textContent=o?`Seu login, sua foto, suas notas e seus comentários somem. Os títulos continuam na lista de ${o.n}, sem o seu nome.`:'Seu login, sua foto e a lista inteira somem, com todos os títulos e notas.';$('di').value='';$('de').textContent='';$('dk').disabled=true;$('dk').textContent='Apagar para sempre';$('del').showModal()};
 $('di').oninput=e=>$('dk').disabled=e.target.value.trim().toLowerCase()!=='apagar';$('dx').onclick=()=>$('del').close();
-$('df').onsubmit=async e=>{e.preventDefault();const b=$('dk');if(b.disabled)return;b.disabled=true;b.textContent='Apagando';const r=await sb.rpc('delete_account').catch(e=>({error:e}));if(r.error){$('de').textContent='Não consegui apagar agora. Confira a conexão e tente de novo.';b.disabled=false;b.textContent='Apagar para sempre';return}
- $('del').close();try{for(const k of Object.keys(localStorage))if(/^sd/.test(k))localStorage.removeItem(k);await sb.auth.signOut({scope:'local'})}catch{}
+$('df').onsubmit=async e=>{e.preventDefault();const b=$('dk');if(b.disabled)return;b.disabled=true;b.textContent='Apagando';saindo=true;const r=await sb.rpc('delete_account').catch(e=>({error:e}));if(r.error){saindo=false;$('de').textContent='Não consegui apagar agora. Confira a conexão e tente de novo.';b.disabled=false;b.textContent='Apagar para sempre';return}
+ $('del').close();lista.esquece();lembra('');try{await sb.auth.signOut({scope:'local'})}catch{}
  tela('<h2>Conta apagada</h2><p>Seus dados saíram do Sessão dupla. Obrigado por ter usado.</p><button class="b k" id="ok1">Voltar ao início</button>');$('ok1').onclick=()=>location.reload()};
-async function sair(){await sb.auth.signOut({scope:'local'});try{localStorage.removeItem('sdEu');localStorage.removeItem('sdR4');localStorage.removeItem('sdConvite')}catch{}location.reload()}
+async function sair(){saindo=true;lista.esquece();await sb.auth.signOut({scope:'local'}).catch(()=>{});location.reload()}
 window.convidar=()=>{const u=location.origin+location.pathname+'?convite='+codigoLista;$('cl1').value=u;$('cw').href='https://wa.me/?text='+encodeURIComponent('Vem montar nossa lista de filmes comigo: '+u);$('conv').showModal()};
 $('cc').onclick=async()=>{try{await navigator.clipboard.writeText($('cl1').value);$('cc').textContent='Copiado'}catch{$('cl1').select()}setTimeout(()=>$('cc').textContent='Copiar link',1800)};
 $('cfx').onclick=()=>$('conv').close();
