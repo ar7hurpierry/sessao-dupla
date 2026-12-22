@@ -750,7 +750,12 @@ async function entrar(){
  if(!id){const r=await sb.from('members').select('list_id').eq('user_id',me).limit(1);id=r.data?.[0]?.list_id||null}
  if(!id){tela(`<h2>Comece a lista de vocês</h2><p>Crie a lista e depois mande o convite para a outra pessoa.</p><button class="b k" id="nl">Criar nossa lista</button><p class="er" id="lr"></p><p class="sw"><button id="sa">Sair da conta</button></p>`);
   $('sa').onclick=sair;await new Promise(ok=>$('nl').onclick=async()=>{$('nl').disabled=true;const r=await sb.rpc('create_list');if(r.error){$('lr').textContent=msg(r.error);$('nl').disabled=false;return}id=r.data.id;ok()})}
- await lista.abrir(id,me);const L=await sb.from('lists').select('code').eq('id',id).single();window.codigoLista=L.data?.code||'';
+ let L=await sb.from('lists').select('code,legacy').eq('id',id).single();window.codigoLista=L.data?.code||'';
+ // lista trazida de outro lugar: cada um diz quem era, e as notas antigas passam para a conta nova
+ const leg=Object.entries(L.data?.legacy||{}),eu=await sb.from('members').select('data').eq('list_id',id).eq('user_id',me).single();
+ if(leg.length&&!eu.data?.data?.n){tela(`<h2>Quem é você?</h2><p>Esta lista já tem filmes e notas. Escolha seu nome para as suas notas continuarem com você.</p><div class="row">${leg.map(([k,v])=>`<button class="b k" data-o="${E(k)}" style="flex:1">${E(v.n||'?')}</button>`).join('')}</div><p class="er" id="lr"></p><p class="sw"><button id="nn">Não sou nenhum dos dois</button></p>`);
+  await new Promise(ok=>{$('nn').onclick=ok;x.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('claim_person',{l:id,old:b.dataset.o});if(r.error){$('lr').textContent=msg(r.error);b.disabled=false;return}ok()})})}
+ await lista.abrir(id,me);
  g.animate({opacity:[1,0]},{duration:300,fill:'forwards'}).finished.then(()=>{g.hidden=true;g.getAnimations().forEach(a=>a.cancel())});start()}
 async function sair(){await sb.auth.signOut();try{localStorage.removeItem('sdEu');localStorage.removeItem('sdConvite')}catch{}location.reload()}
 window.convidar=()=>{const u=location.origin+location.pathname+'?convite='+codigoLista;$('cl1').value=u;$('cw').href='https://wa.me/?text='+encodeURIComponent('Vem montar nossa lista de filmes comigo: '+u);$('conv').showModal()};
