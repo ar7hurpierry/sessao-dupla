@@ -198,7 +198,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 #cd.rc{width:min(100%,560px)}#rcc,#rn{display:grid;gap:22px;align-content:start}#rcc{gap:22px;min-height:min(620px,calc(100dvh - 130px));align-content:start}#rcc section{display:grid}
 .rt{margin:0 0 10px;font-size:15px;font-weight:500}.rj{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rj button{display:grid;gap:7px;align-content:start;text-align:left;transition:transform .25s var(--out)}.rj button:active{transform:scale(.97)}.rj b{font-size:14px;line-height:1.3;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.rt+.rk{border:0;padding-top:2px}.rk>img{width:92px;aspect-ratio:2/3;object-fit:cover;border-radius:7px;background:var(--soft)}
-.rk h3{margin:0 0 3px;font-size:17px;line-height:1.25;font-weight:500;letter-spacing:-.015em;overflow-wrap:anywhere}.rk p{font-size:14px;line-height:1.42}.rk p.q{color:var(--mut)}.rk .lk{min-height:40px}.rk .so1{margin-bottom:10px}.rk .row{grid-column:1/-1;gap:8px;flex-wrap:nowrap}.rk .row .b{flex:1 1 0}@media(max-width:350px){.rk .row .b{flex:1 1 auto;padding:0 8px;font-size:13px}}#to{width:max-content}#ca:not([hidden])~#to{background:light-dark(#fff,#161616);color:light-dark(#161616,#fff);box-shadow:0 8px 26px -6px #000a}.rk .b{padding:0 14px;font-size:14px;border-radius:99px}
+.rk h3{margin:0 0 3px;font-size:17px;line-height:1.25;font-weight:500;letter-spacing:-.015em;overflow-wrap:anywhere}.rk p{font-size:14px;line-height:1.42}.rk p.q{color:var(--mut)}.rk .on:empty{display:none}.rk .lk{min-height:40px}.rk .so1{margin-bottom:10px}.rk .row{grid-column:1/-1;gap:8px;flex-wrap:nowrap}.rk .row .b{flex:1 1 0}@media(max-width:350px){.rk .row .b{flex:1 1 auto;padding:0 8px;font-size:13px}}#to{width:max-content}#ca:not([hidden])~#to{background:light-dark(#fff,#161616);color:light-dark(#161616,#fff);box-shadow:0 8px 26px -6px #000a}.rk .b{padding:0 14px;font-size:14px;border-radius:99px}
 .es i{display:block;border-radius:7px;background:var(--soft);animation:pu 1.100s ease-in-out infinite alternate}.es>i{width:92px;aspect-ratio:2/3}.es div{display:grid;gap:10px;padding-top:4px}.es div i{height:14px}.es div i:nth-child(1){width:70%;height:20px}.es div i:nth-child(3){width:50%}
 </style>
 <div id="gate" hidden><div class="gc" id="gx"></div></div>
@@ -209,6 +209,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 // Camada de dados: Supabase. Cada lista é de duas pessoas, e só elas leem e escrevem nela.
 (()=>{
 const CFG={url:'https://xlnrbfejidppmajwkmji.supabase.co',key:'sb_publishable_YnnV5NrIzasECWqbn_GtaQ_cSJGyrQU'};
+window.volta=/[#&]type=recovery\b/.test(location.hash)?'nova':/error_code=/.test(location.hash)?'venceu':'';
 const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
 window.sbc=sb;
 const plano=o=>o&&typeof o==='object'&&!Array.isArray(o);
@@ -816,7 +817,7 @@ const ideias=window.ideias=(()=>{
  let ctl=null,pag=[],vistos=new Set,abertos=new Set;
  const tem=()=>{const s=new Set,c=cache();for(const d of items.values()){s.add(d.tid||c.t[[d.id,d.t,d.y,d.k].join('|')]);s.add(flat(d.t)+'|'+d.y)}return s};
  const livres=L=>{const t=tem(),n=nx();return L.filter(x=>{const f=C.f[x.k];return f&&!n[x.k]&&!t.has(x.k)&&!t.has(flat(f.t)+'|'+f.y)})};
- const onds=f=>f.lv?'Conferindo onde tem':f.s.length?f.s.map(s=>ST[s][0]).join(', '):'Não achei em streaming';
+ const onds=f=>f.s.map(s=>ST[s][0]).join(', ');
  const onde=k=>{const e=$('rcc')?.querySelector(`[data-k="${k}"] .on`);if(e&&C.f[k])e.textContent=onds(C.f[k])};
  const KD=k=>C.f[k].x[0].includes('g16')?'animacao':tipo(k)==='tv'?'serie':'filme';
  const linha=({k,m})=>{const f=C.f[k],a=abertos.has(k);return`<article class="rk" data-k="${E(k)}"><img src="https://image.tmdb.org/t/p/w185${E(f.p)}" alt="" loading="lazy" decoding="async"><div><h3>${E(f.t)}</h3><p class="q">${E([KIND[KD(k)],f.y,...new Set(f.g.flatMap(canon))].filter(Boolean).slice(0,4).join(', '))}</p>${m?`<p>${E(m)}</p>`:''}<p class="q on">${E(onds(f))}</p>${f.o?`<button class="lk" data-o aria-expanded="${a}">${a?'Fechar sinopse':'Sinopse'}</button><p class="so1" ${a?'':'hidden'}>${E(f.o)}</p>`:''}</div><div class="row"><button class="b k" data-q>Queremos ver</button><button class="b" data-n>Não temos interesse</button></div></article>`};
@@ -881,17 +882,29 @@ const sb=lista.sb,g=$('gate'),x=$('gx'),q=new URLSearchParams(location.search),c
 if(q.get('convite')){try{localStorage.sdConvite=q.get('convite')}catch{}history.replaceState(null,'',location.pathname)}
 const LOGO=document.querySelector('.logo svg').outerHTML;
 const tela=h=>{x.innerHTML=`<div class="lg">${LOGO}Sessão dupla</div>`+h;g.hidden=false;x.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'})};
-const msg=e=>{const m=String(e?.message||e);return /Invalid login/i.test(m)?'E-mail ou senha incorretos.':/already registered|already exists/i.test(m)?'Esse e-mail já tem conta. Toque em "Já tenho conta".':/at least 6|Password should/i.test(m)?'A senha precisa de pelo menos 6 caracteres.':/lista cheia/.test(m)?'Essa lista já tem duas pessoas.':/convite invalido/.test(m)?'Esse convite não existe mais. Peça um novo link.':/confirm/i.test(m)?'Confirme seu e-mail pelo link que chegou e volte aqui.':/rate limit/i.test(m)?'Muitas tentativas. Espere um pouco e tente de novo.':'Não deu certo. Confira a conexão e tente de novo.'};
+const msg=e=>{const m=String(e?.message||e);return /Invalid login/i.test(m)?'E-mail ou senha incorretos.':/already registered|already exists/i.test(m)?'Esse e-mail já tem conta. Toque em "Já tenho conta".':/at least 6|Password should be at/i.test(m)?'A senha precisa de pelo menos 6 caracteres.':/lista cheia/.test(m)?'Essa lista já tem duas pessoas.':/convite invalido/.test(m)?'Esse convite não existe mais. Peça um novo link.':/confirm/i.test(m)?'Confirme seu e-mail pelo link que chegou e volte aqui.':/not authorized/i.test(m)?'Ainda não consigo mandar e-mail para esse endereço. Avise quem cuida do site.':/different from the old/i.test(m)?'Escolha uma senha diferente da antiga.':/session missing|expired/i.test(m)?'Esse link não vale mais. Peça outro.':/rate limit|security purposes/i.test(m)?'Muitas tentativas. Espere um pouco e tente de novo.':'Não deu certo. Confira a conexão e tente de novo.'};
 function login(novo){
  tela(`<h2>${conv?'Você foi convidado para uma lista':novo?'Crie sua conta':'Entre na sua conta'}</h2><p>${conv?'Crie uma conta ou entre na sua. Depois vocês veem e avaliam os mesmos filmes.':'Guardem juntos os filmes, séries e animações que querem ver, e deem nota ao que já viram.'}</p>
- <form id="lf"><label class="l" for="le">E-mail<input class="f" id="le" type="email" autocomplete="email" required></label><label class="l" for="lp">Senha<input class="f" id="lp" type="password" minlength="6" autocomplete="${novo?'new-password':'current-password'}" required></label><p class="er" id="lr" role="alert"></p><button class="b k">${novo?'Criar conta':'Entrar'}</button></form>
+ <form id="lf"><label class="l" for="le">E-mail<input class="f" id="le" type="email" autocomplete="email" required></label><label class="l" for="lp">Senha<input class="f" id="lp" type="password" minlength="6" autocomplete="${novo?'new-password':'current-password'}" required></label><p class="er" id="lr" role="alert"></p><button class="b k">${novo?'Criar conta':'Entrar'}</button></form>${novo?'':'<p class="sw" style="margin:-8px 0 -10px"><button id="ls">Esqueci a senha</button></p>'}
  <p class="sw">${novo?'Já tem conta?':'Primeira vez aqui?'} <button id="lt">${novo?'Entrar':'Criar conta'}</button></p>`);
- $('lt').onclick=()=>login(!novo);
+ $('lt').onclick=()=>login(!novo);if($('ls'))$('ls').onclick=()=>esqueci($('le').value.trim());
  $('lf').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('lf').querySelector('.k');b.disabled=true;b.textContent='Aguarde';const a={email:$('le').value.trim(),password:$('lp').value};
   const r=novo?await sb.auth.signUp(a):await sb.auth.signInWithPassword(a);
   if(r.error||!r.data.session){$('lr').textContent=r.error?msg(r.error):msg('confirm');b.disabled=false;b.textContent=novo?'Criar conta':'Entrar';return}entrar()}}
+function esqueci(em='',aviso=''){
+ tela(`<h2>Esqueceu a senha?</h2><p>${aviso||'Diga o e-mail da sua conta. Mandamos um link para você criar uma senha nova.'}</p>
+ <form id="lf"><label class="l" for="le">E-mail<input class="f" id="le" type="email" autocomplete="email" value="${E(em)}" required></label><p class="er" id="lr" role="alert"></p><button class="b k">Mandar o link</button></form><p class="sw"><button id="lt">Voltar para entrar</button></p>`);
+ $('lt').onclick=()=>login(false);
+ $('lf').onsubmit=async e=>{e.preventDefault();const b=$('lf').querySelector('.k'),m=$('le').value.trim();b.disabled=true;b.textContent='Aguarde';const r=await sb.auth.resetPasswordForEmail(m,{redirectTo:location.origin+location.pathname});
+  if(r.error){$('lr').textContent=msg(r.error);b.disabled=false;b.textContent='Mandar o link';return}
+  tela(`<h2>Confira seu e-mail</h2><p>Se existe uma conta com ${E(m)}, o link chega em alguns minutos. Olhe também a caixa de spam.</p><button class="b k" id="lt">Voltar para entrar</button>`);$('lt').onclick=()=>login(false)}}
+function novaSenha(){
+ tela(`<h2>Crie uma senha nova</h2><p>Use pelo menos 6 caracteres. Sua lista e suas notas continuam iguais.</p>
+ <form id="lf"><label class="l" for="lp">Senha nova<input class="f" id="lp" type="password" minlength="6" autocomplete="new-password" required></label><p class="er" id="lr" role="alert"></p><button class="b k">Salvar e entrar</button></form>`);
+ $('lf').onsubmit=async e=>{e.preventDefault();const b=$('lf').querySelector('.k');b.disabled=true;b.textContent='Aguarde';const r=await sb.auth.updateUser({password:$('lp').value});
+  if(r.error){$('lr').textContent=msg(r.error);b.disabled=false;b.textContent='Salvar e entrar';return}entrar()}}
 async function entrar(){
- const{data:{session:s}}=await sb.auth.getSession();if(!s)return login(!!conv);const me=s.user.id;
+ const{data:{session:s}}=await sb.auth.getSession();if(volta){history.replaceState(null,'',location.pathname);const v=volta;volta='';if(v==='nova'&&s)return novaSenha();if(!s)return esqueci('','Esse link não vale mais ou já foi usado. Peça outro com o e-mail da sua conta.')}if(!s)return login(!!conv);const me=s.user.id;
  let id=null;
  if(conv){const r=await sb.rpc('join_list',{c:conv});try{localStorage.removeItem('sdConvite')}catch{}if(r.error){tela(`<h2>Não deu para entrar</h2><p>${msg(r.error)}</p><button class="b k" id="go">Continuar</button>`);await new Promise(ok=>$('go').onclick=ok)}else id=r.data}
  if(!id){const r=await sb.from('members').select('list_id').eq('user_id',me).limit(1);id=r.data?.[0]?.list_id||null}
