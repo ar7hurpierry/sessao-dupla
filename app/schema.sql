@@ -1,0 +1,100 @@
+-- Sessão dupla: listas de duas pessoas, cada uma vê só a própria
+create extension if not exists pgcrypto;
+
+create table if not exists public.lists(
+  id uuid primary key default gen_random_uuid(),
+  code text unique not null default encode(extensions.gen_random_bytes(9),'hex'),
+  created_at timestamptz not null default now());
+create table if not exists public.members(
+  list_id uuid not null references public.lists on delete cascade,
+  user_id uuid not null references auth.users on delete cascade,
+  data jsonb not null default '{}'::jsonb,
+  primary key(list_id,user_id));
+create table if not exists public.titles(
+  list_id uuid not null references public.lists on delete cascade,
+  id text not null,
+  data jsonb not null,
+  updated_at timestamptz not null default now(),
+  primary key(list_id,id),
+  constraint titles_size check (pg_column_size(data) < 400000));
+
+alter table public.lists enable row level security;
+alter table public.members enable row level security;
+alter table public.titles enable row level security;
+
+create or replace function public.is_member(l uuid) returns boolean
+language sql stable security definer set search_path=public as
+$$ select exists(select 1 from members where list_id=l and user_id=auth.uid()) $$;
+
+drop policy if exists "ver lista" on public.lists;
+create policy "ver lista" on public.lists for select to authenticated using (public.is_member(id));
+drop policy if exists "ver membros" on public.members;
+create policy "ver membros" on public.members for select to authenticated using (public.is_member(list_id));
+drop policy if exists "mudar o proprio nome" on public.members;
+create policy "mudar o proprio nome" on public.members for update to authenticated using (user_id=auth.uid()) with check (user_id=auth.uid());
+drop policy if exists "titulos da lista" on public.titles;
+create policy "titulos da lista" on public.titles for all to authenticated using (public.is_member(list_id)) with check (public.is_member(list_id));
+
+-- cria uma lista e já coloca quem criou dentro
+create or replace function public.create_list() returns json
+language plpgsql security definer set search_path=public as $$
+declare r lists;
+begin
+  if auth.uid() is null then raise exception 'sem login'; end if;
+  insert into lists default values returning * into r;
+  insert into members(list_id,user_id) values (r.id,auth.uid());
+  return json_build_object('id',r.id,'code',r.code);
+end $$;
+
+-- entra numa lista pelo código do convite; no máximo duas pessoas
+create or replace function public.join_list(c text) returns uuid
+language plpgsql security definer set search_path=public as $$
+declare l uuid;
+begin
+  if auth.uid() is null then raise exception 'sem login'; end if;
+  select id into l from lists where code=c;
+  if l is null then raise exception 'convite invalido'; end if;
+  if not exists(select 1 from members where list_id=l and user_id=auth.uid()) then
+    if (select count(*) from members where list_id=l) >= 2 then raise exception 'lista cheia'; end if;
+    insert into members(list_id,user_id) values (l,auth.uid());
+  end if;
+  return l;
+end $$;
+
+-- junta campos sem apagar o resto: a nota de um não apaga a do outro
+create or replace function public.jmerge(a jsonb,b jsonb) returns jsonb
+language plpgsql immutable as $$
+declare k text; r jsonb;
+begin
+  if jsonb_typeof(a)<>'object' or jsonb_typeof(b)<>'object' then return b; end if;
+  r := a;
+  for k in select jsonb_object_keys(b) loop
+    r := jsonb_set(r, array[k], case when r ? k then public.jmerge(r->k, b->k) else b->k end, true);
+  end loop;
+  return r;
+end $$;
+
+create or replace function public.merge_title(l uuid,i text,p jsonb) returns void
+language plpgsql security invoker set search_path=public as $$
+begin
+  update titles set data=jmerge(data,p), updated_at=now() where list_id=l and id=i;
+  if not found then raise exception 'nao encontrado'; end if;
+end $$;
+
+revoke all on function public.create_list() from public, anon;
+revoke all on function public.join_list(text) from public, anon;
+revoke all on function public.merge_title(uuid,text,jsonb) from public, anon;
+grant execute on function public.create_list() to authenticated;
+grant execute on function public.join_list(text) to authenticated;
+grant execute on function public.merge_title(uuid,text,jsonb) to authenticated;
+
+do $$ begin
+  begin alter publication supabase_realtime add table public.titles; exception when duplicate_object then null; end;
+  begin alter publication supabase_realtime add table public.members; exception when duplicate_object then null; end;
+end $$;
+
+grant usage on schema public to authenticated;
+grant select on public.lists to authenticated;
+grant select, update on public.members to authenticated;
+grant select, insert, update, delete on public.titles to authenticated;
+revoke all on public.lists, public.members, public.titles from anon;
