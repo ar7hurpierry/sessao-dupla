@@ -4,7 +4,9 @@
 
 Lista de filmes, séries e animações para duas pessoas. As duas adicionam o que querem ver, marcam onde está disponível, registram quando assistiram e dão a própria nota de 0 a 10. Fiz para usar a dois, e uso de verdade.
 
-**[Abrir a demonstração](https://ar7hurpierry.github.io/sessao-dupla/)**, com dados fictícios. O que você mudar fica só no seu navegador, e o botão "Restaurar exemplo" volta tudo ao começo.
+**[Usar com seu par](https://ar7hurpierry.github.io/sessao-dupla/app/)**: crie a conta, crie a lista e mande o convite. Gratuito.
+
+**[Abrir a demonstração](https://ar7hurpierry.github.io/sessao-dupla/)**, com dados fictícios e sem conta. O que você mudar fica só no seu navegador, e o botão "Restaurar exemplo" volta tudo ao começo.
 
 ![Mural da lista](imagens/mural.png)
 
@@ -38,8 +40,21 @@ Um detalhe que precisou de cuidado: quando uma pessoa salva a nota, só a nota d
 
 ![Tema escuro](imagens/escuro.png)
 
+## Versão com contas
+
+A pasta [`app`](app/) é a versão de uso real, que qualquer casal pode usar. É o mesmo front-end, com a camada de dados trocada por um adaptador para o [Supabase](https://supabase.com):
+
+- **Contas e listas de duas pessoas.** Quem cria a lista recebe um link de convite; a segunda pessoa entra por ele e a lista se fecha. As regras de acesso ficam no próprio banco (Row Level Security), então cada casal só lê e escreve a própria lista, mesmo que alguém use a chave pública do site.
+- **Tempo real.** As mudanças chegam pelo Supabase Realtime, e a nota de cada pessoa é gravada por uma função no banco que junta os campos, sem apagar a do outro.
+- **Busca no TMDB.** Ao digitar o nome, aparecem pôsteres oficiais; escolher um preenche pôster, ano, tipo, gêneros e onde assistir no Brasil.
+- **Filtros** por tipo, gênero, nota, streaming e por quem adicionou.
+
+O esquema do banco está em [`app/schema.sql`](app/schema.sql).
+
 ## Rodar localmente
 
-Basta abrir o `index.html` no navegador.
+Basta abrir o `index.html` no navegador. Para a versão com contas, crie um projeto no Supabase, rode o `app/schema.sql` no editor SQL e troque a URL e a chave pública no começo do `app/index.html`.
+
+Pôsteres e dados de títulos: [TMDB](https://www.themoviedb.org/). Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
 
 Arthur Pierry Costa · Ciência da Computação, Centro Universitário Dom Helder Câmara (BH) · arthurpierry78@gmail.com

@@ -295,7 +295,7 @@ function poster(d,fix,now){
 
 /* ---- estado ---- */
 let db=null,as=null,uid=null,items=new Map,people=[],ready=false,ro=false;
-const blankF=()=>({q:{k:'',s:[],g:[],n:'',o:'novo'},v:{k:'',s:[],g:[],n:'',o:'visto'}});let V={tab:'q',sheet:false,q:'',f:blankF()};
+const blankF=()=>({q:{k:'',s:[],g:[],n:'',p:'',o:'novo'},v:{k:'',s:[],g:[],n:'',p:'',o:'visto'}});let V={tab:'q',sheet:false,q:'',f:blankF()};
 try{const o=JSON.parse(localStorage.sd2||'{}'),b=blankF();V={tab:o.tab==='v'?'v':'q',sheet:!!o.sheet,q:'',f:{q:{...b.q,...o.f?.q},v:{...b.v,...o.f?.v}}}}catch{}
 const keep=()=>{try{localStorage.sd2=JSON.stringify(V)}catch{}};
 const who=id=>people.find(p=>p.id===id);
@@ -344,11 +344,11 @@ const inTab=(t=V.tab)=>[...items.values()].filter(d=>(t==='v')===!!d.w);
 // valor, nome na lista, nome curto do botão no celular
 const SORT={q:[['novo','Mais novos','Novos'],['velho','Mais antigos','Antigos'],['az','De A a Z','A a Z'],['za','De Z a A','Z a A']],v:[['visto','Vistos há pouco','Recentes'],['antigo','Vistos há mais tempo','Antigos'],['nota','Maior nota','Nota ↓'],['pior','Menor nota','Nota ↑'],['az','De A a Z','A a Z'],['za','De Z a A','Z a A']]};
 const NOTA=[['9','9 a 10',m=>m>=9],['7','7 a 8,9',m=>m>=7&&m<9],['5','5 a 6,9',m=>m>=5&&m<7],['0','Abaixo de 5',m=>m>=0&&m<5],['x','Falta a minha nota',(m,d)=>note(d,uid)===null]];
-const F=(t=V.tab)=>V.f[t],used=()=>{const f=F();return f.g.length+f.s.length+(f.n?1:0)};
+const F=(t=V.tab)=>V.f[t],used=()=>{const f=F();return f.g.length+f.s.length+(f.n?1:0)+(f.p?1:0)};
 const ORD={novo:(a,b)=>b.at-a.at,velho:(a,b)=>a.at-b.at,az:(a,b)=>CL.compare(a.t,b.t),za:(a,b)=>CL.compare(b.t,a.t),visto:(a,b)=>b.w.localeCompare(a.w)||b.at-a.at,antigo:(a,b)=>a.w.localeCompare(b.w)||a.at-b.at,nota:(a,b)=>mean(b)-mean(a),pior:(a,b)=>{const x=mean(a),y=mean(b);return(x<0?99:x)-(y<0?99:y)}};
 // quem cadastrou como filme e marcou o gênero Animação também aparece em Animações
 const isKind=(d,k)=>!k||d.k===k||k==='animacao'&&gens(d).includes('Animação');
-function pass(d,f,t){const nt=t==='v'&&NOTA.find(n=>n[0]===f.n);return isKind(d,f.k)&&(!f.s.length||sv(d).some(s=>f.s.includes(s)))&&(!f.g.length||gens(d).some(g=>f.g.includes(g)))&&(!nt||nt[2](mean(d),d))}
+function pass(d,f,t){const nt=t==='v'&&NOTA.find(n=>n[0]===f.n);return isKind(d,f.k)&&(!f.s.length||sv(d).some(s=>f.s.includes(s)))&&(!f.g.length||gens(d).some(g=>f.g.includes(g)))&&(!nt||nt[2](mean(d),d))&&(!f.p||d.by===f.p)}
 function list(t=V.tab){const f=F(t),q=flat(V.q),o=ORD[f.o]||ORD.novo;return inTab(t).filter(d=>pass(d,f,t)&&(!q||hay(d).includes(q))).sort((a,b)=>o(a,b)||CL.compare(a.t,b.t))}
 function bar(n){const f=F(),u=used(),k=$('kind');if(k._k!==f.k){k._k=f.k;for(const b of k.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k===f.k);pill(k)}
  const S=SORT[V.tab],s=$('so');if(s._t!==V.tab){s._t=V.tab;s.innerHTML=S.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}if(s.value!==f.o)s.value=f.o;const c=S.find(x=>x[0]===f.o)||S[0];if($('sl')._v!==c){$('sl')._v=c;$('sl').innerHTML=`<span>${c[1]}</span><span>${c[2]}</span>`}
@@ -360,9 +360,9 @@ const tg=(a,v)=>a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);
 function openFilter(btn){const f=F(),L=inTab(),G=count(L,gens),S=count(L,sv),ch=(k,v,t,n)=>`<button data-${k}="${E(v)}">${E(t)}${n===undefined?'':` <small>${n}</small>`}</button>`,
  sec=(t,h)=>`<div class="l" data-i><span>${t}</span><div class="ch pl0">${h}</div></div>`;
  for(const g of f.g)if(!G.some(x=>x[0]===g))G.unshift([g,0]);for(const x of f.s)if(!S.some(y=>y[0]===x))S.unshift([x,0]);
- openCard(btn,'fi','Filtros',`${G.length?sec('Gênero',G.map(([g,n])=>ch('g',g,g,n)).join('')):'<p class="hp" data-i>Os gêneros aparecem aqui quando algum título tiver um.</p>'}${V.tab==='v'?sec('Nota',NOTA.map(([v,t])=>ch('n',v,t)).join('')):''}${S.length?sec('Onde assistir',S.map(([s,n])=>ch('s',s,ST[s][0],n)).join('')):''}<div class="row sv" data-i><button class="b" id="fl">Limpar</button><button class="b k" id="fo" style="flex:1"></button></div>`,()=>{
-  const s=$('sf'),up=()=>{const n=list().length,f=F();$('fo').textContent=n?`Ver ${n} ${n===1?'título':'títulos'}`:'Nenhum título';for(const b of s.querySelectorAll('.ch button')){const{n,g,s}=b.dataset;b.setAttribute('aria-pressed',n?f.n===n:g?f.g.includes(g):f.s.includes(s))}};up();
-  s.querySelector('.ct').onclick=e=>{const b=e.target.closest('.ch button');if(!b)return;const f=F(),{n,g,s}=b.dataset;if(n)f.n=f.n===n?'':n;else if(g)tg(f.g,g);else tg(f.s,s);up()};
+ openCard(btn,'fi','Filtros',`${G.length?sec('Gênero',G.map(([g,n])=>ch('g',g,g,n)).join('')):'<p class="hp" data-i>Os gêneros aparecem aqui quando algum título tiver um.</p>'}${V.tab==='v'?sec('Nota',NOTA.map(([v,t])=>ch('n',v,t)).join('')):''}${S.length?sec('Onde assistir',S.map(([s,n])=>ch('s',s,ST[s][0],n)).join('')):''}${people.length>1?sec('Quem adicionou',duo().map(p=>ch('p',p.id,p.n,L.filter(d=>d.by===p.id).length)).join('')):''}<div class="row sv" data-i><button class="b" id="fl">Limpar</button><button class="b k" id="fo" style="flex:1"></button></div>`,()=>{
+  const s=$('sf'),up=()=>{const n=list().length,f=F();$('fo').textContent=n?`Ver ${n} ${n===1?'título':'títulos'}`:'Nenhum título';for(const b of s.querySelectorAll('.ch button')){const{n,g,s,p}=b.dataset;b.setAttribute('aria-pressed',p?f.p===p:n?f.n===n:g?f.g.includes(g):f.s.includes(s))}};up();
+  s.querySelector('.ct').onclick=e=>{const b=e.target.closest('.ch button');if(!b)return;const f=F(),{n,g,s,p}=b.dataset;if(p)f.p=f.p===p?'':p;else if(n)f.n=f.n===n?'':n;else if(g)tg(f.g,g);else tg(f.s,s);up()};
   $('fl').onclick=()=>{wipe(true);up()};$('fo').onclick=()=>closeCard()},()=>{keep();draw()})}
 
 const els=new Map,pool=new Map;let W=0,CN=0,ONS=[0,12],SY=0;

@@ -98,3 +98,24 @@ grant select on public.lists to authenticated;
 grant select, update on public.members to authenticated;
 grant select, insert, update, delete on public.titles to authenticated;
 revoke all on public.lists, public.members, public.titles from anon;
+
+alter table public.lists add column if not exists legacy jsonb not null default '{}'::jsonb;
+
+-- quem entra numa lista migrada diz quem era, e as notas antigas passam para a conta nova
+create or replace function public.claim_person(l uuid, old text) returns void
+language plpgsql security definer set search_path=public as $$
+declare p jsonb; u text := auth.uid()::text;
+begin
+  if not is_member(l) then raise exception 'sem acesso'; end if;
+  select legacy->old into p from lists where id=l;
+  if p is null then raise exception 'ja escolhido'; end if;
+  update titles set data = jsonb_set(
+      case when data->>'by'=old then jsonb_set(data,'{by}',to_jsonb(u)) else data end,
+      '{r}', (coalesce(data->'r','{}'::jsonb) - old) || case when data->'r' ? old then jsonb_build_object(u, data->'r'->old) else '{}'::jsonb end)
+    where list_id=l;
+  update members set data=p where list_id=l and user_id=auth.uid();
+  update lists set legacy = legacy - old where id=l;
+end $$;
+revoke all on function public.claim_person(uuid,text) from public, anon;
+grant execute on function public.claim_person(uuid,text) to authenticated;
+
