@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sessão dupla</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link data-f media="print" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Bowlby+One&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Syne:wght@800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#262626,#f1f1f1);--mut:light-dark(#6b6b6b,#a3a3a3);--soft:light-dark(#f6f6f6,#1e1e1e);--line:light-dark(#e6e6e6,#303030);--btn:light-dark(#262626,#f1f1f1);--onbtn:light-dark(#fff,#161616);--red:light-dark(#c92a12,#ff8068);--out:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.5,.64,1)}
@@ -195,7 +195,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 #pvc{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;margin:-4px 0 16px;border-radius:26px;background:var(--soft);font-size:15px;font-weight:500;text-align:left;transition:transform .25s var(--out)}#pvc:active{transform:scale(.98)}
 #pvc svg,.lb svg[viewBox="0 0 44 30"]{width:32px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.500}#pvc path,.lb svg[viewBox="0 0 44 30"] path{fill:#ff4f2e;stroke:none}#pvc small{margin-left:auto;color:var(--mut);font-size:14px;font-weight:400}.lb small{display:none}
 @media(max-width:350px){#pvc small{display:none}}@media(min-width:861px){#pvc{width:auto;gap:12px;margin:-8px 0 22px;min-height:44px}#pvc small{margin:0}}
-#cd.rc{width:min(100%,560px)}#rcc{display:grid;gap:22px;min-height:min(620px,calc(100dvh - 130px));align-content:start}#rcc section{display:grid}
+#cd.rc{width:min(100%,560px)}#rcc,#rn{display:grid;gap:22px;align-content:start}#rcc{gap:22px;min-height:min(620px,calc(100dvh - 130px));align-content:start}#rcc section{display:grid}
 .rt{margin:0 0 10px;font-size:15px;font-weight:500}.rj{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rj button{display:grid;gap:7px;align-content:start;text-align:left;transition:transform .25s var(--out)}.rj button:active{transform:scale(.97)}.rj b{font-size:14px;line-height:1.3;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.rt+.rk{border:0;padding-top:2px}.rk>img{width:92px;aspect-ratio:2/3;object-fit:cover;border-radius:7px;background:var(--soft)}
 .rk h3{margin:0 0 3px;font-size:17px;line-height:1.25;font-weight:500;letter-spacing:-.015em;overflow-wrap:anywhere}.rk p{font-size:14px;line-height:1.42}.rk p.q{color:var(--mut)}.rk .lk{min-height:40px}.rk .so1{margin-bottom:10px}.rk .row{grid-column:1/-1;gap:8px;flex-wrap:nowrap}.rk .row .b{flex:1 1 0}@media(max-width:350px){.rk .row .b{flex:1 1 auto;padding:0 8px;font-size:13px}}#to{width:max-content}#ca:not([hidden])~#to{background:light-dark(#fff,#161616);color:light-dark(#161616,#fff);box-shadow:0 8px 26px -6px #000a}.rk .b{padding:0 14px;font-size:14px;border-radius:99px}
@@ -718,29 +718,28 @@ function arrive(d){const nv=$('nv'),s=nv.children[0],n=[...items.values()].filte
  const m=document.createElement('i');m.className='mi';m.innerHTML=`<span class="po" style="aspect-ratio:${ar(d)}">${poster(d)}</span>`;nv.append(m);m.animate([{transform:'scale(0) rotate(-30deg)',offset:0},{transform:'scale(1) rotate(6deg)',offset:.22,easing:'ease-in-out'},{transform:'scale(1) rotate(4deg)',offset:.8,easing:IN},{transform:'scale(0) translateY(-20px)',offset:1}],{duration:ms(2200),easing:'cubic-bezier(.34,1.5,.64,1)'}).finished.catch(()=>{}).then(()=>m.remove())}
 
 /* ---- "Para vocês": recomendação híbrida, calculada no aparelho e só quando esta área é aberta ----
-   Conteúdo: cada título vira um vetor TF-IDF de gêneros, palavras-chave, direção e elenco (TMDB).
+   Conteúdo: cada título vira um vetor TF-IDF de gêneros e temas (palavras-chave do TMDB).
    Gosto: soma dos vetores com peso nota menos a média da pessoa; querer ver conta um pouco, recusar desconta.
    Casal: média das duas afinidades, puxada para a menor, para não sugerir o que só um vai gostar.
    Some a isso o sinal coletivo do TMDB, a nota do público e onde dá para assistir. No fim, diversidade (MMR). */
 const ideias=window.ideias=(()=>{
- const HOJE=864e5,NF=30,CH='sdR3';
+ const HOJE=864e5,NF=30,CH='sdR4';
  let C=null;const cache=()=>{if(C)return C;try{C=JSON.parse(localStorage[CH]||'null')}catch{}if(!C||!C.f)C={f:{},t:{},r:null};return C};
  const guarda=()=>{const k=Object.entries(C.f);if(k.length>400)C.f=Object.fromEntries(k.sort((a,b)=>b[1].z-a[1].z).slice(0,300));try{localStorage[CH]=JSON.stringify(C)}catch{try{localStorage.removeItem(CH)}catch{}}};
  const nx=()=>{const o={};for(const p of people)for(const k in p.nx||{})if(p.nx[k])o[k]=1;return o};
  const tipo=id=>id.split(':')[0];
  // poucos pedidos ao mesmo tempo
  async function fila(L,f,n=8){const o=Array(L.length);let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<L.length){const k=i++;try{o[k]=await f(L[k],k)}catch(e){if(e?.name==='AbortError')throw e;o[k]=null}}}));return o}
- // o que descreve um título, em quatro grupos: gênero, tema, direção e elenco
- function tracos(d){const kw=(d.keywords?.keywords||d.keywords?.results||[]).slice(0,25).map(x=>'k'+x.id),c=d.credits||{},dir=[...(c.crew||[]).filter(x=>x.job==='Director'),...(d.created_by||[])].slice(0,4).map(x=>'d'+x.id),el=(c.cast||[]).slice(0,6).map(x=>'e'+x.id);
-  return[(d.genres||[]).map(x=>'g'+x.id),kw,dir,el]}
+ // o que descreve um título, em dois grupos: gênero e tema. Elenco ficou de fora: é 80% do peso de cada consulta e muda pouco a escolha
+ const tracos=d=>[(d.genres||[]).map(x=>'g'+x.id),(d.keywords?.keywords||d.keywords?.results||[]).slice(0,25).map(x=>'k'+x.id)];
  async function ficha(id,sig,rec){const c=cache().f[id];if(c&&!c.lv&&Date.now()-c.z<NF*HOJE&&(!rec||c.r))return c;
-  const d=await tmdb.pede('/'+id.replace(':','/'),'&append_to_response=keywords,credits,watch/providers'+(rec?',recommendations':''),sig);
+  const d=await tmdb.pede('/'+id.replace(':','/'),'&append_to_response=keywords,'+(rec?'recommendations':'watch/providers'),sig);
   const o={z:Date.now(),x:tracos(d),t:d.title||d.name,y:(d.release_date||d.first_air_date||'').slice(0,4),l:d.release_date||d.first_air_date||'',p:d.poster_path||'',v:d.vote_average||0,n:d.vote_count||0,s:tmdb.onde(d),o:(d.overview||'').slice(0,420),g:(d.genres||[]).map(x=>x.name),c:d.belongs_to_collection?.id||0};
   if(rec)o.r=(d.recommendations?.results||[]).map(curto(tipo(id))).filter(Boolean);return C.f[id]=o}
  const curto=m=>x=>x.poster_path&&!x.adult?{i:(x.media_type==='tv'||x.media_type==='movie'?x.media_type:m)+':'+x.id,g:x.genre_ids||[],v:x.vote_average||0,n:x.vote_count||0,l:x.release_date||x.first_air_date||'',t:x.title||x.name,p:x.poster_path,o:(x.overview||'').slice(0,300)}:null;
  // ficha leve: o que já vem junto na lista de parecidos, sem nenhum pedido a mais
  const GT={28:'Ação',12:'Aventura',16:'Animação',35:'Comédia',80:'Crime',99:'Documentário',18:'Drama',10751:'Família',14:'Fantasia',36:'História',27:'Terror',10402:'Musical',9648:'Mistério',10749:'Romance',878:'Ficção científica',10770:'Cinema TV',53:'Suspense',10752:'Guerra',37:'Faroeste',10759:'Action & Adventure',10762:'Kids',10763:'News',10764:'Reality',10765:'Sci-Fi & Fantasy',10766:'Soap',10767:'Talk',10768:'War & Politics'};
- const leve=x=>({lv:1,z:Date.now(),x:[x.g.map(g=>'g'+g),[],[],[]],t:x.t,y:x.l.slice(0,4),l:x.l,p:x.p,v:x.v,n:x.n,s:[],o:x.o,g:x.g.map(g=>GT[g]).filter(Boolean),c:0});
+ const leve=x=>({lv:1,z:Date.now(),x:[x.g.map(g=>'g'+g),[]],t:x.t,y:x.l.slice(0,4),l:x.l,p:x.p,v:x.v,n:x.n,s:[],o:x.o,g:x.g.map(g=>GT[g]).filter(Boolean),c:0});
  // franquia: a coleção do TMDB ou, na ficha leve, o começo do nome
  const saga=f=>{if(f.c||!f.lv)return f.c;const w=flat(f.t).replace(/^(os?|as?|the) /,'').split(' ');return w[0].length>5?w[0]:w.slice(0,2).join(' ')};
  // títulos antigos não guardam o código do TMDB: acha pelo pôster, ou por nome e ano iguais
@@ -751,7 +750,7 @@ const ideias=window.ideias=(()=>{
   return C.t[k]=x?x.media_type+':'+x.id:''}
 
  /* contas */
- const GR=[.5,.32,.1,.08];
+ const GR=[.6,.4];
  function vetor(x,idf){const v=new Map;x.forEach((L,i)=>{let s=0;for(const k of L)s+=idf(k)**2;s=Math.sqrt(s);if(s)for(const k of L)v.set(k,Math.sqrt(GR[i])*idf(k)/s)});let s=0;for(const a of v.values())s+=a*a;s=Math.sqrt(s)||1;for(const[k,a]of v)v.set(k,a/s);return v}
  const cos=(a,b)=>{if(a.size>b.size)[a,b]=[b,a];let s=0;for(const[k,x]of a){const y=b.get(k);if(y)s+=x*y}return s};
  // quanto cada título pesa no gosto de uma pessoa. A média é puxada para 7 enquanto há poucas notas
@@ -792,21 +791,25 @@ const ideias=window.ideias=(()=>{
  const TV={28:10759,12:10759,14:10765,878:10765,10752:10768},MV={10759:28,10765:878,10768:10752};
  const descobre=(top,sig)=>fila(['movie','tv'],async m=>{const g=[...new Set(top.map(x=>(m==='tv'?TV:MV)[x]||x))].join('|');const r=await tmdb.pede('/discover/'+m,'&include_adult=false&sort_by=popularity.desc&vote_average.gte=6.8&vote_count.gte='+(m==='tv'?200:800)+(g?'&with_genres='+encodeURIComponent(g):''),sig);return[m,r.results.map(curto(m)).filter(Boolean)]}).then(L=>L.filter(Boolean));
  const pausa=n=>new Promise(o=>setTimeout(o,n));
+ // por onde começar: compara o que querem ver com o que já avaliaram, usando só o que está no aparelho, sem internet
+ function comeca(){const A=[...items.values()],Q=A.filter(d=>!d.w&&!avaliado(d)),N=A.filter(avaliado);if(Q.length<2||!N.length)return[];const c=cache(),F={};
+  for(const d of[...Q,...N]){const f=c.f[d.tid||c.t[[d.id,d.t,d.y,d.k].join('|')]];F[d.id]={x:[[...new Set([...gens(d),...(f?f.g.flatMap(canon):[])])].map(g=>'n'+g),f?.x[1]||[]],v:0,n:0,s:sv(d),t:d.t,c:0}}
+  const R=ordena(Q.map(d=>d.id),N.map(d=>({...d,tid:d.id})),people.map(p=>p.id),F,new Map,[]);return Q.sort((a,b)=>R.S.get(b.id)-R.S.get(a.id)||a.at-b.at).slice(0,3)}
  /* Em duas etapas. A primeira usa só os 10 títulos de que mais gostam e já mostra ideias, mesmo que algum pedido atrase.
     A segunda lê as fichas completas enquanto o cartão está aberto e deixa a seleção fina para "Ver outras" e para a próxima vez. */
- async function monta(sig,mostra){const c=cache(),s=sinal(),vale=c.r&&c.r.s===s&&Date.now()-c.r.z<HOJE;if(vale){mostra(c.r);if(c.r.ok)return}
+ async function monta(sig,mostra,so1){const c=cache(),s=sinal(),vale=c.r&&c.r.s===s&&Date.now()-c.r.z<HOJE;if(vale){mostra(c.r);if(c.r.ok||so1)return}
   const P=people.map(p=>p.id),B=[...items.values()].sort((a,b)=>avaliado(b)-avaliado(a)||b.at-a.at).slice(0,60),sem=[...B].sort((a,b)=>quer(b)-quer(a)).filter(d=>quer(d)>0).slice(0,10),recus=Object.keys(nx()).slice(-30),T=[],F={};let extra=[];
   const traz=async(d,rec)=>{const id=await codigo(d,sig);if(!id)return;F[id]=await ficha(id,sig,rec);T.push({...d,tid:id})};
   const etapa=(max,ok)=>{const t0=performance.now(),j=junta(T,F,recus,extra,max);for(const k of j.cand)if(!F[k])F[k]=c.f[k]||(c.f[k]=leve(j.pool.get(k)));const cd=j.cand.filter(k=>!ok||!F[k].lv);if(!cd.length)return null;
-   const R=ordena(cd,T,P,F,j.votos,recus,j.fonte),L=varia(cd,R,F,30),ja=ok?T.filter(d=>!d.w&&!avaliado(d)):[],J=ja.length>3&&R.notas>0?ordena(ja.map(d=>d.tid),T.filter(d=>d.w||avaliado(d)),P,F,new Map,recus):null;
-   c.r={z:Date.now(),s,ok,n:R.notas,L:L.map(k=>({k,m:R.motivo(k)})),J:J?ja.sort((a,b)=>J.S.get(b.tid)-J.S.get(a.tid)).slice(0,3).map(d=>({id:d.id})):[]};api.ms=performance.now()-t0;guarda();return c.r};
+   const R=ordena(cd,T,P,F,j.votos,recus,j.fonte),L=varia(cd,R,F,30);
+   c.r={z:Date.now(),s,ok,n:R.notas,L:L.map(k=>({k,m:R.motivo(k)}))};api.ms=performance.now()-t0;guarda();return c.r};
   try{const p=Promise.all([fila(sem,d=>traz(d,true),10),sem.length<3?descobre([],sig).then(L=>extra=L):0]);p.catch(()=>{});let fim=false;p.then(()=>fim=true,()=>fim=true);
-   if(!vale){let r=null;const t=performance.now();await Promise.race([p,pausa(1800)]);while(!(r=etapa(80,0))){if(sig.aborted)return;if(fim||performance.now()-t>12000)throw 0;await Promise.race([p,pausa(300)])}mostra(r)}
-   // segunda etapa: primeiro o que está na tela, depois o resto
+   if(!vale){let r=null;const t=performance.now();await Promise.race([p,pausa(1800)]);while(!(r=etapa(80,0))){if(sig.aborted)return;if(fim||performance.now()-t>12000)throw 0;await Promise.race([p,pausa(300)])}mostra(r)}if(so1)return;await pausa(750);if(sig.aborted)return;
+   // segunda etapa, já com o cartão parado: primeiro o que está na tela, depois o resto
    await fila(pag.map(x=>x.k),async k=>{F[k]=await ficha(k,sig);onde(k)},5);await p;
    const tem=new Set(T.map(d=>d.id));await fila(B.filter(d=>!tem.has(d.id)),d=>traz(d,false),5);await fila(recus,async k=>F[k]=await ficha(k,sig),5);
    const top=[...junta(T,F,recus,[],0).gs].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0].slice(1));extra=await descobre(top,sig);
-   await fila(junta(T,F,recus,extra,48).cand,async k=>F[k]=await ficha(k,sig),5);etapa(48,1)}
+   await fila(junta(T,F,recus,extra,36).cand,async k=>F[k]=await ficha(k,sig),6);etapa(36,1)}
   finally{guarda()}}
 
  /* tela */
@@ -817,11 +820,10 @@ const ideias=window.ideias=(()=>{
  const onde=k=>{const e=$('rcc')?.querySelector(`[data-k="${k}"] .on`);if(e&&C.f[k])e.textContent=onds(C.f[k])};
  const KD=k=>C.f[k].x[0].includes('g16')?'animacao':tipo(k)==='tv'?'serie':'filme';
  const linha=({k,m})=>{const f=C.f[k],a=abertos.has(k);return`<article class="rk" data-k="${E(k)}"><img src="https://image.tmdb.org/t/p/w185${E(f.p)}" alt="" loading="lazy" decoding="async"><div><h3>${E(f.t)}</h3><p class="q">${E([KIND[KD(k)],f.y,...new Set(f.g.flatMap(canon))].filter(Boolean).slice(0,4).join(', '))}</p>${m?`<p>${E(m)}</p>`:''}<p class="q on">${E(onds(f))}</p>${f.o?`<button class="lk" data-o aria-expanded="${a}">${a?'Fechar sinopse':'Sinopse'}</button><p class="so1" ${a?'':'hidden'}>${E(f.o)}</p>`:''}</div><div class="row"><button class="b k" data-q>Queremos ver</button><button class="b" data-n>Não temos interesse</button></div></article>`};
- function pinta(r,nova){const c=$('rcc');if(!c)return;const L=livres(r.L),J=r.J.map(x=>({...x,d:items.get(x.id)})).filter(x=>x.d&&!x.d.w);if(nova||!pag.length){pag.forEach(x=>vistos.add(x.k));let N=L.filter(x=>!vistos.has(x.k));if(!N.length){vistos.clear();N=L}pag=N.slice(0,10)}const v=livres(pag);
-  c.innerHTML=(r.n<3?`<p class="hp">${r.n?'Ainda são poucas notas. Cada filme que os dois avaliam deixa as ideias mais certeiras.':'Por enquanto as ideias vêm da lista e do que o público gosta. Com as notas dos dois, elas ficam mais certeiras.'}</p>`:'')
-  +(J.length?`<section><h3 class="rt">Da lista de vocês, comecem por</h3><div class="rj">${J.map(x=>`<button data-j="${E(x.id)}"><span class="${pk(x.d)}" style="aspect-ratio:2/3">${poster(x.d)}</span><b>${E(x.d.t)}</b></button>`).join('')}</div></section>`:'')
-  +`<section><h3 class="rt">${J.length?'Novidades para a lista':'Ideias para a lista'}</h3>${v.length?v.map(linha).join(''):'<p class="hp">Vocês já passaram por todas as ideias de hoje. Amanhã tem mais.</p>'}</section>`+(L.some(x=>!pag.some(y=>y.k===x.k))?`<button class="b" id="rmais">Ver outras</button>`:'')
-  +`<p class="hp">As notas de vocês não saem da lista. O TMDB só recebe quais títulos consultar.</p>`;
+ const novas='<h3 class="rt">Novidades para a lista</h3>';
+ function pinta(r,nova){const c=$('rn');if(!c)return;const L=livres(r.L);if(nova||!pag.length){pag.forEach(x=>vistos.add(x.k));let N=L.filter(x=>!vistos.has(x.k));if(!N.length){vistos.clear();N=L}pag=N.slice(0,10)}const v=livres(pag);
+  c.innerHTML=`<section>${novas}${v.length?v.map(linha).join(''):'<p class="hp">Vocês já passaram por todas as ideias de hoje. Amanhã tem mais.</p>'}</section>`+(L.some(x=>!pag.some(y=>y.k===x.k))?`<button class="b" id="rmais">Ver outras</button>`:'')
+  +`<p class="hp">${r.n?r.n<3?'Ainda são poucas notas. Cada filme que os dois avaliam deixa as ideias mais certeiras. ':'':'Por enquanto as ideias vêm da lista e do que o público gosta. Com as notas dos dois, elas ficam mais certeiras. '}As notas de vocês não saem da lista. O TMDB só recebe quais títulos consultar.</p>`;
   if($('rmais'))$('rmais').onclick=()=>{pinta(C.r,true);for(const x of pag)if(C.f[x.k].lv)ficha(x.k,ctl?.signal).then(()=>onde(x.k),()=>{});$('sf').scrollTo({top:0,behavior:still.matches?'auto':'smooth'})}}
  async function sai(x){if(!still.matches){x.style.pointerEvents='none';await x.animate({opacity:[1,0],transform:['none','translateX(-18px)']},{duration:200,easing:IN,fill:'forwards'}).finished.catch(()=>{})}
   const p=x.parentNode;if(!p)return;const D=[...p.querySelectorAll('.rk')].filter(y=>y.offsetTop>x.offsetTop),h=x.getBoundingClientRect().height;x.remove();D.slice(0,4).forEach(y=>y.animate({transform:[`translateY(${h}px)`,'none']},{duration:ms(380),easing:CARD}));if(!p.querySelector('.rk')&&C.r)pinta(C.r,true)}
@@ -832,14 +834,18 @@ const ideias=window.ideias=(()=>{
  async function nao(k,x){const f=C.f[k];if(!who(uid)){toast('Diga seu nome primeiro, no círculo do topo.');return}if(!await save(()=>db.doc('people/'+uid).update({nx:{[k]:1}})))return;
   await sai(x);toast(f.t+' não aparece mais.',async()=>{if(await save(()=>db.doc('people/'+uid).update({nx:{[k]:0}}))&&$('rcc')&&C.r)pinta(C.r)})}
  async function carrega(){const c=$('rcc');ctl?.abort();const me=ctl=new AbortController(),t0=performance.now(),r=cache().r,cedo=r&&r.s===sinal()&&Date.now()-r.z<HOJE;let foi=false;
-  if(!cedo)c.innerHTML='<p class="hp" role="status">Comparando o gosto de vocês com o catálogo.</p>'+'<div class="rk es"><i></i><div><i></i><i></i><i></i></div></div>'.repeat(4);
+  const J=comeca();c.innerHTML=(J.length?`<section><h3 class="rt">Da lista de vocês, comecem por</h3><div class="rj">${J.map(d=>`<button data-j="${E(d.id)}"><span class="${pk(d)}" style="aspect-ratio:2/3">${poster(d)}</span><b>${E(d.t)}</b></button>`).join('')}</div></section>`:'')
+   +`<div id="rn">${cedo?'':`<section>${novas}<p class="hp" role="status">Comparando o gosto de vocês com o catálogo.</p>${'<div class="rk es"><i></i><div><i></i><i></i><i></i></div></div>'.repeat(4)}</section>`}</div>`;
   const lento=setTimeout(()=>{const p=c.querySelector('[role=status]');if(p)p.textContent='A internet está lenta. As ideias aparecem assim que as primeiras chegarem.'},4000);
   // os pedidos saem no toque; a troca do conteúdo espera o cartão terminar de abrir
   const mostra=async r=>{foi=true;clearTimeout(lento);pag=[];if(cedo)return pinta(r);const L=livres(r.L).slice(0,10);pag=L;const f=620-(performance.now()-t0);if(f>0)await wait(f);if(ctl===me&&$('rcc')===c)pinta(r)};
-  try{await monta(me.signal,mostra)}catch(e){clearTimeout(lento);if(foi||me.signal.aborted||$('rcc')!==c)return;c.innerHTML='<p class="hp">Não consegui buscar as ideias agora. Confira a conexão.</p><button class="b" id="rten">Tentar de novo</button>';$('rten').onclick=carrega}}
- function abre(btn){if(hold)return;pag=[];vistos.clear();abertos.clear();if(!openCard(btn,'rc','Para vocês','<div id="rcc" data-i></div>',()=>{const c=$('rcc');c.onclick=e=>{const j=e.target.closest('[data-j]');if(j){const id=j.dataset.j;closeCard().then(()=>openView(id));return}
+  try{await monta(me.signal,mostra)}catch(e){clearTimeout(lento);if(foi||me.signal.aborted||$('rcc')!==c)return;$('rn').innerHTML='<p class="hp">Não consegui buscar as ideias agora. Confira a conexão.</p><button class="b" id="rten">Tentar de novo</button>';$('rten').onclick=carrega}}
+ // adianta só a primeira etapa, uma vez, quando a lista já abriu e está parada. São uns 20 pedidos pequenos; depois fica guardado
+ let pre=null;async function adianta(){if(pre||ctl||!ready||document.hidden||V.tab!=='q'||!items.size||navigator.connection?.saveData||performance.now()-ls<1200||!$('ca').hidden||!$('ov').hidden)return ready&&!pre?void setTimeout(adianta,4000):0;
+  pre=new AbortController();try{await monta(pre.signal,r=>{for(const x of livres(r.L).slice(0,3)){const i=new Image;i.src='https://image.tmdb.org/t/p/w185'+C.f[x.k].p}},true)}catch{}}
+ function abre(btn){if(hold)return;pre?.abort();pag=[];vistos.clear();abertos.clear();if(!openCard(btn,'rc','Para vocês','<div id="rcc" data-i></div>',()=>{const c=$('rcc');c.onclick=e=>{const j=e.target.closest('[data-j]');if(j){const id=j.dataset.j;closeCard().then(()=>openView(id));return}
    const x=e.target.closest('.rk'),k=x?.dataset.k;if(!k)return;if(e.target.closest('[data-q]'))poe(k,x);else if(e.target.closest('[data-n]'))nao(k,x);else{const o=e.target.closest('[data-o]');if(o){const a=!abertos.has(k);a?abertos.add(k):abertos.delete(k);o.textContent=a?'Fechar sinopse':'Sinopse';o.setAttribute('aria-expanded',a);x.querySelector('.so1').hidden=!a}}};carrega()},()=>{ctl?.abort();ctl=null}))return}
- const api={abre,ms:0};return api})();
+ const api={abre,adianta,ms:0};return api})();
 $('pvc').onclick=e=>ideias.abre(e.currentTarget);
 
 /* ---- pessoas ---- */
@@ -862,7 +868,7 @@ async function start(s){
  db=dbx;as=ax;uid=await us?.id?.().catch(()=>null)??null;const cw=await us?.can?.('data.write').catch(()=>null);ro=cw===false;
  // convidado de fora pode editar e mesmo assim não ter id: aí vale o que este aparelho guardou
  const link=cw==null&&!(await us?.canEdit?.().catch(()=>false));let mine=null;try{mine=localStorage.sdEu||null}catch{}if(!/^g_[a-z0-9]{8,}$/.test(mine||''))mine=null;
- let g1=false,g2=false;const go=()=>{if(!(g1&&g2)||ready)return;ready=true;if(mine&&!who(uid))uid=mine;if(!uid)uid='g_'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');clearTimeout(slow);say(link&&!who(uid)?VER:ro?'Você está com acesso só de leitura. Peça para mudarem seu acesso para Editor e você poderá adicionar e dar notas.':'');faces();draw(true);
+ let g1=false,g2=false;const go=()=>{if(!(g1&&g2)||ready)return;ready=true;if(mine&&!who(uid))uid=mine;if(!uid)uid='g_'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');clearTimeout(slow);setTimeout(()=>ideias.adianta(),2500);say(link&&!who(uid)?VER:ro?'Você está com acesso só de leitura. Peça para mudarem seu acesso para Editor e você poderá adicionar e dar notas.':'');faces();draw(true);
   if(s?.D)openForm(null,s.D,$('add'));else if(!ro&&!link&&!who(uid)&&!asked){asked=true;ask()}};
  const bad=()=>{clearTimeout(slow);say('A conexão com a lista caiu. Feche e abra a página para continuar.')};
  db.collection('titles').onSnapshot(q=>{const was=items.get(O.id),old=items;let ch=q.docs.length!==old.size;items=new Map(q.docs.map(x=>{const d=norm(x,old.get(x.id));if(d!==old.get(x.id))ch=true;return[x.id,d]}));
@@ -898,7 +904,7 @@ async function entrar(){
   await new Promise(ok=>{$('nn').onclick=ok;x.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('claim_person',{l:id,old:b.dataset.o});if(r.error){$('lr').textContent=msg(r.error);b.disabled=false;return}ok()})})}
  await lista.abrir(id,me);
  g.animate({opacity:[1,0]},{duration:300,fill:'forwards'}).finished.then(()=>{g.hidden=true;g.getAnimations().forEach(a=>a.cancel())});start()}
-async function sair(){await sb.auth.signOut();try{localStorage.removeItem('sdEu');localStorage.removeItem('sdR3');localStorage.removeItem('sdConvite')}catch{}location.reload()}
+async function sair(){await sb.auth.signOut();try{localStorage.removeItem('sdEu');localStorage.removeItem('sdR4');localStorage.removeItem('sdConvite')}catch{}location.reload()}
 window.convidar=()=>{const u=location.origin+location.pathname+'?convite='+codigoLista;$('cl1').value=u;$('cw').href='https://wa.me/?text='+encodeURIComponent('Vem montar nossa lista de filmes comigo: '+u);$('conv').showModal()};
 $('cc').onclick=async()=>{try{await navigator.clipboard.writeText($('cl1').value);$('cc').textContent='Copiado'}catch{$('cl1').select()}setTimeout(()=>$('cc').textContent='Copiar link',1800)};
 $('cfx').onclick=()=>$('conv').close();$('sair').onclick=sair;
