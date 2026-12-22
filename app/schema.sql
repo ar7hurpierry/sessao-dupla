@@ -121,3 +121,27 @@ end $$;
 revoke all on function public.claim_person(uuid,text) from public, anon;
 grant execute on function public.claim_person(uuid,text) to authenticated;
 
+
+-- apaga a conta de quem chama. Sozinha na lista: some tudo. Com outra pessoa: saem as notas, os comentários,
+-- a foto e a autoria de quem apagou; os títulos ficam para quem continua, e o convite antigo deixa de valer
+create or replace function public.delete_account() returns void
+language plpgsql security definer set search_path='' as $$
+declare u uuid := auth.uid(); l uuid;
+begin
+  if u is null then raise exception 'sem login'; end if;
+  for l in select m.list_id from public.members m where m.user_id=u loop
+    perform 1 from public.lists where id=l for update;
+    if exists(select 1 from public.members where list_id=l and user_id<>u) then
+      update public.titles set updated_at=now(),
+        data=(case when data->>'by'=u::text then jsonb_set(data,'{by}','""'::jsonb) else data end) #- array['r',u::text]
+        where list_id=l and (data->>'by'=u::text or coalesce(data->'r','{}'::jsonb) ? u::text);
+      delete from public.members where list_id=l and user_id=u;
+      update public.lists set code=encode(extensions.gen_random_bytes(9),'hex') where id=l;
+    else
+      delete from public.lists where id=l;
+    end if;
+  end loop;
+  delete from auth.users where id=u;
+end $$;
+revoke all on function public.delete_account() from public, anon;
+grant execute on function public.delete_account() to authenticated;
