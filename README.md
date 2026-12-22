@@ -4,9 +4,7 @@
 
 Lista de filmes, séries e animações para duas pessoas. As duas adicionam o que querem ver, marcam onde está disponível, registram quando assistiram e dão a própria nota de 0 a 10. Fiz para usar a dois, e uso de verdade.
 
-**[Usar com seu par](https://ar7hurpierry.github.io/sessao-dupla/app/)**: crie a conta, crie a lista e mande o convite. Gratuito.
-
-**[Abrir a demonstração](https://ar7hurpierry.github.io/sessao-dupla/)**, com dados fictícios e sem conta. O que você mudar fica só no seu navegador, e o botão "Restaurar exemplo" volta tudo ao começo.
+**[Abrir a demonstração](https://ar7hurpierry.github.io/sessao-dupla/)**, com dados fictícios. O que você mudar fica só no seu navegador, e o botão "Restaurar exemplo" volta tudo ao começo.
 
 ![Mural da lista](imagens/mural.png)
 
@@ -18,7 +16,7 @@ A nota é dada numa régua com um rosto que muda de expressão conforme o númer
 
 ![Dando nota: o rosto muda conforme a régua](imagens/nota.gif)
 
- Quando um título não tem pôster, o próprio site desenha um: a partir de um número aleatório guardado no título, ele escolhe paleta, fonte e ilustração, então cada um ganha uma capa própria que nunca muda. Para quem quer o pôster de verdade, basta colar a imagem (Ctrl V no computador ou "Colar imagem" no iPhone) e recortar.
+ Quando um título não tem pôster, o próprio site desenha um: a partir de um número aleatório guardado no título, ele escolhe paleta, fonte e ilustração, então cada um ganha uma capa própria que nunca muda. Para quem quer o pôster de verdade, basta colar a imagem (Ctrl V no computador ou "Colar imagem" no iPhone) e recortar. Se o serviço de envio de arquivos não estiver disponível, o pôster recortado é reduzido para 400 × 600 e guardado em JPEG dentro do próprio título, então a imagem nunca se perde.
 
 | | |
 |---|---|
@@ -40,41 +38,8 @@ Um detalhe que precisou de cuidado: quando uma pessoa salva a nota, só a nota d
 
 ![Tema escuro](imagens/escuro.png)
 
-## Versão com contas
-
-A pasta [`app`](app/) é a versão de uso real, que qualquer casal pode usar. É o mesmo front-end, com a camada de dados trocada por um adaptador para o [Supabase](https://supabase.com):
-
-- **Contas e listas de duas pessoas.** Quem cria a lista recebe um link de convite; a segunda pessoa entra por ele e a lista se fecha. As regras de acesso ficam no próprio banco (Row Level Security), então cada casal só lê e escreve a própria lista, mesmo que alguém use a chave pública do site.
-- **Perfil** com nome, cor e foto ajustável (arrastar, pinça ou barra), ou só a inicial. A foto é reduzida no aparelho e só quem está na lista a vê.
-- **Recuperação de senha** por link no e-mail. O envio padrão do Supabase só atende a equipe do projeto; para outras pessoas, configure um SMTP próprio e a Site URL em Authentication.
-- **Tempo real.** As mudanças chegam pelo Supabase Realtime, e a nota de cada pessoa é gravada por uma função no banco que junta os campos, sem apagar a do outro.
-- **Busca no TMDB.** Ao digitar o nome, aparecem pôsteres oficiais; escolher um preenche pôster, ano, tipo, gêneros e onde assistir no Brasil.
-- **Para vocês.** Recomendação híbrida para o casal, descrita abaixo.
-- **Filtros** por tipo, gênero, nota, streaming e por quem adicionou.
-
-O esquema do banco está em [`app/schema.sql`](app/schema.sql).
-
-### Como funciona a recomendação
-
-Com duas pessoas e poucas notas em comum, a filtragem colaborativa clássica não tem vizinhos com quem comparar. Por isso o motor parte do conteúdo e usa o sinal coletivo que o TMDB já oferece. Tudo roda no navegador.
-
-1. **Candidatos:** recomendações do TMDB a partir dos títulos de que o casal gosta, mais os gêneros preferidos. Uma peneira em rodízio escolhe até 36 para a leitura completa, para um único filme não dominar.
-2. **Conteúdo:** cada título vira um vetor TF-IDF de gêneros e palavras-chave. Elenco e direção ficaram de fora: eram cerca de 80% do tamanho de cada consulta e pesavam pouco na escolha.
-3. **Gosto de cada um:** soma dos vetores com peso `nota - média da pessoa`, com decaimento no tempo. Querer ver conta como sinal implícito fraco, e "Não temos interesse" desconta.
-4. **Casal:** `0,6 * média + 0,4 * mínimo` das duas afinidades, para evitar o que só um vai gostar. Entram também a proximidade com cada título de que gostam, a nota do público (média bayesiana) e a disponibilidade em streaming no Brasil.
-5. **Diversidade:** seleção por relevância marginal (MMR), com até três sugestões por motivo a cada dez e uma por franquia.
-6. **Explicação:** cada sugestão mostra o título que mais pesou na escolha.
-
-O carregamento tem duas etapas. A primeira consulta só os dez títulos de que o casal mais gosta e mostra ideias logo, com fichas leves (gêneros, nota do público e sinal do TMDB). Ela é adiantada uma vez, com a lista aberta e parada, e depois fica guardada. A segunda lê as fichas completas enquanto a área está aberta e refina a seleção. Cada pedido tem prazo e endereço reserva, para um atraso isolado não segurar a tela.
-
-"Comecem por" ordena o que já está na lista só com dados do aparelho, sem internet.
-
-O resultado fica guardado no aparelho por um dia e é refeito quando uma nota muda. Os pesos foram escolhidos à mão; ainda não há avaliação offline.
-
 ## Rodar localmente
 
-Basta abrir o `index.html` no navegador. Para a versão com contas, crie um projeto no Supabase, rode o `app/schema.sql` no editor SQL e troque a URL e a chave pública no começo do `app/index.html`.
-
-Pôsteres e dados de títulos: [TMDB](https://www.themoviedb.org/). Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
+Basta abrir o `index.html` no navegador.
 
 Arthur Pierry Costa · Ciência da Computação, Centro Universitário Dom Helder Câmara (BH) · arthurpierry78@gmail.com

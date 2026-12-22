@@ -260,12 +260,12 @@ const ART=[
 (H,[,a,b,c],n)=>{let s='';for(let y=0;y<3;y++)for(let x=0;x<5;x++){const X=x*60,Y=H-180+y*60,f=[a,b,c][(x*2+y+n)%3],k=Math.floor(R(n,x*7+y*3)*4);s+=k<1?C(X+30,Y+30,30,f):P([`M${X} ${Y}h60a60 60 0 0 1-60 60Z`,`M${X+60} ${Y}v60a60 60 0 0 1-60-60Z`,`M${X+60} ${Y+60}h-60a60 60 0 0 1 60-60Z`][k-1],f)}return s},
 (H,[,a,b,c])=>{let s='';for(let i=0;i<9;i++){const t=Math.PI*(i+.08)/9,u=Math.PI*(i+.58)/9,r=260;s+=P(`M150 ${H}L${(150-r*Math.cos(t)).toFixed(1)} ${(H-r*.72*Math.sin(t)).toFixed(1)}L${(150-r*Math.cos(u)).toFixed(1)} ${(H-r*.72*Math.sin(u)).toFixed(1)}Z`,i%2?a:c)}return s+C(150,H,66,b)},
 (H,[,a,b,c])=>Q(0,H-46,300,46,c)+Q(100,H-206,100,160,a)+P(`M100 ${H-46}H200L276 ${H}H24Z`,a)+C(150,H-122,11,c)+P(`M138 ${H-109}q12-7 24 0l5 63h-34Z`,c)+Q(200,H-206,10,160,b)];
-const LOC=new Map,ar=()=>2/3;
+const DU=v=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v||''),LOC=new Map,ar=()=>2/3;
 // só arte desenhada precisa medir o próprio quadro para dimensionar o título
 const pk=d=>d.img||d.loc?'po im':'po';
 function poster(d,fix,now){
  const n=Math.abs(d.a|0),r=fix||ar(d);
- const im=d.loc||LOC.get(d.img)||(/^[\w.~:@+-]+$/.test(d.img||'')?(window.imagemDemo?.(d.img)||'/_blob/'+d.img):'');if(im)return`<img src="${im}" alt="" draggable="false" ${now?'decoding="sync"':'loading="lazy" decoding="async"'}>`;
+ const im=d.loc||LOC.get(d.img)||(DU(d.img)?d.img:/^[\w.~:@+-]+$/.test(d.img||'')?(window.imagemDemo?.(d.img)||'/_blob/'+d.img):'');if(im)return`<img src="${im}" alt="" draggable="false" ${now?'decoding="sync"':'loading="lazy" decoding="async"'}>`;
  const H=300/r,p=PAL[n%10],f=FONT[Math.floor(R(n,3)*5)],A=ART[Math.floor(R(n,9)*10)],t=(d.t||'').trim();
  const wd=Math.max(3,...t.split(/\s+/).map(w=>w.length)),room=Math.max(22,(H-212)/3),
  sz=Math.min(26,84/(wd*f[1]*1.06),Math.sqrt(84*room/(Math.max(4,t.length)*f[1]))*.86);
@@ -273,7 +273,7 @@ function poster(d,fix,now){
 
 /* ---- estado ---- */
 let db=null,as=null,uid=null,items=new Map,people=[],ready=false,ro=false;
-const blankF=()=>({q:{k:'',s:[],g:[],n:'',p:'',o:'novo'},v:{k:'',s:[],g:[],n:'',p:'',o:'visto'}});let V={tab:'q',sheet:false,q:'',f:blankF()};
+const blankF=()=>({q:{k:'',s:[],g:[],n:'',o:'novo'},v:{k:'',s:[],g:[],n:'',o:'visto'}});let V={tab:'q',sheet:false,q:'',f:blankF()};
 try{const o=JSON.parse(localStorage.sd2||'{}'),b=blankF();V={tab:o.tab==='v'?'v':'q',sheet:!!o.sheet,q:'',f:{q:{...b.q,...o.f?.q},v:{...b.v,...o.f?.v}}}}catch{}
 const keep=()=>{try{localStorage.sd2=JSON.stringify(V)}catch{}};
 const who=id=>people.find(p=>p.id===id);
@@ -322,11 +322,11 @@ const inTab=(t=V.tab)=>[...items.values()].filter(d=>(t==='v')===!!d.w);
 // valor, nome na lista, nome curto do botão no celular
 const SORT={q:[['novo','Mais novos','Novos'],['velho','Mais antigos','Antigos'],['az','De A a Z','A a Z'],['za','De Z a A','Z a A']],v:[['visto','Vistos há pouco','Recentes'],['antigo','Vistos há mais tempo','Antigos'],['nota','Maior nota','Nota ↓'],['pior','Menor nota','Nota ↑'],['az','De A a Z','A a Z'],['za','De Z a A','Z a A']]};
 const NOTA=[['9','9 a 10',m=>m>=9],['7','7 a 8,9',m=>m>=7&&m<9],['5','5 a 6,9',m=>m>=5&&m<7],['0','Abaixo de 5',m=>m>=0&&m<5],['x','Falta a minha nota',(m,d)=>note(d,uid)===null]];
-const F=(t=V.tab)=>V.f[t],used=()=>{const f=F();return f.g.length+f.s.length+(f.n?1:0)+(f.p?1:0)};
+const F=(t=V.tab)=>V.f[t],used=()=>{const f=F();return f.g.length+f.s.length+(f.n?1:0)};
 const ORD={novo:(a,b)=>b.at-a.at,velho:(a,b)=>a.at-b.at,az:(a,b)=>CL.compare(a.t,b.t),za:(a,b)=>CL.compare(b.t,a.t),visto:(a,b)=>b.w.localeCompare(a.w)||b.at-a.at,antigo:(a,b)=>a.w.localeCompare(b.w)||a.at-b.at,nota:(a,b)=>mean(b)-mean(a),pior:(a,b)=>{const x=mean(a),y=mean(b);return(x<0?99:x)-(y<0?99:y)}};
 // quem cadastrou como filme e marcou o gênero Animação também aparece em Animações
 const isKind=(d,k)=>!k||d.k===k||k==='animacao'&&gens(d).includes('Animação');
-function pass(d,f,t){const nt=t==='v'&&NOTA.find(n=>n[0]===f.n);return isKind(d,f.k)&&(!f.s.length||sv(d).some(s=>f.s.includes(s)))&&(!f.g.length||gens(d).some(g=>f.g.includes(g)))&&(!nt||nt[2](mean(d),d))&&(!f.p||d.by===f.p)}
+function pass(d,f,t){const nt=t==='v'&&NOTA.find(n=>n[0]===f.n);return isKind(d,f.k)&&(!f.s.length||sv(d).some(s=>f.s.includes(s)))&&(!f.g.length||gens(d).some(g=>f.g.includes(g)))&&(!nt||nt[2](mean(d),d))}
 function list(t=V.tab){const f=F(t),q=flat(V.q),o=ORD[f.o]||ORD.novo;return inTab(t).filter(d=>pass(d,f,t)&&(!q||hay(d).includes(q))).sort((a,b)=>o(a,b)||CL.compare(a.t,b.t))}
 function bar(n){const f=F(),u=used(),k=$('kind');if(k._k!==f.k){k._k=f.k;for(const b of k.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k===f.k);pill(k)}
  const S=SORT[V.tab],s=$('so');if(s._t!==V.tab){s._t=V.tab;s.innerHTML=S.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}if(s.value!==f.o)s.value=f.o;const c=S.find(x=>x[0]===f.o)||S[0];if($('sl')._v!==c){$('sl')._v=c;$('sl').innerHTML=`<span>${c[1]}</span><span>${c[2]}</span>`}
@@ -338,9 +338,9 @@ const tg=(a,v)=>a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);
 function openFilter(btn){const f=F(),L=inTab(),G=count(L,gens),S=count(L,sv),ch=(k,v,t,n)=>`<button data-${k}="${E(v)}">${E(t)}${n===undefined?'':` <small>${n}</small>`}</button>`,
  sec=(t,h)=>`<div class="l" data-i><span>${t}</span><div class="ch pl0">${h}</div></div>`;
  for(const g of f.g)if(!G.some(x=>x[0]===g))G.unshift([g,0]);for(const x of f.s)if(!S.some(y=>y[0]===x))S.unshift([x,0]);
- openCard(btn,'fi','Filtros',`${G.length?sec('Gênero',G.map(([g,n])=>ch('g',g,g,n)).join('')):'<p class="hp" data-i>Os gêneros aparecem aqui quando algum título tiver um.</p>'}${V.tab==='v'?sec('Nota',NOTA.map(([v,t])=>ch('n',v,t)).join('')):''}${S.length?sec('Onde assistir',S.map(([s,n])=>ch('s',s,ST[s][0],n)).join('')):''}${people.length>1?sec('Quem adicionou',duo().map(p=>ch('p',p.id,p.n,L.filter(d=>d.by===p.id).length)).join('')):''}<div class="row sv" data-i><button class="b" id="fl">Limpar</button><button class="b k" id="fo" style="flex:1"></button></div>`,()=>{
-  const s=$('sf'),up=()=>{const n=list().length,f=F();$('fo').textContent=n?`Ver ${n} ${n===1?'título':'títulos'}`:'Nenhum título';for(const b of s.querySelectorAll('.ch button')){const{n,g,s,p}=b.dataset;b.setAttribute('aria-pressed',p?f.p===p:n?f.n===n:g?f.g.includes(g):f.s.includes(s))}};up();
-  s.querySelector('.ct').onclick=e=>{const b=e.target.closest('.ch button');if(!b)return;const f=F(),{n,g,s,p}=b.dataset;if(p)f.p=f.p===p?'':p;else if(n)f.n=f.n===n?'':n;else if(g)tg(f.g,g);else tg(f.s,s);up()};
+ openCard(btn,'fi','Filtros',`${G.length?sec('Gênero',G.map(([g,n])=>ch('g',g,g,n)).join('')):'<p class="hp" data-i>Os gêneros aparecem aqui quando algum título tiver um.</p>'}${V.tab==='v'?sec('Nota',NOTA.map(([v,t])=>ch('n',v,t)).join('')):''}${S.length?sec('Onde assistir',S.map(([s,n])=>ch('s',s,ST[s][0],n)).join('')):''}<div class="row sv" data-i><button class="b" id="fl">Limpar</button><button class="b k" id="fo" style="flex:1"></button></div>`,()=>{
+  const s=$('sf'),up=()=>{const n=list().length,f=F();$('fo').textContent=n?`Ver ${n} ${n===1?'título':'títulos'}`:'Nenhum título';for(const b of s.querySelectorAll('.ch button')){const{n,g,s}=b.dataset;b.setAttribute('aria-pressed',n?f.n===n:g?f.g.includes(g):f.s.includes(s))}};up();
+  s.querySelector('.ct').onclick=e=>{const b=e.target.closest('.ch button');if(!b)return;const f=F(),{n,g,s}=b.dataset;if(n)f.n=f.n===n?'':n;else if(g)tg(f.g,g);else tg(f.s,s);up()};
   $('fl').onclick=()=>{wipe(true);up()};$('fo').onclick=()=>closeCard()},()=>{keep();draw()})}
 
 const els=new Map,pool=new Map;let W=0,CN=0,ONS=[0,12],SY=0;
@@ -382,7 +382,7 @@ function sheet(L){const P=duo().slice(0,3),v=V.tab==='v',T=$('sheet');let c=SH[V
 const FAN=[{a:26,t:'Pipoca'},{a:63,t:'Só mais um episódio'},{a:15,t:'Sessão das dez'}];
 function blank(n){const x=$('empty'),k=n?(V.q||F().k||used()?'f':V.tab):'0';if(x._k===k)return;x._k=k;
  x.innerHTML=k==='f'?`<h2>Nada com esses filtros</h2><button class="b" id="clr">Limpar filtros</button>`:`<div class="fan" aria-hidden="true">${FAN.map((d,i)=>`<div style="--r:${[-15,15,0][i]}deg;animation-delay:${[.1,.18,0][i]}s"><div class="po">${poster(d,.667)}</div></div>`).join('')}</div>`+(k==='v'?`<h2>Nenhum título visto ainda</h2><p>Quando terminarem um, marquem como assistido. A data e as notas dos dois aparecem aqui.</p>`:`<h2>${k==='q'?'Vocês já viram tudo da lista':'O que vocês vão ver primeiro?'}</h2><p>Coloquem filmes, séries e animações, com o streaming e o link para abrir direto.</p><button class="b k" data-add>Adicionar ${k==='q'?'título':'o primeiro'}</button>`)}
-function faces(){const P=duo();$('duo').innerHTML=P.slice(0,4).map(p=>`<button data-p="${E(p.id)}" aria-label="${E(p.n)}${p.id===uid?', editar seu nome':''}" title="${E(p.n)}">${av(p)}</button>`).join('')+(uid&&!who(uid)?`<button data-p="${E(uid)}" aria-label="Escolher seu nome"><span class="av em">?</span></button>`:'')+(people.filter(p=>p.id!==uid).length?'':`<button data-inv aria-label="Convidar a segunda pessoa" title="Convidar"><span class="av em">+</span></button>`)}
+function faces(){const P=duo();$('duo').innerHTML=P.slice(0,4).map(p=>`<button data-p="${E(p.id)}" aria-label="${E(p.n)}${p.id===uid?', editar seu nome':''}" title="${E(p.n)}">${av(p)}</button>`).join('')+(uid&&!who(uid)&&!ro&&$('note').textContent!==VER?`<button data-p="${E(uid)}" aria-label="Escolher seu nome"><span class="av em">?</span></button>`:'')+(people.filter(p=>p.id!==uid).length?'':`<button data-inv aria-label="Convidar a segunda pessoa" title="Convidar"><span class="av em">+</span></button>`)}
 
 /* ---- controles ---- */
 function pill(g){const b=g.querySelector('[aria-pressed=true]'),i=g.querySelector('i');if(b&&i&&b.offsetWidth){i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}}
@@ -495,7 +495,7 @@ const formHTML=()=>`<div class="pl"><div id="pv"></div><div class="pb" data-i><d
   <div class="row sv" data-i><button class="b k" id="fz" style="flex:1">${D.id?'Salvar alterações':'Adicionar à lista'}</button></div></div>`;
 let up=()=>{};
 function form(){pv();
- up=()=>{if(!D||!$('fk'))return;$('fj').href=D.t.trim()?JW+encodeURIComponent(D.t.trim()):'https://www.justwatch.com/br';$('fpl').hidden=D.k==='filme'||!!D.w;$('fd').hidden=!D.w;$('fw').innerHTML=D.w?ICO.ok+'Já assistimos':'Já assistimos?';$('fw').classList.toggle('k',!!D.w);$('fw').setAttribute('aria-pressed',!!D.w);const i=!!(D.img||D.loc);$('fa').hidden=i;$('fr').hidden=$('fq').hidden=!i;$('fi').hidden=$('fv').hidden=$('fh').hidden=!as;$('fk').style.setProperty('--k',Object.keys(KIND).indexOf(D.k))};up();
+ up=()=>{if(!D||!$('fk'))return;$('fj').href=D.t.trim()?JW+encodeURIComponent(D.t.trim()):'https://www.justwatch.com/br';$('fpl').hidden=D.k==='filme'||!!D.w;$('fd').hidden=!D.w;$('fw').innerHTML=D.w?ICO.ok+'Já assistimos':'Já assistimos?';$('fw').classList.toggle('k',!!D.w);$('fw').setAttribute('aria-pressed',!!D.w);const i=!!(D.img||D.loc);$('fa').hidden=i;$('fr').hidden=$('fq').hidden=!i;$('fi').hidden=$('fv').hidden=$('fh').hidden=false;$('fk').style.setProperty('--k',Object.keys(KIND).indexOf(D.k))};up();
  $('fh').textContent=matchMedia('(pointer:coarse)').matches?'Copie a imagem em qualquer site ou app, toque e segure em Colar imagem e escolha Colar.':'Copie a imagem em qualquer site e aperte Ctrl V aqui.';
  const bind=(id,k,f)=>$(id).oninput=e=>{D[k]=e.target.value;f&&f()};
  bind('ft1','t',()=>{if(!D.img&&!D.loc)pv();up()});bind('fy','y');genre();$('fq').onclick=adjust;bind('fp','ep');bind('fd','w');
@@ -523,8 +523,10 @@ function genre(){let all=false;const box=$('fg'),inp=$('fx'),A=[...new Set([...c
 const load=u=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=u});
 const shrink=(b,max)=>{const w=b.naturalWidth||b.width,h=b.naturalHeight||b.height,s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c};
 const blobOf=(c,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',q));
-let picAt=-1e4;async function pic(f){if(!f||!as||!D||performance.now()-picAt<900)return;picAt=performance.now();const me=D;let c;try{c=shrink(f instanceof HTMLImageElement?f:await createImageBitmap(f).catch(()=>{const u=URL.createObjectURL(f);return load(u).finally(()=>URL.revokeObjectURL(u))}),1500)}catch{toast('Não consegui usar essa imagem. Tente outra, em JPG ou PNG.');return}if(D===me)crop(c,null,true)}
-async function adjust(){const me=D,id=D.src||D.img;try{const i=D.orig||await load(LOC.get(id)||window.imagemDemo?.(id)||'/_blob/'+id);if(D===me)crop(i,D.cp,false)}catch{toast('Não consegui abrir essa imagem. Cole de novo para ajustar.')}}
+// sem envio de arquivos: pôster menor, guardado como texto no próprio título
+const small=async b=>{const i=await createImageBitmap(b),c=document.createElement('canvas');c.width=400;c.height=600;c.getContext('2d').drawImage(i,0,0,400,600);return c.toDataURL('image/jpeg',.72)};
+let picAt=-1e4;async function pic(f){if(!f||!D||performance.now()-picAt<900)return;if(!as)as=await window.backend?.use?.('assets').catch(()=>null);picAt=performance.now();const me=D;let c;try{c=shrink(f instanceof HTMLImageElement?f:await createImageBitmap(f).catch(()=>{const u=URL.createObjectURL(f);return load(u).finally(()=>URL.revokeObjectURL(u))}),1500)}catch{toast('Não consegui usar essa imagem. Tente outra, em JPG ou PNG.');return}if(D===me)crop(c,null,true)}
+async function adjust(){const me=D,id=D.src||D.img;try{const i=D.orig||await load(LOC.get(id)||window.imagemDemo?.(id)||(DU(id)?id:'/_blob/'+id));if(D===me)crop(i,D.cp,false)}catch{toast('Não consegui abrir essa imagem. Cole de novo para ajustar.')}}
 const tiny=i=>{const c=document.createElement('canvas');c.width=10;c.height=15;const x=c.getContext('2d'),w=i.naturalWidth||i.width,h=i.naturalHeight||i.height,s=Math.max(10/w,15/h);x.drawImage(i,(10-w*s)/2,(15-h*s)/2,w*s,h*s);return c};
 // cor do rosto: a mais viva do pôster, sempre clara o bastante para os traços escuros
 function vivid(t){const p=t.getContext('2d').getImageData(0,0,10,15).data;let R=0,G=0,B=0,W=0;for(let i=0;i<p.length;i+=4){const a=Math.max(p[i],p[i+1],p[i+2]),b=Math.min(p[i],p[i+1],p[i+2]),w=((a-b)/255)**2+.002;R+=p[i]*w;G+=p[i+1]*w;B+=p[i+2]*w;W+=w}let c=[R/W,G/W,B/W];const m=Math.max(...c)||1;c=c.map(v=>v/m*255);const L=()=>(.3*c[0]+.59*c[1]+.11*c[2])/255;for(let i=0;i<12&&L()<.62;i++)c=c.map(v=>v+(255-v)*.12);return'#'+c.map(v=>Math.round(Math.min(255,v)).toString(16).padStart(2,'0')).join('')}
@@ -547,11 +549,11 @@ function crop(im,cp,isNew){document.querySelectorAll('#cr').forEach(x=>x.remove(
   try{b=await blobOf(c,.86);tc=vivid(tiny(c))}catch{toast('Este navegador não deixou recortar essa imagem. Cole de novo para ajustar.');return uncrop()}if(D!==me)return;
   const src=isNew?null:me.src||me.img;me.loc=URL.createObjectURL(b);me.orig=im;me.cp=[+z.toFixed(4),+(px/fw).toFixed(4),+(py/fh).toFixed(4)];me.tc=tc;pv();up();uncrop();bump();
   // aparece na hora; o envio segue por trás
-  const send=x=>as.upload(x).then(o=>{(me.ups??=[]).push(o.id);return o.id}),job=me.job=(async()=>{try{const[i,s]=await Promise.all([send(b),src||blobOf(im instanceof HTMLCanvasElement?im:shrink(im,1500),.85).then(async o=>{const i=await send(o);LOC.set(i,URL.createObjectURL(o));return i})]);if(me.job===job){me.img=i;me.src=s;LOC.set(i,me.loc)}return true}catch(e){if(me.job===job){me.job=null;me.loc=LOC.get(me.img)||'';if(D===me){pv();up()}toast('A imagem não subiu. Confira a conexão e tente de novo.')}return false}})()};
+  const send=x=>!as?small(x):as.upload(x).then(o=>{(me.ups??=[]).push(o.id);return o.id}),job=me.job=(async()=>{try{const[i,s]=await Promise.all([send(b),src||(!as?'':blobOf(im instanceof HTMLCanvasElement?im:shrink(im,1500),.85).then(async o=>{const i=await send(o);LOC.set(i,URL.createObjectURL(o));return i}))]);if(me.job===job){me.img=i;me.src=s;LOC.set(i,me.loc)}return true}catch(e){if(me.job===job){me.job=null;me.loc=LOC.get(me.img)||'';if(D===me){pv();up()}toast('A imagem não subiu. Confira a conexão e tente de novo.')}return false}})()};
  x.animate({opacity:[0,1],transform:['translateY(24px)','none']},{duration:ms(380),easing:CARD});fr.focus({preventScroll:true})}
 function uncrop(){const x=CR;if(!x)return;CR=null;$('sf').inert=false;x.animate({opacity:[1,0],transform:['none','translateY(18px)']},{duration:ms(200),easing:IN,fill:'forwards'}).finished.catch(()=>{}).then(()=>x.remove())}
 // tira do armazenamento as imagens que ficaram sem uso
-const tidy=(ids,keep)=>{for(const i of new Set(ids))if(i&&!keep.includes(i)&&![...items.values()].some(d=>d.img===i||d.src===i))as?.delete?.(i)?.catch?.(()=>{})};
+const tidy=(ids,keep)=>{for(const i of new Set(ids))if(i&&!DU(i)&&!keep.includes(i)&&![...items.values()].some(d=>d.img===i||d.src===i))as?.delete?.(i)?.catch?.(()=>{})};
 
 addEventListener('paste',e=>{if(!D||CR||$('ca').hidden)return;const dt=e.clipboardData,f=[...dt.files,...[...dt.items].filter(i=>i.kind==='file').map(i=>i.getAsFile())].find(f=>f?.type.startsWith('image/')),z=e.target.closest?.('#fv');
  if(f){e.preventDefault();pic(f)}else if(z&&!/<img[^>]+src=["']?(blob|data):/i.test(dt.getData('text/html'))&&(dt.getData('text/html')||dt.getData('text/plain'))){e.preventDefault();nopic()}});
