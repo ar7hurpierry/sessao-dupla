@@ -545,12 +545,12 @@ function genre(){let all=false;const box=$('fg'),inp=$('fx'),A=[...new Set([...c
 
 // Busca de títulos no TMDB: pôster oficial, ano, gênero e onde assistir no Brasil
 window.tmdb=(()=>{const K='0d9878c4d26ad4fceecc0ed43383d0ae',A='https://api.themoviedb.org/3',I='https://image.tmdb.org/t/p/';
- const PV={8:'netflix',119:'prime',9:'prime',337:'disney',1899:'hbo',384:'hbo',307:'globoplay',350:'apple',2:'apple',531:'paramount',283:'crunchy',11:'mubi',192:'youtube'};
+ const PV={8:'netflix',119:'prime',9:'prime',337:'disney',1899:'hbo',384:'hbo',307:'globoplay',350:'apple',2:'apple',531:'paramount',283:'crunchy',11:'mubi',192:'youtube',1796:'netflix',2100:'prime',1825:'hbo',2243:'apple',1853:'paramount'};
  let tm,ctl,ultimo='';const get=(p,q='')=>fetch(`${A}${p}?api_key=${K}&language=pt-BR${q}`,{signal:ctl?.signal}).then(r=>r.ok?r.json():Promise.reject(r.status));
  const box=()=>document.getElementById('tm');
  function busca(){clearTimeout(tm);const q=(D?.t||'').trim();if(!box())return;if(D.tid&&q===D.tq)return;if(q.length<2){box().hidden=true;return}
   tm=setTimeout(async()=>{ctl?.abort();ctl=new AbortController();
-   try{const r=await get('/search/multi','&include_adult=false&query='+encodeURIComponent(q)),L=r.results.filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).slice(0,8),b=box();if(!b||!D)return;
+   try{const r=await get('/search/multi','&include_adult=false&query='+encodeURIComponent(q)),L=r.results.filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,8),b=box();if(!b||!D)return;
     b.innerHTML=L.length?L.map(x=>{const n=x.title||x.name,y=(x.release_date||x.first_air_date||'').slice(0,4);return`<button type="button" data-id="${+x.id}" data-m="${x.media_type}"><img src="${I}w185${E(x.poster_path)}" alt="" loading="lazy"><b>${E(n)}</b><span>${E([y,x.media_type==='tv'?'Série':'Filme'].filter(Boolean).join(' · '))}</span></button>`}).join(''):'<p class="q">Nada encontrado. Você pode colar a imagem do pôster.</p>';b.hidden=false}catch(e){if(e?.name!=='AbortError')box()&&(box().hidden=true)}},280)}
  async function pega(id,m){const me=D;let d;try{d=await get(`/${m}/${id}`,'&append_to_response=watch/providers')}catch{toast('Não consegui buscar esse título. Tente de novo.');return}if(D!==me)return;
   const nome=d.title||d.name,g=(d.genres||[]).map(x=>x.name),ani=(d.genres||[]).some(x=>x.id===16),br=d['watch/providers']?.results?.BR,ps=[...(br?.flatrate||[]),...(br?.free||[]),...(br?.ads||[])].map(p=>PV[p.provider_id]).filter(Boolean);
