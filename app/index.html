@@ -75,6 +75,7 @@ nav{position:relative;left:auto;bottom:auto;width:324px;height:52px;box-shadow:n
  <div class="kr"><div class="st" id="st0"><div class="seg" id="kind" role="group" aria-label="Tipo"></div></div><label class="so"><svg class="i" aria-hidden="true"><path d="M6.500 4v12M3.500 13l3 3 3-3M13.500 16V4M10.500 7l3-3 3 3"/></svg><span id="sl"></span><select id="so" aria-label="Ordenar por"></select></label></div>
  <div id="act" role="status" hidden></div>
 </div>
+<button id="pvc" hidden><svg viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5"/><circle cx="29" cy="15" r="13.5"/><path d="M22 3.500a13.500 13.500 0 0 1 0 23a13.500 13.500 0 0 1 0-23"/></svg><span>Para vocês</span><small>Ideias pelo gosto dos dois</small></button>
 <style>
 .cd{position:absolute;left:0;top:0;transition:transform .7s var(--out);content-visibility:auto}#grid.roll .cd{content-visibility:visible}.cd .po:focus-visible{outline-offset:-3px}
 #grid.still .cd{transition:none}
@@ -189,6 +190,16 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 .tm button:hover img{transform:translateY(-3px)}.tm b{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tm span{color:var(--mut)}
 .tm .q{font-size:14px;color:var(--mut);padding:6px 2px}
 .cr{font-size:13px;color:var(--mut);text-align:center;padding:28px 0 8px;max-width:60ch;margin:auto}.cr a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style>
+<style>
+#pvc{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;margin:-4px 0 16px;border-radius:26px;background:var(--soft);font-size:15px;font-weight:500;text-align:left;transition:transform .25s var(--out)}#pvc:active{transform:scale(.98)}
+#pvc svg,.lb svg[viewBox="0 0 44 30"]{width:32px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.500}#pvc path,.lb svg[viewBox="0 0 44 30"] path{fill:#ff4f2e;stroke:none}#pvc small{margin-left:auto;color:var(--mut);font-size:14px;font-weight:400}.lb small{display:none}
+@media(max-width:350px){#pvc small{display:none}}@media(min-width:861px){#pvc{width:auto;gap:12px;margin:-8px 0 22px;min-height:44px}#pvc small{margin:0}}
+#cd.rc{width:min(100%,560px)}#rcc{display:grid;gap:22px;min-height:min(620px,calc(100dvh - 130px));align-content:start}#rcc section{display:grid}
+.rt{margin:0 0 10px;font-size:15px;font-weight:500}.rj{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rj button{display:grid;gap:7px;align-content:start;text-align:left;transition:transform .25s var(--out)}.rj button:active{transform:scale(.97)}.rj b{font-size:14px;line-height:1.3;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.rt+.rk{border:0;padding-top:2px}.rk>img{width:92px;aspect-ratio:2/3;object-fit:cover;border-radius:7px;background:var(--soft)}
+.rk h3{margin:0 0 3px;font-size:17px;line-height:1.25;font-weight:500;letter-spacing:-.015em;overflow-wrap:anywhere}.rk p{font-size:14px;line-height:1.42}.rk p.q{color:var(--mut)}.rk .lk{min-height:40px}.rk .so1{margin-bottom:10px}.rk .row{grid-column:1/-1;gap:8px;flex-wrap:nowrap}.rk .row .b{flex:1 1 0}@media(max-width:350px){.rk .row .b{flex:1 1 auto;padding:0 8px;font-size:13px}}#to{width:max-content}#ca:not([hidden])~#to{background:light-dark(#fff,#161616);color:light-dark(#161616,#fff);box-shadow:0 8px 26px -6px #000a}.rk .b{padding:0 14px;font-size:14px;border-radius:99px}
+.es i{display:block;border-radius:7px;background:var(--soft);animation:pu 1.100s ease-in-out infinite alternate}.es>i{width:92px;aspect-ratio:2/3}.es div{display:grid;gap:10px;padding-top:4px}.es div i{height:14px}.es div i:nth-child(1){width:70%;height:20px}.es div i:nth-child(3){width:50%}
 </style>
 <div id="gate" hidden><div class="gc" id="gx"></div></div>
 <dialog id="conv"><div class="dv"><h2>Convide a outra pessoa</h2><p style="color:var(--mut);font-size:15px">Mande este link. Ela cria a conta dela e entra direto nesta lista. Cada lista é só de duas pessoas.</p><input class="f" id="cl1" readonly aria-label="Link do convite"><div class="row"><button class="b k" id="cc">Copiar link</button><a class="b" id="cw" target="_blank" rel="noopener">WhatsApp</a></div><div class="row"><button class="b" id="cfx">Fechar</button><button class="lk" id="sair">Sair da conta</button></div></div></dialog>
@@ -379,7 +390,7 @@ function draw(jump){if(hold)return;
  $('nq').setAttribute('aria-pressed',V.tab==='q');$('nv').setAttribute('aria-pressed',V.tab==='v');
  if(!ready)return;
  const L=list(),em=!L.length;$('bar').hidden=!all.length;if(all.length)bar(L.length);
- $('srt').hidden=V.tab==='v';$('srt').disabled=em;
+ $('pvc').hidden=V.tab!=='q'||ro||!!V.q;$('srt').hidden=V.tab==='v';$('srt').disabled=em;
  if($('vw')._s!==V.sheet){const t=V.sheet?'Ver como mural':'Ver como planilha';$('vw')._s=V.sheet;$('vw').innerHTML=V.sheet?ICO.mur:ICO.tab;$('vw').setAttribute('aria-label',t);$('vw').title=t}
  $('grid').hidden=V.sheet||em;$('sheet').hidden=!V.sheet||em;$('empty').hidden=!em;
  if(!swept){swept=true;document.querySelectorAll('.gh').forEach(x=>x.remove())}
@@ -503,7 +514,7 @@ $('cb').onclick=()=>{if(!D||!(D.t||D.img||D.u))closeCard()};
 const fresh=()=>({t:'',k:F().k||'filme',y:'',gs:[...F().g],s:[...F().s],u:'',ep:'',w:V.tab==='v'?today():'',a:Math.floor(Math.random()*9000),img:'',src:'',cp:null,tc:'',id:null});
 function pv(){const x=$('pv');x.style.setProperty('--ar',ar(D));x.innerHTML=`<div class="po" style="aspect-ratio:${ar(D)}">${poster(D,0,1)}</div>`}
 function openForm(d,raw,btn){if(ro)return toast('Este acesso só deixa ver.');if(hold)return;
- D=raw||(d?{...fresh(),...d,s:[...sv(d)],gs:[...gens(d)],w:d.w||'',was:[d.img,d.src]}:fresh());const ok=openCard(btn||$('add'),'fo',D.id?'Editar título':'Adicionar título',formHTML(),form,()=>{uncrop();if(D&&!D.ok)tidy(D.ups||[],[]);D=null;if(uid&&ready&&!who(uid))ask()});
+ D=raw||(d?{...fresh(),...d,s:[...sv(d)],gs:[...gens(d)],w:d.w||'',was:[d.img,d.src],tq:d.t}:fresh());const ok=openCard(btn||$('add'),'fo',D.id?'Editar título':'Adicionar título',formHTML(),form,()=>{uncrop();if(D&&!D.ok)tidy(D.ups||[],[]);D=null;if(uid&&ready&&!who(uid))ask()});
  if(ok&&!matchMedia('(pointer:coarse)').matches)K.done=()=>{if(!document.activeElement?.closest?.('.ct'))$('ft1')?.focus({preventScroll:true})}}
 const formHTML=()=>`<div class="pl"><div id="pv"></div><div class="pb" data-i><div id="fv" contenteditable="true" inputmode="none" role="textbox" aria-label="Colar imagem do pôster" spellcheck="false" data-p="Colar imagem"></div><button class="b" id="fi">Escolher foto</button><button class="b k" id="fq">Ajustar</button><button class="b" id="fa">Trocar arte</button><button class="b" id="fr">Tirar imagem</button></div><p class="hp" id="fh" data-i></p><input type="file" id="ff" accept="image/*" hidden></div>
  <div class="fs"><label class="l" for="ft1" data-i>Título<input class="f" id="ft1" maxlength="120" autocomplete="off" value="${E(D.t)}" placeholder="Nome do filme, série ou animação"></label>
@@ -553,13 +564,16 @@ window.tmdb=(()=>{const K='0d9878c4d26ad4fceecc0ed43383d0ae',A='https://api.them
    try{const r=await get('/search/multi','&include_adult=false&query='+encodeURIComponent(q)),L=r.results.filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,8),b=box();if(!b||!D)return;
     b.innerHTML=L.length?L.map(x=>{const n=x.title||x.name,y=(x.release_date||x.first_air_date||'').slice(0,4);return`<button type="button" data-id="${+x.id}" data-m="${x.media_type}"><img src="${I}w185${E(x.poster_path)}" alt="" loading="lazy"><b>${E(n)}</b><span>${E([y,x.media_type==='tv'?'Série':'Filme'].filter(Boolean).join(' · '))}</span></button>`}).join(''):'<p class="q">Nada encontrado. Você pode colar a imagem do pôster.</p>';b.hidden=false}catch(e){if(e?.name!=='AbortError')box()&&(box().hidden=true)}},280)}
  async function pega(id,m){const me=D;let d;try{d=await get(`/${m}/${id}`,'&append_to_response=watch/providers')}catch{toast('Não consegui buscar esse título. Tente de novo.');return}if(D!==me)return;
-  const nome=d.title||d.name,g=(d.genres||[]).map(x=>x.name),ani=(d.genres||[]).some(x=>x.id===16),br=d['watch/providers']?.results?.BR,ps=[...(br?.flatrate||[]),...(br?.free||[]),...(br?.ads||[])].map(p=>PV[p.provider_id]).filter(Boolean);
+  const nome=d.title||d.name,g=(d.genres||[]).map(x=>x.name),ani=(d.genres||[]).some(x=>x.id===16),ps=onde(d);
   me.t=nome;me.tq=nome;me.tid=m+':'+id;me.y=(d.release_date||d.first_air_date||'').slice(0,4);me.k=ani?'animacao':m==='tv'?'serie':'filme';
   for(const x of g.flatMap(canon))if(!me.gs.includes(x))me.gs.push(x);for(const x of ps)if(!me.s.includes(x))me.s.push(x);
   if(d.poster_path){me.img=me.src=`${I}w500${d.poster_path}`;me.loc='';me.cp=null;me.job=null;try{const i=await load(me.img);me.tc=vivid(tiny(i))}catch{me.tc=''}}
   if(D!==me)return;const ct=document.querySelector('#sf .ct');if(ct){ct.innerHTML=formHTML();form()}bump();toast(ps.length?'Preenchido, com onde assistir.':'Preenchido. Confira onde assistir.')}
  function liga(){const b=box();if(!b)return;b.onclick=e=>{const x=e.target.closest('button[data-id]');if(x)pega(x.dataset.id,x.dataset.m)}}
- return{busca,liga}})();
+ const onde=d=>{const br=d['watch/providers']?.results?.BR;return[...new Set([...(br?.flatrate||[]),...(br?.free||[]),...(br?.ads||[])].map(p=>PV[p.provider_id]).filter(Boolean))]};
+ // pedido avulso, que espera e tenta de novo quando o TMDB pede calma
+ const pede=async(p,q,signal)=>{for(let i=0;;i++){const r=await fetch(`${A}${p}?api_key=${K}&language=pt-BR${q||''}`,{signal});if(r.ok)return r.json();if(r.status!==429||i>2)throw r.status;await new Promise(o=>setTimeout(o,700*(i+1)))}};
+ return{busca,liga,pede,onde}})();
 /* ---- pôster: todo mundo 2 por 3, com enquadramento ajustável ---- */
 const load=u=>new Promise((r,j)=>{const i=new Image;i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src=u});
 const shrink=(b,max)=>{const w=b.naturalWidth||b.width,h=b.naturalHeight||b.height,s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c};
@@ -601,7 +615,7 @@ let sending=false;async function send(){if(sending)return;const t=D.t.trim(),u=u
  if(u===null){$('fe').textContent='Esse link não parece certo. Copie de novo do navegador.';$('fu').focus();return}
  if(!D.id){const x=[...items.values()].find(x=>flat(x.t)===flat(t)&&x.k===D.k&&(x.y||'')===D.y.trim());if(x&&!D.dup){D.dup=1;toast('Esse já está na lista. Toque de novo para adicionar assim mesmo.');return}}
  sending=true;const z=$('fz'),lbl=z.textContent;z.textContent='Salvando';const me=D;if(me.job&&!await me.job){sending=false;if(z.isConnected)z.textContent=lbl;return}
- const o={t,k:me.k,y:me.y.trim(),g:me.gs.join(', '),gs:me.gs,s:me.s,u:u||'',ep:me.ep.trim(),w:me.w||'',a:me.a,img:me.img||'',src:me.src||'',cp:me.cp||null,tc:me.tc||''},id=me.id;
+ const o={t,k:me.k,y:me.y.trim(),g:me.gs.join(', '),gs:me.gs,s:me.s,u:u||'',ep:me.ep.trim(),w:me.w||'',a:me.a,img:me.img||'',src:me.src||'',cp:me.cp||null,tc:me.tc||'',tid:me.tid&&t===me.tq?me.tid:''},id=me.id;
  if(id){const ok=await patch(id,o);sending=false;if(!ok){if(z.isConnected)z.textContent=lbl;return}const was=items.get(id);items.set(id,{...was,...o});me.ok=1;tidy([...(me.ups||[]),...(me.was||[])],[o.img,o.src]);draw();sync(was);closeCard();return}
  hold=true;const ref=db?.collection('titles').doc(),full={...o,by:uid||'',at:Date.now(),r:{}},ok=await save(()=>ref.set(full));sending=false;hold=false;if(!ok){if(z.isConnected)z.textContent=lbl;draw();return}
  V.tab=o.w?'v':'q';V.q='';$('q').value='';if(!pass({...full,id:ref.id},F(),V.tab))wipe();keep();
@@ -701,11 +715,122 @@ function arrive(d){const nv=$('nv'),s=nv.children[0],n=[...items.values()].filte
  s.innerHTML=`<em>${Math.max(0,n-1)}</em><em>${n}</em>`;s.classList.add('rl');const[a,b]=s.children;a.animate({transform:['none','translateY(-110%)'],opacity:[1,0]},{duration:ms(520),easing:EZ,fill:'forwards'});b.animate({transform:['translateY(110%)','none'],opacity:[0,1]},{duration:ms(520),easing:EZ});setTimeout(()=>{s.classList.remove('rl');draw()},ms(560));
  const m=document.createElement('i');m.className='mi';m.innerHTML=`<span class="po" style="aspect-ratio:${ar(d)}">${poster(d)}</span>`;nv.append(m);m.animate([{transform:'scale(0) rotate(-30deg)',offset:0},{transform:'scale(1) rotate(6deg)',offset:.22,easing:'ease-in-out'},{transform:'scale(1) rotate(4deg)',offset:.8,easing:IN},{transform:'scale(0) translateY(-20px)',offset:1}],{duration:ms(2200),easing:'cubic-bezier(.34,1.5,.64,1)'}).finished.catch(()=>{}).then(()=>m.remove())}
 
+/* ---- "Para vocês": recomendação híbrida, calculada no aparelho e só quando esta área é aberta ----
+   Conteúdo: cada título vira um vetor TF-IDF de gêneros, palavras-chave, direção e elenco (TMDB).
+   Gosto: soma dos vetores com peso nota menos a média da pessoa; querer ver conta um pouco, recusar desconta.
+   Casal: média das duas afinidades, puxada para a menor, para não sugerir o que só um vai gostar.
+   Some a isso o sinal coletivo do TMDB, a nota do público e onde dá para assistir. No fim, diversidade (MMR). */
+const ideias=window.ideias=(()=>{
+ const HOJE=864e5,NF=30,CH='sdR2';
+ let C=null;const cache=()=>{if(C)return C;try{C=JSON.parse(localStorage[CH]||'null')}catch{}if(!C||!C.f)C={f:{},t:{},r:null};return C};
+ const guarda=()=>{const k=Object.entries(C.f);if(k.length>400)C.f=Object.fromEntries(k.sort((a,b)=>b[1].z-a[1].z).slice(0,300));try{localStorage[CH]=JSON.stringify(C)}catch{try{localStorage.removeItem(CH)}catch{}}};
+ const nx=()=>{const o={};for(const p of people)for(const k in p.nx||{})if(p.nx[k])o[k]=1;return o};
+ const tipo=id=>id.split(':')[0];
+ // no máximo 6 pedidos ao mesmo tempo
+ async function fila(L,f){const o=Array(L.length);let i=0;await Promise.all(Array.from({length:6},async()=>{while(i<L.length){const k=i++;try{o[k]=await f(L[k],k)}catch(e){if(e?.name==='AbortError')throw e;o[k]=null}}}));return o}
+ // o que descreve um título, em quatro grupos: gênero, tema, direção e elenco
+ function tracos(d){const kw=(d.keywords?.keywords||d.keywords?.results||[]).slice(0,25).map(x=>'k'+x.id),c=d.credits||{},dir=[...(c.crew||[]).filter(x=>x.job==='Director'),...(d.created_by||[])].slice(0,4).map(x=>'d'+x.id),el=(c.cast||[]).slice(0,6).map(x=>'e'+x.id);
+  return[(d.genres||[]).map(x=>'g'+x.id),kw,dir,el]}
+ async function ficha(id,sig,rec){const c=cache().f[id];if(c&&Date.now()-c.z<NF*HOJE&&(!rec||c.r))return c;
+  const d=await tmdb.pede('/'+id.replace(':','/'),'&append_to_response=keywords,credits,watch/providers'+(rec?',recommendations':''),sig);
+  const o={z:Date.now(),x:tracos(d),t:d.title||d.name,y:(d.release_date||d.first_air_date||'').slice(0,4),l:d.release_date||d.first_air_date||'',p:d.poster_path||'',v:d.vote_average||0,n:d.vote_count||0,s:tmdb.onde(d),o:(d.overview||'').slice(0,420),g:(d.genres||[]).map(x=>x.name),c:d.belongs_to_collection?.id||0};
+  if(rec)o.r=(d.recommendations?.results||[]).map(curto(tipo(id))).filter(Boolean);return C.f[id]=o}
+ const curto=m=>x=>x.poster_path&&!x.adult?{i:(x.media_type==='tv'||x.media_type==='movie'?x.media_type:m)+':'+x.id,g:x.genre_ids||[],v:x.vote_average||0,n:x.vote_count||0,l:x.release_date||x.first_air_date||''}:null;
+ // títulos antigos não guardam o código do TMDB: acha pelo pôster, ou por nome e ano iguais
+ async function codigo(d,sig){if(/^(movie|tv):\d+$/.test(d.tid||''))return d.tid;const k=[d.id,d.t,d.y,d.k].join('|'),c=cache().t[k];if(c!==undefined)return c;
+  const r=(await tmdb.pede('/search/multi','&include_adult=false&query='+encodeURIComponent(d.t),sig)).results.filter(x=>x.media_type==='movie'||x.media_type==='tv'),ano=x=>+(x.release_date||x.first_air_date||'').slice(0,4),
+  img=/\/(\w+\.jpg)$/.exec(d.img||'')?.[1],m=d.k==='serie'?'tv':d.k==='filme'?'movie':'';
+  const x=r.find(x=>img&&x.poster_path==='/'+img)||r.find(x=>(!m||x.media_type===m)&&[x.title,x.name,x.original_title,x.original_name].some(n=>n&&flat(n)===flat(d.t))&&(!d.y||Math.abs(ano(x)-d.y)<2));
+  return C.t[k]=x?x.media_type+':'+x.id:''}
+
+ /* contas */
+ const GR=[.5,.32,.1,.08];
+ function vetor(x,idf){const v=new Map;x.forEach((L,i)=>{let s=0;for(const k of L)s+=idf(k)**2;s=Math.sqrt(s);if(s)for(const k of L)v.set(k,Math.sqrt(GR[i])*idf(k)/s)});let s=0;for(const a of v.values())s+=a*a;s=Math.sqrt(s)||1;for(const[k,a]of v)v.set(k,a/s);return v}
+ const cos=(a,b)=>{if(a.size>b.size)[a,b]=[b,a];let s=0;for(const[k,x]of a){const y=b.get(k);if(y)s+=x*y}return s};
+ // quanto cada título pesa no gosto de uma pessoa. A média é puxada para 7 enquanto há poucas notas
+ function pesos(p,T,rec){const N=T.filter(d=>note(d,p)!==null),m=(N.reduce((s,d)=>s+note(d,p),0)+21)/(N.length+3),W=new Map;
+  for(const d of N){const dias=d.w?Math.max(0,(Date.now()-new Date(d.w))/HOJE):0;W.set(d.tid,(note(d,p)-m)*Math.max(.5,.5**(dias/730)))}
+  for(const d of T)if(!d.w&&!avaliado(d)&&!W.has(d.tid))W.set(d.tid,d.by===p?.9:.35);
+  for(const k of rec)if(!W.has(k))W.set(k,-.6);return{W,m,n:N.length}}
+ const escala=L=>{const a=Math.min(...L),b=Math.max(...L);return x=>b-a<1e-9?.5:(x-a)/(b-a)};
+ function ordena(cand,T,P,F,votos,recus){
+  const todos=new Set([...cand,...T.map(d=>d.tid),...recus].filter(k=>F[k])),df=new Map;for(const k of todos)for(const f of new Set(F[k].x.flat()))df.set(f,(df.get(f)||0)+1);
+  const idf=k=>Math.log((todos.size+1)/((df.get(k)||0)+1))+.35,V=new Map;for(const k of todos)V.set(k,vetor(F[k].x,idf));
+  const G=P.map(p=>pesos(p,T,recus.filter(k=>F[k]))).map(g=>{const u=new Map;for(const[k,w]of g.W){const v=V.get(k);if(v)for(const[f,x]of v)u.set(f,(u.get(f)||0)+w*x)}let s=0;for(const a of u.values())s+=a*a;g.u=u;g.z=Math.sqrt(s);return g}).filter(g=>g.z>0);
+  const af=k=>{const a=G.map(g=>cos(V.get(k),g.u)/g.z);return a.length?.6*a.reduce((x,y)=>x+y)/a.length+.4*Math.min(...a):0};
+  // cada título de que gostam é um interesse próprio: um terror pode entrar mesmo que o gosto médio seja aventura
+  const I=T.map(d=>({d,v:V.get(d.tid),w:G.reduce((s,g)=>s+(g.W.get(d.tid)||0),0)/(G.length||1)})).filter(x=>x.v&&x.w>0),
+  puxa=k=>{let b=null,m=.02;for(const x of I){if(x.d.tid===k)continue;const c=Math.min(1.3,Math.sqrt(x.w))*cos(x.v,V.get(k));if(c>m){m=c;b=x.d}}return{d:b,c:b?m:0}},
+  H=new Map(cand.map(k=>[k,puxa(k)])),A=new Map(cand.map(k=>[k,af(k)])),ea=escala([...A.values()]),eh=escala([...H.values()].map(x=>x.c)),mv=Math.max(1,...cand.map(k=>votos.get(k)||0));
+  const S=new Map(cand.map(k=>{const f=F[k],q=(f.n*f.v+300*6.5)/(f.n+300);return[k,.33*ea(A.get(k))+.33*eh(H.get(k).c)+.18*Math.max(0,Math.min(1,(q-5.5)/3))+.1*(votos.get(k)||0)/mv+(f.s.length?.06:0)]}));
+  // motivo: o título que mais puxou esta sugestão, de verdade
+  const motivo=k=>{const best=H.get(k)?.d;if(!best)return'';
+   if(!best.w&&!avaliado(best))return`Combina com ${best.t}, da lista de vocês`;const g=people.filter(p=>{const n=note(best,p.id);return n!==null&&n>=7});return g.length>1?`Porque vocês gostaram de ${best.t}`:g.length?`Porque ${g[0].n} gostou de ${best.t}`:`Parecido com ${best.t}`};
+  return{S,V,H,motivo,notas:Math.min(...(G.length?G.map(g=>g.n):[0]))}}
+ // escolhe um a um: perde ponto o que repete, no máximo três por motivo a cada dez e um por franquia
+ function varia(L,{S,V,H},F,n){const R=[],o=[...L],q=k=>H.get(k).d?.tid||'';while(o.length&&R.length<n){const pg=R.slice(R.length-R.length%10),fr=new Set(R.map(k=>F[k].c).filter(Boolean));let b=-1,bs=-1e9;o.forEach((k,i)=>{if(fr.has(F[k].c))return;const m=pg.filter(x=>q(x)===q(k)).length,s=.75*S.get(k)-.25*Math.max(0,...R.map(r=>cos(V.get(k),V.get(r))))-(m>2?1:m*.05);if(s>bs){bs=s;b=i}});if(b<0)break;R.push(o.splice(b,1)[0])}return R}
+
+ const avaliado=d=>people.some(p=>note(d,p.id)!==null);
+ // refaz as contas quando muda uma nota; pôr títulos na lista só tira a sugestão da frente
+ const sinal=()=>lista.id+'|'+[...items.values()].filter(avaliado).map(d=>d.id+':'+people.map(p=>note(d,p.id)??'').join()).sort().join(';');
+ async function monta(sig){const c=cache(),s=sinal();if(c.r&&c.r.s===s&&Date.now()-c.r.z<HOJE)return c.r;
+  // os avaliados primeiro, depois os mais recentes; 60 bastam para conhecer o gosto
+  const P=people.map(p=>p.id),B=[...items.values()].sort((a,b)=>avaliado(b)-avaliado(a)||b.at-a.at).slice(0,60),ids=await fila(B,d=>codigo(d,sig)),T=B.map((d,i)=>({...d,tid:ids[i]})).filter(d=>d.tid);
+  if(B.length&&!ids.some(x=>x!==null))throw 0;
+  const quer=d=>avaliado(d)?Math.max(...P.map(p=>note(d,p)??0))-6:.8,sem=new Set([...T].sort((a,b)=>quer(b)-quer(a)).filter(d=>quer(d)>0).slice(0,14).map(d=>d.tid)),recus=Object.keys(nx()).slice(-30),F={};
+  await fila(T,async d=>F[d.tid]=await ficha(d.tid,sig,sem.has(d.tid)));await fila(recus,async k=>F[k]=await ficha(k,sig));
+  const vez=new Map,base=T.filter(d=>F[d.tid]),fora=new Set([...T.map(d=>d.tid),...recus]),pool=new Map,votos=new Map,hoje=today();
+  const soma=(x,w,de)=>{if(fora.has(x.i)||x.n<60||!x.l||x.l>hoje)return;vez.has(de)||vez.set(de,[]);vez.get(de).push(x);pool.set(x.i,x);votos.set(x.i,(votos.get(x.i)||0)+w)};
+  for(const d of base)if(sem.has(d.tid))for(const x of F[d.tid].r||[])soma(x,Math.min(4,quer(d))/2+.5,d.tid);
+  // gêneros preferidos também trazem títulos, para não depender só dos parecidos
+  const gs=new Map;for(const d of base){const q=avaliado(d)?quer(d)-1:d.w?.2:.5;for(const g of F[d.tid].x[0])gs.set(g,(gs.get(g)||0)+q)}const top=[...gs].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0].slice(1)),TV={28:10759,12:10759,14:10765,878:10765,10752:10768},MV={10759:28,10765:878,10768:10752},
+  q='&include_adult=false&sort_by=popularity.desc&vote_average.gte=6.8&vote_count.gte=';
+  await fila(['movie','tv'],async m=>{const g=[...new Set(top.map(x=>(m==='tv'?TV:MV)[x]||x))].join('|');const r=await tmdb.pede('/discover/'+m,q+(m==='tv'?200:800)+(g?'&with_genres='+encodeURIComponent(g):''),sig);r.results.map(curto(m)).filter(Boolean).forEach(x=>soma(x,.25,m))});
+  if(!pool.size)throw 0;
+  // peneira barata com o que já veio nas listas; só 48 pedem a ficha completa, em rodízio entre os títulos de que gostam
+  const pre=x=>(votos.get(x.i)||0)+x.g.reduce((s,g)=>s+Math.max(-1,Math.min(1,gs.get('g'+g)||0)),0)/Math.max(1,x.g.length)+x.v/10,cand=[],filas=[...vez.values()].map(L=>L.sort((a,b)=>pre(b)-pre(a)));while(cand.length<48&&filas.some(L=>L.length))for(const L of filas){let x;do x=L.shift();while(x&&cand.includes(x.i));if(x&&cand.length<48)cand.push(x.i)}
+  await fila(cand,async k=>F[k]=await ficha(k,sig));
+  const t0=performance.now(),ok=cand.filter(k=>F[k]),R=ordena(ok,base,P,F,votos,recus),L=varia(ok,R,F,30),
+  // e o que já está em Queremos ver, na ordem em que mais combina com os dois
+  ja=base.filter(d=>!d.w&&!avaliado(d)),J=ja.length>3&&R.notas>0?ordena(ja.map(d=>d.tid),base.filter(d=>d.w||avaliado(d)),P,F,new Map,recus):null;
+  c.r={z:Date.now(),s,n:R.notas,L:L.map(k=>({k,m:R.motivo(k)})),J:J?ja.sort((a,b)=>J.S.get(b.tid)-J.S.get(a.tid)).slice(0,3).map(d=>({id:d.id,m:J.motivo(d.tid)})):[]};
+  api.ms=performance.now()-t0;guarda();return c.r}
+
+ /* tela */
+ let ctl=null,de=0,abertos=new Set;
+ const tem=()=>{const s=new Set,c=cache();for(const d of items.values()){s.add(d.tid||c.t[[d.id,d.t,d.y,d.k].join('|')]);s.add(flat(d.t)+'|'+d.y)}return s};
+ const livres=r=>{const t=tem(),n=nx();return r.L.filter(x=>{const f=C.f[x.k];return f&&!n[x.k]&&!t.has(x.k)&&!t.has(flat(f.t)+'|'+f.y)})};
+ const KD=k=>C.f[k].x[0].includes('g16')?'animacao':tipo(k)==='tv'?'serie':'filme';
+ const linha=({k,m})=>{const f=C.f[k],a=abertos.has(k);return`<article class="rk" data-k="${E(k)}"><img src="https://image.tmdb.org/t/p/w185${E(f.p)}" alt="" loading="lazy" decoding="async"><div><h3>${E(f.t)}</h3><p class="q">${E([KIND[KD(k)],f.y,...new Set(f.g.flatMap(canon))].filter(Boolean).slice(0,4).join(', '))}</p>${m?`<p>${E(m)}</p>`:''}${f.s.length?`<p class="q">${E(f.s.map(s=>ST[s][0]).join(', '))}</p>`:''}${f.o?`<button class="lk" data-o aria-expanded="${a}">${a?'Fechar sinopse':'Sinopse'}</button><p class="so1" ${a?'':'hidden'}>${E(f.o)}</p>`:''}</div><div class="row"><button class="b k" data-q>Queremos ver</button><button class="b" data-n>Não temos interesse</button></div></article>`};
+ function pinta(r){const c=$('rcc');if(!c)return;const L=livres(r),J=r.J.map(x=>({...x,d:items.get(x.id)})).filter(x=>x.d&&!x.d.w);if(de>=L.length)de=0;const v=L.slice(de,de+10);
+  c.innerHTML=(r.n<3?`<p class="hp">${r.n?'Ainda são poucas notas. Cada filme que os dois avaliam deixa as ideias mais certeiras.':'Por enquanto as ideias vêm da lista e do que o público gosta. Com as notas dos dois, elas ficam mais certeiras.'}</p>`:'')
+  +(J.length?`<section><h3 class="rt">Da lista de vocês, comecem por</h3><div class="rj">${J.map(x=>`<button data-j="${E(x.id)}"><span class="${pk(x.d)}" style="aspect-ratio:2/3">${poster(x.d)}</span><b>${E(x.d.t)}</b></button>`).join('')}</div></section>`:'')
+  +`<section><h3 class="rt">${J.length?'Novidades para a lista':'Ideias para a lista'}</h3>${v.length?v.map(linha).join(''):'<p class="hp">Vocês já passaram por todas as ideias de hoje. Amanhã tem mais.</p>'}</section>`+(L.length>10?`<button class="b" id="rmais">Ver outras</button>`:'')
+  +`<p class="hp">As notas de vocês não saem da lista. O TMDB só recebe quais títulos consultar.</p>`;
+  if($('rmais'))$('rmais').onclick=()=>{de+=10;pinta(r);$('sf').scrollTo({top:0,behavior:still.matches?'auto':'smooth'})}}
+ async function sai(x){if(!still.matches){x.style.pointerEvents='none';await x.animate({opacity:[1,0],transform:['none','translateX(-18px)']},{duration:200,easing:IN,fill:'forwards'}).finished.catch(()=>{})}
+  const p=x.parentNode;if(!p)return;const D=[...p.querySelectorAll('.rk')].filter(y=>y.offsetTop>x.offsetTop),h=x.getBoundingClientRect().height;x.remove();D.slice(0,4).forEach(y=>y.animate({transform:[`translateY(${h}px)`,'none']},{duration:ms(380),easing:CARD}));if(!p.querySelector('.rk')&&C.r)pinta(C.r)}
+ async function poe(k,x){const f=C.f[k],b=x.querySelector('[data-q]');if(b.disabled)return;b.disabled=true;b.textContent='Salvando';const img='https://image.tmdb.org/t/p/w500'+f.p;let tc='';try{tc=vivid(tiny(await load(img)))}catch{}
+  const gs=[...new Set(f.g.flatMap(canon))],ref=db?.collection('titles').doc(),o={t:f.t,k:KD(k),y:f.y,g:gs.join(', '),gs,s:f.s,u:'',ep:'',w:'',a:Math.floor(Math.random()*9000),img,src:img,cp:null,tc,tid:k,by:uid||'',at:Date.now(),r:{}};
+  if(!await save(()=>ref.set(o))){b.disabled=false;b.textContent='Queremos ver';return}
+  toast(f.t+' entrou em Queremos ver.');sai(x)}
+ async function nao(k,x){const f=C.f[k];if(!who(uid)){toast('Diga seu nome primeiro, no círculo do topo.');return}if(!await save(()=>db.doc('people/'+uid).update({nx:{[k]:1}})))return;
+  await sai(x);toast(f.t+' não aparece mais.',async()=>{if(await save(()=>db.doc('people/'+uid).update({nx:{[k]:0}}))&&$('rcc')&&C.r)pinta(C.r)})}
+ async function carrega(){const c=$('rcc');ctl?.abort();const me=ctl=new AbortController();const pronto=cache().r,s=sinal();
+  if(!(pronto&&pronto.s===s&&Date.now()-pronto.z<HOJE)){c.innerHTML='<p class="hp" role="status">Comparando o gosto de vocês com o catálogo.</p>'+'<div class="rk es"><i></i><div><i></i><i></i><i></i></div></div>'.repeat(4);
+   // a busca só começa quando o cartão terminou de abrir, para não disputar com a animação
+   await wait(640);if(me.signal.aborted)return}
+  try{const r=await monta(me.signal);if(ctl===me&&$('rcc')===c)pinta(r)}catch(e){if(e?.name==='AbortError'||$('rcc')!==c)return;c.innerHTML='<p class="hp">Não consegui buscar as ideias agora. Confira a conexão.</p><button class="b" id="rten">Tentar de novo</button>';$('rten').onclick=carrega}}
+ function abre(btn){if(hold)return;de=0;abertos.clear();if(!openCard(btn,'rc','Para vocês','<div id="rcc" data-i></div>',()=>{const c=$('rcc');c.onclick=e=>{const j=e.target.closest('[data-j]');if(j){const id=j.dataset.j;closeCard().then(()=>openView(id));return}
+   const x=e.target.closest('.rk'),k=x?.dataset.k;if(!k)return;if(e.target.closest('[data-q]'))poe(k,x);else if(e.target.closest('[data-n]'))nao(k,x);else{const o=e.target.closest('[data-o]');if(o){const a=!abertos.has(k);a?abertos.add(k):abertos.delete(k);o.textContent=a?'Fechar sinopse':'Sinopse';o.setAttribute('aria-expanded',a);x.querySelector('.so1').hidden=!a}}};carrega()},()=>{ctl?.abort();ctl=null}))return}
+ const api={abre,ms:0};return api})();
+$('pvc').onclick=e=>ideias.abre(e.currentTarget);
+
 /* ---- pessoas ---- */
 $('wc').innerHTML=COL.map((c,i)=>`<label style="--c:${c}"><input type="radio" name="cor" id="cor${i}" value="${c}" aria-label="Cor ${i+1}"><span></span></label>`).join('');
 const VER='Este acesso só deixa ver. Para adicionar filmes e dar nota, entre com uma conta que tenha permissão de edição.';
 const guard=()=>{try{if(uid.startsWith('g_'))localStorage.sdEu=uid}catch{}};let asked=false,then=null;function ask(cb){if($('who').open||!uid)return;then=cb||null;const m=who(uid),used=people.map(p=>p.c);$('wn').value=m?.n||$('wn').value;const G=m?[]:people.filter(p=>p.id.startsWith('g_'));$('wj').hidden=!G.length;$('wj').innerHTML=G.map(p=>`<button type="button" class="b" data-j="${E(p.id)}">${av(p)}Sou ${E(p.n)}</button>`).join('');const c=m?.c||COL.find(c=>!used.includes(c))||COL[0];$('cor'+Math.max(0,COL.indexOf(c))).checked=true;$('wx').textContent=m?'Cancelar':'Agora não';$('who').showModal()}
-$('wf').onsubmit=async e=>{e.preventDefault();const n=$('wn').value.trim();if(!n)return;const c=document.querySelector('[name=cor]:checked').value,at=who(uid)?.at||Date.now();if(await save(()=>db.doc('people/'+uid).set({n,c,at}),()=>{ro=true;$('who').close();say(VER);scrollTo({top:0,behavior:'smooth'})})){guard();say('');$('who').close();const f=then;then=null;f&&setTimeout(f,ms(250))}};
+$('wf').onsubmit=async e=>{e.preventDefault();const n=$('wn').value.trim();if(!n)return;const c=document.querySelector('[name=cor]:checked').value,at=who(uid)?.at||Date.now();if(await save(()=>who(uid)?db.doc('people/'+uid).update({n,c,at}):db.doc('people/'+uid).set({n,c,at}),()=>{ro=true;$('who').close();say(VER);scrollTo({top:0,behavior:'smooth'})})){guard();say('');$('who').close();const f=then;then=null;f&&setTimeout(f,ms(250))}};
 $('wj').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;uid=b.dataset.j;guard();PV++;$('who').close();faces();draw();const f=then;then=null;f&&setTimeout(f,ms(250))};
 $('wx').onclick=()=>{then=null;$('who').close()};$('ix').onclick=()=>$('inv').close();
 $('duo').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('inv'in b.dataset)convidar();else if(b.dataset.p===uid)ask();else toast(who(b.dataset.p)?.n||'')};
@@ -726,7 +851,7 @@ async function start(s){
  const bad=()=>{clearTimeout(slow);say('A conexão com a lista caiu. Feche e abra a página para continuar.')};
  db.collection('titles').onSnapshot(q=>{const was=items.get(O.id),old=items;let ch=q.docs.length!==old.size;items=new Map(q.docs.map(x=>{const d=norm(x,old.get(x.id));if(d!==old.get(x.id))ch=true;return[x.id,d]}));
   if(!q.metadata.fromCache||q.size){g1=true;if(!q.metadata.fromCache&&ready&&!ro&&$('note').textContent!==VER)say('')}if(!ready)go();else if(ch){draw();sync(was)}},bad);
- db.collection('people').onSnapshot(q=>{const P=q.docs.map(x=>({...x.data(),id:x.id})).map(p=>({...p,n:String(p.n||'Alguém')})).sort((a,b)=>(a.at||0)-(b.at||0)),sg=JSON.stringify(P),ch=sg!==PS;if(ch){PS=sg;people=P;PV++}if(!q.metadata.fromCache||q.size)g2=true;if(!ready)return go();if(ch){faces();draw();if(O.mode==='view'&&!hold&&items.has(O.id))view(items.get(O.id),true)}},bad)}
+ db.collection('people').onSnapshot(q=>{const P=q.docs.map(x=>({...x.data(),id:x.id})).map(p=>({...p,n:String(p.n||'Alguém')})).sort((a,b)=>(a.at||0)-(b.at||0)),sg=JSON.stringify(P.map(({nx,...p})=>p)),ch=sg!==PS;if(ch){PS=sg;people=P;PV++}else for(const p of people)p.nx=P.find(x=>x.id===p.id)?.nx;if(!q.metadata.fromCache||q.size)g2=true;if(!ready)return go();if(ch){faces();draw();if(O.mode==='view'&&!hold&&items.has(O.id))view(items.get(O.id),true)}},bad)}
 
 // Entrada: conta, depois a lista do casal (criar ou entrar por convite)
 (async()=>{
@@ -757,7 +882,7 @@ async function entrar(){
   await new Promise(ok=>{$('nn').onclick=ok;x.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('claim_person',{l:id,old:b.dataset.o});if(r.error){$('lr').textContent=msg(r.error);b.disabled=false;return}ok()})})}
  await lista.abrir(id,me);
  g.animate({opacity:[1,0]},{duration:300,fill:'forwards'}).finished.then(()=>{g.hidden=true;g.getAnimations().forEach(a=>a.cancel())});start()}
-async function sair(){await sb.auth.signOut();try{localStorage.removeItem('sdEu');localStorage.removeItem('sdConvite')}catch{}location.reload()}
+async function sair(){await sb.auth.signOut();try{localStorage.removeItem('sdEu');localStorage.removeItem('sdR2');localStorage.removeItem('sdConvite')}catch{}location.reload()}
 window.convidar=()=>{const u=location.origin+location.pathname+'?convite='+codigoLista;$('cl1').value=u;$('cw').href='https://wa.me/?text='+encodeURIComponent('Vem montar nossa lista de filmes comigo: '+u);$('conv').showModal()};
 $('cc').onclick=async()=>{try{await navigator.clipboard.writeText($('cl1').value);$('cc').textContent='Copiado'}catch{$('cl1').select()}setTimeout(()=>$('cc').textContent='Copiar link',1800)};
 $('cfx').onclick=()=>$('conv').close();$('sair').onclick=sair;

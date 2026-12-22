@@ -95,7 +95,9 @@ end $$;
 
 grant usage on schema public to authenticated;
 grant select on public.lists to authenticated;
-grant select, update on public.members to authenticated;
+-- só o próprio nome, cor e recusas (data) podem mudar; a lista a que a pessoa pertence, não
+revoke all on public.members from authenticated;
+grant select, update(data) on public.members to authenticated;
 grant select, insert, update, delete on public.titles to authenticated;
 revoke all on public.lists, public.members, public.titles from anon;
 

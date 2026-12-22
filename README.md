@@ -47,9 +47,23 @@ A pasta [`app`](app/) é a versão de uso real, que qualquer casal pode usar. É
 - **Contas e listas de duas pessoas.** Quem cria a lista recebe um link de convite; a segunda pessoa entra por ele e a lista se fecha. As regras de acesso ficam no próprio banco (Row Level Security), então cada casal só lê e escreve a própria lista, mesmo que alguém use a chave pública do site.
 - **Tempo real.** As mudanças chegam pelo Supabase Realtime, e a nota de cada pessoa é gravada por uma função no banco que junta os campos, sem apagar a do outro.
 - **Busca no TMDB.** Ao digitar o nome, aparecem pôsteres oficiais; escolher um preenche pôster, ano, tipo, gêneros e onde assistir no Brasil.
+- **Para vocês.** Recomendação híbrida para o casal, descrita abaixo.
 - **Filtros** por tipo, gênero, nota, streaming e por quem adicionou.
 
 O esquema do banco está em [`app/schema.sql`](app/schema.sql).
+
+### Como funciona a recomendação
+
+Com duas pessoas e poucas notas em comum, a filtragem colaborativa clássica não tem vizinhos com quem comparar. Por isso o motor parte do conteúdo e usa o sinal coletivo que o TMDB já oferece. Tudo roda no navegador, só quando a área é aberta.
+
+1. **Candidatos:** recomendações do TMDB a partir dos títulos de que o casal gosta, mais os gêneros preferidos. Uma peneira em rodízio escolhe até 48, para um único filme não dominar.
+2. **Conteúdo:** cada título vira um vetor TF-IDF de gêneros, palavras-chave, direção e elenco.
+3. **Gosto de cada um:** soma dos vetores com peso `nota - média da pessoa`, com decaimento no tempo. Querer ver conta como sinal implícito fraco, e "Não temos interesse" desconta.
+4. **Casal:** `0,6 * média + 0,4 * mínimo` das duas afinidades, para evitar o que só um vai gostar. Entram também a proximidade com cada título de que gostam, a nota do público (média bayesiana) e a disponibilidade em streaming no Brasil.
+5. **Diversidade:** seleção por relevância marginal (MMR), com até três sugestões por motivo a cada dez e uma por franquia.
+6. **Explicação:** cada sugestão mostra o título que mais pesou na escolha.
+
+O resultado fica guardado no aparelho por um dia e é refeito quando uma nota muda. Os pesos foram escolhidos à mão; ainda não há avaliação offline.
 
 ## Rodar localmente
 
