@@ -45,6 +45,7 @@ Um detalhe que precisou de cuidado: quando uma pessoa salva a nota, só a nota d
 A pasta [`app`](app/) é a versão de uso real, que qualquer casal pode usar. É o mesmo front-end, com a camada de dados trocada por um adaptador para o [Supabase](https://supabase.com):
 
 - **Contas e listas de duas pessoas.** Quem cria a lista recebe um link de convite; a segunda pessoa entra por ele e a lista se fecha. As regras de acesso ficam no próprio banco (Row Level Security), então cada casal só lê e escreve a própria lista, mesmo que alguém use a chave pública do site.
+- **Perfil** com nome, cor e foto ajustável (arrastar, pinça ou barra), ou só a inicial. A foto é reduzida no aparelho e só quem está na lista a vê.
 - **Recuperação de senha** por link no e-mail. O envio padrão do Supabase só atende a equipe do projeto; para outras pessoas, configure um SMTP próprio e a Site URL em Authentication.
 - **Tempo real.** As mudanças chegam pelo Supabase Realtime, e a nota de cada pessoa é gravada por uma função no banco que junta os campos, sem apagar a do outro.
 - **Busca no TMDB.** Ao digitar o nome, aparecem pôsteres oficiais; escolher um preenche pôster, ano, tipo, gêneros e onde assistir no Brasil.
