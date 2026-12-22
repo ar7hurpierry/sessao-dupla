@@ -106,6 +106,7 @@ nav{position:relative;left:auto;bottom:auto;width:324px;height:52px;box-shadow:n
 </style>
 <p id="note" role="status" hidden></p>
 <main id="main"><div id="grid"></div><table id="sheet" hidden></table><div id="empty" hidden></div></main>
+<p class="cta" hidden><span>Conta: <b data-em></b></span><button class="lk" data-sair>Sair da conta</button></p>
 <p class="cr">Pôsteres e dados de títulos: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Este app usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
 </div>
 
@@ -170,7 +171,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 </style>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Título" hidden><div id="bk"></div><div id="st"><div id="big"></div></div><div id="pn"><div class="tp"><button class="ic" id="cl" aria-label="Fechar"><svg class="i"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div id="bd"></div></div></div>
 <div id="ca" role="dialog" aria-modal="true" hidden><div id="cb"></div><div id="cd"><div id="cs"></div><div id="cf"></div><div id="sf"></div></div></div>
-<dialog id="who"><form id="wf"><h2 id="wt">Como você quer aparecer aqui?</h2><div class="row" id="wj" hidden></div><label class="l" for="wn">Seu nome<input class="f" id="wn" maxlength="24" autocomplete="off" required></label><div class="l">Sua cor<div class="co" id="wc"></div></div><div class="row"><button class="b k">Salvar</button><button type="button" class="b" id="wx">Agora não</button></div><button type="button" class="lk" id="wcv" onclick="this.closest('dialog').close();convidar()">Convite e conta</button></form></dialog>
+<dialog id="who"><form id="wf"><h2 id="wt">Como você quer aparecer aqui?</h2><div class="row" id="wj" hidden></div><label class="l" for="wn">Seu nome<input class="f" id="wn" maxlength="24" autocomplete="off" required></label><div class="l">Sua cor<div class="co" id="wc"></div></div><div class="row"><button class="b k">Salvar</button><button type="button" class="b" id="wx">Agora não</button></div><button type="button" class="lk" id="wcv" onclick="this.closest('dialog').close();convidar()">Convidar a outra pessoa</button><p class="cta" hidden><span>Conta: <b data-em></b></span><button type="button" class="lk" data-sair>Sair da conta</button></p></form></dialog>
 <dialog id="inv"><div class="dv"><h2>Chame a segunda pessoa</h2><ol><li>Na versão em uso, a segunda pessoa recebe um convite com permissão de edição.</li><li>Ela abre o link, entra com a conta dela e escolhe o próprio nome e cor.</li><li>A partir daí, o que uma adiciona ou avalia aparece na hora para a outra.</li></ol><p style="color:var(--mut);font-size:15px">Esta é uma demonstração: os dados são de exemplo e ficam só neste navegador.</p><div><button class="b k" id="ix">Entendi</button></div></div></dialog>
 <div id="to" role="status"><span></span><button hidden>Desfazer</button></div>
 
@@ -180,6 +181,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 #gate .lg{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}#gate .lg svg{width:50px;height:34px}
 #gate h2{font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1.1}#gate p{color:var(--mut);font-size:15px}
 #gate .er{color:var(--red);font-size:14px;min-height:1px}#gate form{display:grid;gap:12px}#gate .b{width:100%}
+#who .cta,.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;margin:0;font-size:14px;color:var(--mut)}.cta[hidden]{display:none!important}.cta b{font-weight:500;color:var(--ink);overflow-wrap:anywhere}.cta .lk{min-height:44px}#who .cta{border-top:1px solid var(--line);padding-top:10px}.cta+.cr{margin-top:4px}
 #gate .sw{text-align:center;font-size:15px}#gate .sw button{text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:500}
 #gate .cp{display:flex;gap:8px}#gate .cp input{flex:1;font-size:14px}
 </style>
@@ -202,7 +204,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 .es i{display:block;border-radius:7px;background:var(--soft);animation:pu 1.100s ease-in-out infinite alternate}.es>i{width:92px;aspect-ratio:2/3}.es div{display:grid;gap:10px;padding-top:4px}.es div i{height:14px}.es div i:nth-child(1){width:70%;height:20px}.es div i:nth-child(3){width:50%}
 </style>
 <div id="gate" hidden><div class="gc" id="gx"></div></div>
-<dialog id="conv"><div class="dv"><h2>Convide a outra pessoa</h2><p style="color:var(--mut);font-size:15px">Mande este link. Ela cria a conta dela e entra direto nesta lista. Cada lista é só de duas pessoas.</p><input class="f" id="cl1" readonly aria-label="Link do convite"><div class="row"><button class="b k" id="cc">Copiar link</button><a class="b" id="cw" target="_blank" rel="noopener">WhatsApp</a></div><div class="row"><button class="b" id="cfx">Fechar</button><button class="lk" id="sair">Sair da conta</button></div></div></dialog>
+<dialog id="conv"><div class="dv"><h2>Convide a outra pessoa</h2><p style="color:var(--mut);font-size:15px">Mande este link. Ela cria a conta dela e entra direto nesta lista. Cada lista é só de duas pessoas.</p><input class="f" id="cl1" readonly aria-label="Link do convite"><div class="row"><button class="b k" id="cc">Copiar link</button><a class="b" id="cw" target="_blank" rel="noopener">WhatsApp</a></div><div class="row"><button class="b" id="cfx">Fechar</button></div></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
@@ -915,12 +917,15 @@ async function entrar(){
  const leg=Object.entries(L.data?.legacy||{}),eu=await sb.from('members').select('data').eq('list_id',id).eq('user_id',me).single();
  if(leg.length&&!eu.data?.data?.n){tela(`<h2>Quem é você?</h2><p>Esta lista já tem filmes e notas. Escolha seu nome para as suas notas continuarem com você.</p><div class="row">${leg.map(([k,v])=>`<button class="b k" data-o="${E(k)}" style="flex:1">${E(v.n||'?')}</button>`).join('')}</div><p class="er" id="lr"></p><p class="sw"><button id="nn">Não sou nenhum dos dois</button></p>`);
   await new Promise(ok=>{$('nn').onclick=ok;x.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('claim_person',{l:id,old:b.dataset.o});if(r.error){$('lr').textContent=msg(r.error);b.disabled=false;return}ok()})})}
+ document.querySelectorAll('[data-em]').forEach(e=>e.textContent=s.user.email||'');document.querySelectorAll('.cta').forEach(e=>e.hidden=false);
  await lista.abrir(id,me);
  g.animate({opacity:[1,0]},{duration:300,fill:'forwards'}).finished.then(()=>{g.hidden=true;g.getAnimations().forEach(a=>a.cancel())});start()}
-async function sair(){await sb.auth.signOut();try{localStorage.removeItem('sdEu');localStorage.removeItem('sdR4');localStorage.removeItem('sdConvite')}catch{}location.reload()}
+async function sair(){await sb.auth.signOut({scope:'local'});try{localStorage.removeItem('sdEu');localStorage.removeItem('sdR4');localStorage.removeItem('sdConvite')}catch{}location.reload()}
 window.convidar=()=>{const u=location.origin+location.pathname+'?convite='+codigoLista;$('cl1').value=u;$('cw').href='https://wa.me/?text='+encodeURIComponent('Vem montar nossa lista de filmes comigo: '+u);$('conv').showModal()};
 $('cc').onclick=async()=>{try{await navigator.clipboard.writeText($('cl1').value);$('cc').textContent='Copiado'}catch{$('cl1').select()}setTimeout(()=>$('cc').textContent='Copiar link',1800)};
-$('cfx').onclick=()=>$('conv').close();$('sair').onclick=sair;
+$('cfx').onclick=()=>$('conv').close();
+ // sair pede um segundo toque, para ninguém se desconectar sem querer
+ document.querySelectorAll('[data-sair]').forEach(b=>b.onclick=()=>{if(b.dataset.ok)return b.disabled=true,sair();b.dataset.ok=1;b.textContent='Toque de novo para sair';setTimeout(()=>{delete b.dataset.ok;b.textContent='Sair da conta'},3500)});
 entrar()})();
 }
 </script>
