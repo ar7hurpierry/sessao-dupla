@@ -65,9 +65,9 @@ Com duas pessoas e poucas notas em comum, a filtragem colaborativa clássica nã
 1. **Candidatos:** recomendações do TMDB a partir dos títulos de que o casal gosta, mais os gêneros preferidos. O que agradou aos dois puxa mais do que o que só um amou, e nota que falta não conta como zero. Uma peneira em rodízio escolhe até 36 para a leitura completa, para um único filme não dominar.
 2. **Conteúdo:** cada título vira um vetor TF-IDF de gêneros e palavras-chave. Elenco e direção ficaram de fora: eram cerca de 80% do tamanho de cada consulta e pesavam pouco na escolha.
 3. **Gosto de cada um:** soma dos vetores com peso `nota - média da pessoa`, com decaimento no tempo. Querer ver conta como sinal implícito fraco, e "Não temos interesse" desconta.
-4. **Casal:** `0,6 * média + 0,4 * mínimo` das duas afinidades, para evitar o que só um vai gostar. Essa afinidade e a proximidade com cada título de que gostam somam 40% da nota final; o resto é a nota do público (44%, média bayesiana medida contra a média do próprio tipo, porque no TMDB as séries recebem cerca de um ponto a mais que os filmes), o sinal coletivo do TMDB (10%) e a disponibilidade em streaming no Brasil (6%).
+4. **Casal:** `0,6 * média + 0,4 * mínimo` das duas afinidades, para evitar o que só um vai gostar. Essa afinidade e a proximidade com cada título de que gostam somam 50% da nota final; o resto é a nota do público (34%, média bayesiana medida contra a média e a variação do próprio tipo, porque no TMDB as séries recebem cerca de um ponto a mais que os filmes), o sinal coletivo do TMDB (10%) e a disponibilidade em streaming no Brasil (6%).
 5. **Diversidade:** seleção por relevância marginal (MMR), com até três sugestões por motivo a cada dez e uma por franquia.
-6. **Explicação:** cada sugestão mostra o título que mais pesou na escolha.
+6. **Explicação:** cada sugestão mostra o título da lista que mais a puxou.
 
 O carregamento tem duas etapas. A primeira consulta só os dez títulos de que o casal mais gosta e mostra ideias logo, com fichas leves (gêneros, nota do público e sinal do TMDB). A segunda lê as fichas completas enquanto a área está aberta e refina a seleção. Cada pedido tem prazo e endereço reserva, para um atraso isolado não segurar a tela. Nada disso roda com a área fechada: fechar cancela os pedidos em andamento, e uma nota nova só refaz as contas na próxima abertura.
 
@@ -75,12 +75,16 @@ O carregamento tem duas etapas. A primeira consulta só os dez títulos de que o
 
 O resultado fica guardado no aparelho por um dia e é refeito quando uma nota muda.
 
-**Avaliação offline.** Com notas reais de mil duplas de pessoas ([MovieLens](https://grouplens.org/datasets/movielens/) e [MovieTweetings](https://github.com/sidooms/MovieTweetings)) e as fichas do TMDB, parte dos filmes que os dois avaliaram foi escondida para ver o que cada versão colocaria no topo. Os pesos foram escolhidos em metade das duplas e conferidos na outra metade:
+**Avaliação offline.** Com notas reais de duplas sorteadas ([MovieLens](https://grouplens.org/datasets/movielens/) e [MovieTweetings](https://github.com/sidooms/MovieTweetings)) e as fichas do TMDB, parte dos filmes que os dois avaliaram foi escondida para ver o que cada versão colocaria no topo. Os pesos foram escolhidos em um grupo de duplas e conferidos em outro, com pessoas diferentes. A tabela é do segundo grupo (311 duplas; 148 na última coluna):
 
 | Entre os dez primeiros | 6 notas em comum | 15 notas | 30 notas |
 |---|---|---|---|
-| Os dois gostaram | 53% → 62% | 55% → 63% | 56% → 62% |
-| Alguém não gostou | 17% → 12% | 16% → 12% | 15% → 12% |
+| Os dois gostaram, antes → agora | 50% → 53% | 51% → 55% | 49% → 51% |
+| Alguém não gostou, antes → agora | 19% → 17% | 19% → 16% | 18% → 16% |
+| Os dois gostaram, só pela nota do público | 59% | 57% | 54% |
+| Os dois gostaram, ao acaso | 40% | 39% | 39% |
+
+Ordenar só pela nota do público acerta mais nesse teste, mas daria a mesma lista para todos os casais. Por isso ela ficou em 34%: mais peso acertava um pouco mais e repetia os mesmos títulos famosos entre casais diferentes. A regra que dá mais força ao que agradou aos dois entrou por ser o comportamento desejado, não por mudar a média.
 
 Também foram testados diretor e elenco, década, descontos por títulos de que não gostaram e outras proporções entre gênero e tema: o ganho ficou perto de zero, então não entraram. O limite do teste: os dados públicos só têm filmes, e pessoas sorteadas não são casais de verdade.
 
