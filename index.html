@@ -380,35 +380,35 @@ function draw(jump,aba){if(hold)return;
  const L=list(),em=!L.length,g=$('grid'),oculto=g.hidden;$('bar').hidden=!all.length;if(all.length)bar(L.length);
  $('srt').hidden=V.tab==='v';$('srt').disabled=em;
  if($('vw')._s!==V.sheet){const t=V.sheet?'Ver como mural':'Ver como planilha';$('vw')._s=V.sheet;$('vw').innerHTML=V.sheet?ICO.mur:ICO.tab;$('vw').setAttribute('aria-label',t);$('vw').title=t}
- g.hidden=V.sheet;$('sheet').hidden=!V.sheet||em;$('empty').hidden=!em;
+ g.hidden=V.sheet;if($('sheet').hidden=!V.sheet||em)$('sheet').classList.remove('ja');$('empty').hidden=!em;
  if(!swept){swept=true;document.querySelectorAll('.gh').forEach(x=>x.remove())}
  if(em)blank(all.length);
  idle();
  if(V.sheet){sheet(L);return}
  // 1. lê: onde o mural ficou e a pose de quem ainda está em movimento, tudo antes de mexer nos cartões
- medidas(H);const ids=new Set(L.map(d=>d.id)),sai=[],P=new Map,dy=aba?aba.g-g.getBoundingClientRect().top:0,perto=x=>!oculto&&(aba?aba.g+x._y<H&&aba.g+x._y+MU.h>0:x._y<SY+H&&x._y+MU.h>SY-450);
- for(const[id,x]of els)if(!ids.has(id)){sai.push(x);if(x.firstChild._m)P.set(x,pose(x.firstChild))}
+ medidas(H);const ids=new Set(L.map(d=>d.id)),sai=[],P=new Map,dy=aba?aba.g-g.getBoundingClientRect().top:0,perto=x=>!oculto&&(aba?aba.g+x._y<H&&aba.g+x._y+MU.h>0:!em&&(els.size<73||x._y<SY+H&&x._y+MU.h>SY-450));
+ for(const[id,x]of els)if(!ids.has(id)){sai.push(x);if(x.firstChild._m||rolling)P.set(x,pose(x.firstChild));if(x._s=x.getAnimations().length){const m=new DOMMatrix(getComputedStyle(x).transform);x._x=m.e;x._y=m.f}}
  for(const x of SAI)if(ids.has(x.dataset.id))P.set(x,pose(x.firstChild));
- // 2. quem sai continua no mesmo ponto da tela, mesmo que o mural tenha subido, descido ou rolado
- const segura=x=>{if(dy){x._y+=dy;x.style.transform=`translate(${x._x}px,${x._y}px)`}};
- for(const x of SAI)if(!ids.has(x.dataset.id))segura(x);
- let vis=0;for(const x of sai){els.delete(x.dataset.id);pool.set(x.dataset.id,x);if(still.matches||!perto(x))some(x);else{vis++;parte(x,P.get(x),aba);segura(x)}}
+ // 2. quem sai
+ let vis=0;for(const x of sai){els.delete(x.dataset.id);pool.set(x.dataset.id,x);if(still.matches||!perto(x))some(x);else{vis++;parte(x,P.get(x),aba)}}
  // 3. quem fica e quem entra. Em lista grande, o que está longe da tela fica para depois
  const nw=[],fr=document.createDocumentFragment(),[i0,i1]=L.length>72?[ONS[0]-MU.n*2,ONS[1]+MU.n*4]:[0,1e9];let falta=false;
  L.forEach((d,i)=>{let x=els.get(d.id);if(x)fill(x,d);else{if(i<i0||i>=i1){falta=true;return}x=make(d);els.set(d.id,x);nw.push([x,i]);if(!x.isConnected)fr.append(x)}
   const h=(O.id===d.id&&O.hide)||d.id===flying?'0':'';if(x._h.style.opacity!==h)x._h.style.opacity=h});
+ // quem está saindo continua no mesmo ponto da tela, mesmo que o mural tenha subido, descido ou rolado
+ for(const x of SAI)if(dy||x._s){x._s=0;x._y+=dy;x.style.transform=`translate(${x._x}px,${x._y}px)`}
  place(L,jump,true);g.append(fr);const cena=still.matches?[]:nw.filter(([x,i])=>P.has(x)||i>=ONS[0]&&i<ONS[1]).map(e=>e[0]),passo=aba?Math.min(32,150/Math.max(1,cena.length-1)):32;for(const[x]of nw)if(!cena.includes(x))mexe(x.firstChild,null);cena.forEach((x,i)=>chega(x,P.get(x),i*passo+(aba&&vis?50:0)));
  clearTimeout(rt);RL=falta?L:null;if(falta)rt=setTimeout(resto,700)}
 let swept=false;
 const fill=(x,d)=>{if(x._d===d&&x._p===PV)return;const f=x.contains(document.activeElement);x._d=d;x._p=PV;x.firstChild.innerHTML=card(d);x._h=x.firstChild.firstChild;if(f)x.querySelector('[data-o]').focus()};
 function make(d){let x=pool.get(d.id);if(x){pool.delete(d.id);SAI.delete(x);x.classList.remove('bye')}else{x=document.createElement('article');x.className='cd';x.dataset.id=d.id;x.innerHTML='<div class="in"></div>'}fill(x,d);return x}
 // lista grande: o que falta entra aos poucos com a página parada, ou na hora em que a pessoa rola até lá
-let rt,RL=null;const monta=(a,b,max=1e9)=>{const fr=document.createDocumentFragment();let n=0;for(let i=Math.max(0,a);i<Math.min(b,RL.length)&&max;i++){const d=RL[i];if(els.has(d.id))continue;const x=make(d);els.set(d.id,x);mexe(x.firstChild,null);pousa(x,i);if(!x.isConnected)fr.append(x);max--;n++}$('grid').append(fr);return n};
-function resto(){if(!RL||hold||V.sheet)return;if(performance.now()-ls<250||!$('ca').hidden||!$('ov').hidden){rt=setTimeout(resto,400);return}if(monta(0,RL.length,24))rt=setTimeout(resto,30);else RL=null}
+let rt,RL=null;const monta=(a,b,max=1e9)=>{let n=0,i=Math.max(0,a),k=i-1;while(k>=0&&!els.has(RL[k].id))k--;let ant=k<0?null:els.get(RL[k].id);for(;i<Math.min(b,RL.length)&&max;i++){const d=RL[i];let x=els.get(d.id);if(!x){x=make(d);els.set(d.id,x);mexe(x.firstChild,null);pousa(x,i);if(!x.isConnected)ant?ant.after(x):$('grid').prepend(x);max--;n++}ant=x}return n};
+function resto(){if(!RL||hold||V.sheet||!$('ca').hidden||!$('ov').hidden)return;if(performance.now()-ls<250){rt=setTimeout(resto,400);return}if(monta(0,RL.length,24))rt=setTimeout(resto,30);else RL=null}
 const garante=id=>{if(!RL||els.has(id))return;const i=RL.findIndex(d=>d.id===id);if(i>=0)monta(i,i+1)};
 // com a página parada, deixa prontos os primeiros cartões da outra aba
 let it,ls=-1e4;addEventListener('scroll',()=>{ls=performance.now();SY=scrollY;if(RL&&!V.sheet)monta((Math.floor((SY-innerHeight)/MU.st)-1)*MU.n,(Math.ceil((SY+innerHeight*2.5)/MU.st)+1)*MU.n)},{passive:true});
-function idle(){clearTimeout(it);if(V.sheet)return;let L=null;const next=()=>{if(hold||V.sheet||!$('ca').hidden||!$('ov').hidden)return;if(RL||performance.now()-ls<700){it=setTimeout(next,700);return}
+function idle(){clearTimeout(it);if(V.sheet)return;if(RL){clearTimeout(rt);rt=setTimeout(resto,400)}let L=null;const next=()=>{if(hold||V.sheet||!$('ca').hidden||!$('ov').hidden)return;if(RL||performance.now()-ls<700){it=setTimeout(next,700);return}
  L??=list(V.tab==='v'?'q':'v').slice(0,24);let d;while((d=L.shift())&&(els.has(d.id)||pool.get(d.id)?._d===d&&pool.get(d.id)._p===PV));if(d){pool.set(d.id,make(d));it=setTimeout(next,30)}};it=setTimeout(next,1100)}
 // uma tabela por aba, refeita só quando a lista dela muda
 const SH={q:null,v:null};
@@ -431,7 +431,7 @@ $('vw').onclick=()=>{V.sheet=!V.sheet;keep();draw(true)};
 const tab=t=>{if(V.tab===t){scrollTo({top:0,behavior:still.matches?'auto':'smooth'});return}
  const g=$('grid').getBoundingClientRect().top;
  // tocou enquanto a poeira voa: ela segue até o contador, mas a página troca já
- if(hold){if(hold===2)late=1;hold=false}
+ if(hold){if(hold===2){late=1;for(const x of $('main').getAnimations())if(x.id==='dim')x.reverse()}hold=false}
  V.tab=t;keep();if(scrollY)scrollTo(0,0);SY=0;$('st0').scrollLeft=0;draw(true,{g})};
 $('nq').onclick=()=>tab('q');$('nv').onclick=()=>tab('v');
 $('add').onclick=e=>openForm(null,null,e.currentTarget);
@@ -439,9 +439,9 @@ $('main').onclick=e=>{const t=e.target;const ad=t.closest('[data-add]');if(ad)re
  const c=t.closest('[data-id]');if(!c||t.closest('a'))return;const id=c.dataset.id;const wb=t.closest('[data-w]');if(wb)openRate(id,wb);else if(t.closest('[data-o],tr'))openView(id)};
 let rolling=false;$('srt').onclick=async()=>{const L=list();if(!L.length||rolling)return;const pick=L[Math.floor(Math.random()*L.length)];
  if(L.length<2||still.matches||V.sheet)return openView(pick.id);
- rolling=true;const g=$('grid');g.classList.add('roll');const near=L.filter(d=>{const r=els.get(d.id)?.getBoundingClientRect();return r&&r.bottom>60&&r.top<innerHeight-60}),pool=near.length>1?near:L;let last=null;
- for(let i=0;i<15;i++){let d=i===14?pick:pool[Math.floor(Math.random()*pool.length)];if(i<14&&d===last)d=pool[(pool.indexOf(d)+1)%pool.length];els.get(last?.id)?.classList.remove('lit');last=d;garante(d.id);const x=els.get(d.id);x?.classList.add('lit');if(i===14)x?.scrollIntoView({block:'nearest',behavior:'smooth'});await new Promise(r=>setTimeout(r,60+i*i*1.700))}
- await new Promise(r=>setTimeout(r,350));g.classList.remove('roll');els.get(pick.id)?.classList.remove('lit');rolling=false;if(items.has(pick.id))openView(pick.id)};
+ rolling=true;const aba=V.tab,g=$('grid');g.classList.add('roll');const near=L.filter(d=>{const r=els.get(d.id)?.getBoundingClientRect();return r&&r.bottom>60&&r.top<innerHeight-60}),pool=near.length>1?near:L;let last=null;
+ for(let i=0;i<15&&aba===V.tab;i++){let d=i===14?pick:pool[Math.floor(Math.random()*pool.length)];if(i<14&&d===last)d=pool[(pool.indexOf(d)+1)%pool.length];els.get(last?.id)?.classList.remove('lit');last=d;garante(d.id);const x=els.get(d.id);x?.classList.add('lit');if(i===14)x?.scrollIntoView({block:'nearest',behavior:'smooth'});await new Promise(r=>setTimeout(r,60+i*i*1.700))}
+ if(aba===V.tab)await new Promise(r=>setTimeout(r,350));g.classList.remove('roll');els.get(pick.id)?.classList.remove('lit');rolling=false;if(aba===V.tab&&items.has(pick.id))openView(pick.id)};
 let rs;new ResizeObserver(e=>{const w=Math.floor(e[0].contentRect.width);if(w&&w!==Math.floor(W)){const c=cols(w)===CN;W=w;cancelAnimationFrame(rs);rs=requestAnimationFrame(()=>{if(ready&&!V.sheet)place(list(),c);pill($('kind'))})}}).observe($('main'));
 for(const l of document.querySelectorAll('[data-f]')){const on=()=>l.media='all';l.sheet?on():l.onload=on}document.fonts?.addEventListener?.('loadingdone',()=>{pill($('kind'))});
 
@@ -508,12 +508,15 @@ function openCard(btn,kind,title,html,setup,end){if(!$('ca').hidden||K.busy)retu
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(btn)btn.style.visibility='hidden';A.forEach(a=>a.play());Promise.all(A.map(a=>a.finished)).then(()=>{A.forEach(a=>a.cancel());if(K.busy!=='out'){K.busy=false;K.done?.();K.done=null}},()=>{})}));K.A=A;return true}
 const CARD='cubic-bezier(.32,.72,0,1)';
 const morph=(b,r)=>{const R=innerWidth<600?26:24,v=Math.max(0,(r.height-b.height)/2),h=Math.max(0,(r.width-b.width)/2);return{R,t:`translate(${b.left+b.width/2-r.left-r.width/2}px,${b.top+b.height/2-r.top-r.height/2}px)`,c:`inset(${v}px ${h}px ${v}px ${h}px round ${Math.min(b.height/2,R)}px)`}};
-async function closeCard(drop){if($('ca').hidden||K.busy==='out')return;K.busy='out';const c=$('cd'),s=$('sf'),cf=$('cf'),n=K.btn?.isConnected&&!drop?K.btn:null,b=n?.getBoundingClientRect(),r=c.getBoundingClientRect(),A=K.A||[];K.done=null;
+async function closeCard(drop){if($('ca').hidden||K.busy==='out')return;const meio=K.busy===true,c=$('cd'),s=$('sf'),cf=$('cf'),g=x=>getComputedStyle(x),de=meio?{t:g(c).transform,o:g(c).opacity,c:g(cf).clipPath,bg:g(cf).backgroundColor,cb:g($('cb')).opacity,cs:g($('cs')).opacity,f:[...s.children].map(x=>g(x).opacity)}:null,A=K.A||[];K.busy='out';K.done=null;
+ // no meio da abertura: o conteúdo para onde está, e a superfície é medida em repouso para pousar exatamente no botão
+ if(meio)for(const a of A)[c,cf].includes(a.effect.target)?a.cancel():a.pause();
+ const n=K.btn?.isConnected&&!drop?K.btn:null,b=n?.getBoundingClientRect(),r=c.getBoundingClientRect();
  if(document.activeElement?.closest?.('#ca'))document.activeElement.blur();
- A.push($('cb').animate({opacity:[1,0]},{duration:ms(360),fill:'forwards'}),$('cs').animate({opacity:[1,0]},{duration:ms(80),fill:'forwards'}));for(const x of s.children)A.push(x.animate({opacity:[1,0]},{duration:ms(150),fill:'forwards'}));
- const o={duration:ms(460),easing:CARD,fill:'forwards'};let last;
- if(seeable(b)){const m=morph(b,r);A.push(last=c.animate({transform:['none',m.t]},o),cf.animate({clipPath:[`inset(0px 0px 0px 0px round ${m.R}px)`,m.c],backgroundColor:[getComputedStyle(cf).backgroundColor,getComputedStyle(n).backgroundColor]},o))}
- else A.push(last=c.animate({transform:['none','translateY(24px) scale(.94)'],opacity:[1,0]},{...o,duration:ms(260)}));
+ A.push($('cb').animate({opacity:[de?.cb??1,0]},{duration:ms(360),fill:'both'}),$('cs').animate({opacity:[de?.cs??1,0]},{duration:ms(80),fill:'both'}));[...s.children].forEach((x,i)=>A.push(x.animate({opacity:[de?.f[i]??1,0]},{duration:ms(150),fill:'both'})));
+ const o={duration:ms(460),easing:CARD,fill:'both'};let last;
+ if(seeable(b)){const m=morph(b,r);A.push(last=c.animate({transform:[de?.t??'none',m.t]},o),cf.animate({clipPath:[de&&de.c!=='none'?de.c:`inset(0px 0px 0px 0px round ${m.R}px)`,m.c],backgroundColor:[de?.bg??getComputedStyle(cf).backgroundColor,getComputedStyle(n).backgroundColor]},o))}
+ else A.push(last=c.animate({transform:[de?.t??'none','translateY(24px) scale(.94)'],opacity:[de?.o??1,0]},{...o,duration:ms(260)}));
  await last.finished.catch(()=>{});if(K.btn)K.btn.style.visibility='';$('ca').hidden=true;A.forEach(a=>a.cancel());K.end?.();K.end=null;s.innerHTML='';K.busy=false;lock();idle();n?.focus({preventScroll:true})}
 $('cb').onclick=()=>{if(!D||!(D.t||D.img||D.u))closeCard()};
 
@@ -674,7 +677,7 @@ async function raster(el,w,h){const k=Math.min(2,devicePixelRatio||1),c=document
 async function launch(id,d){
  const open=!$('ov').hidden&&O.id===id,el=open?$('big').querySelector('.po'):src(id);let tex=null;try{const r=el.getBoundingClientRect();if(!still.matches&&seeable(r)&&r.width>60)tex=await raster(el,r.width,r.height)}catch{}
  const undo=open?(O.busy=true,slide()):null;await closeCard(true);
- const nv=$('nv'),b=nv.children[0].getBoundingClientRect(),r=el?.getBoundingClientRect(),end=()=>{if(open)gone(undo);const h=els.get(id)?.querySelector('.ph');if(h&&!V.sheet)h.style.opacity=0;late=1;hold=false;draw()},land=()=>{late=0;arrive(d)};
+ const nv=$('nv'),b=nv.children[0].getBoundingClientRect(),r=el?.getBoundingClientRect(),end=()=>{if(open)gone(undo);const h=els.get(id)?.querySelector('.ph');if(h&&!V.sheet)h.style.opacity=0;late=1;if(!tex||hold===2)hold=false;draw()},land=()=>{late=0;arrive(d)};
  if(!tex){if(open){$('big').animate({opacity:[1,0]},{duration:ms(200),fill:'forwards'});await wait(200)}end();land();return}
  hold=2;const ok=dust(tex,r,[b.left+b.width/2,b.top+b.height/2],()=>{if(open)$('big').style.opacity=0;else el.closest('.ph')?el.closest('.ph').style.opacity=0:0},end,land);if(!ok){end();land()}}
 let G0=null;const NP=46000;
@@ -698,7 +701,7 @@ function dust(tex,r,to,first,mid,land){const g=warm();if(!g)return false;const{c
  let t0=0,pv=0,n=0,slow=0,m=0,l=0;const loop=now=>{if(!t0)t0=now;const t=(now-t0)/1000*1.08,dt=now-pv;if(n++){slow=slow*.8+dt*.2;if(n>10&&slow>21&&N>9000){N=Math.round(N*.72);slow=15}}pv=now;
   gl.clear(gl.COLOR_BUFFER_BIT);if(t<.95){gl.useProgram(Q);gl.uniform1f(tq,t);gl.bindBuffer(gl.ARRAY_BUFFER,bq);gl.disableVertexAttribArray(rl);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   gl.useProgram(P);gl.uniform1f(tp,t);gl.bindBuffer(gl.ARRAY_BUFFER,ba);gl.enableVertexAttribArray(rl);gl.vertexAttribPointer(0,2,gl.FLOAT,false,24,0);gl.vertexAttribPointer(rl,4,gl.FLOAT,false,24,8);gl.drawArrays(gl.POINTS,0,N);
-  if(n===1){first();$('main').animate({opacity:[1,.16]},{duration:500,easing:'ease-out',fill:'forwards',id:'dim'})}if(!m&&t>1.85){m=1;mid()}if(!l&&t>2.1){l=1;land();$('main').animate({opacity:[.16,1]},{duration:600,easing:'ease-out'});$('main').getAnimations().forEach(a=>a.id==='dim'&&a.cancel())}
+  if(n===1){first();$('main').animate({opacity:[1,.16]},{duration:500,easing:'ease-out',fill:'forwards',id:'dim'})}if(!m&&t>1.85){m=1;mid()}if(!l&&t>2.1){l=1;land();const e=$('main').getAnimations().find(a=>a.id==='dim'&&a.playbackRate>0);if(e){$('main').animate({opacity:[.16,1]},{duration:600,easing:'ease-out'});e.cancel()}}
   if(t<2.75)requestAnimationFrame(loop);else{cv.remove();gl.deleteTexture(tx);cv.width=cv.height=2}};requestAnimationFrame(loop);return true}
 function arrive(d){const nv=$('nv'),s=nv.children[0],n=[...items.values()].filter(x=>x.w).length;nv.animate({transform:['none','scale(1.12)','none']},{duration:ms(620),easing:EP});
  s.innerHTML=`<em>${Math.max(0,n-1)}</em><em>${n}</em>`;s.classList.add('rl');const[a,b]=s.children;a.animate({transform:['none','translateY(-110%)'],opacity:[1,0]},{duration:ms(520),easing:EZ,fill:'forwards'});b.animate({transform:['translateY(110%)','none'],opacity:[0,1]},{duration:ms(520),easing:EZ});setTimeout(()=>{s.classList.remove('rl');draw()},ms(560));
