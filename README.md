@@ -62,18 +62,27 @@ O esquema do banco está em [`app/schema.sql`](app/schema.sql).
 
 Com duas pessoas e poucas notas em comum, a filtragem colaborativa clássica não tem vizinhos com quem comparar. Por isso o motor parte do conteúdo e usa o sinal coletivo que o TMDB já oferece. Tudo roda no navegador.
 
-1. **Candidatos:** recomendações do TMDB a partir dos títulos de que o casal gosta, mais os gêneros preferidos. Uma peneira em rodízio escolhe até 36 para a leitura completa, para um único filme não dominar.
+1. **Candidatos:** recomendações do TMDB a partir dos títulos de que o casal gosta, mais os gêneros preferidos. O que agradou aos dois puxa mais do que o que só um amou, e nota que falta não conta como zero. Uma peneira em rodízio escolhe até 36 para a leitura completa, para um único filme não dominar.
 2. **Conteúdo:** cada título vira um vetor TF-IDF de gêneros e palavras-chave. Elenco e direção ficaram de fora: eram cerca de 80% do tamanho de cada consulta e pesavam pouco na escolha.
 3. **Gosto de cada um:** soma dos vetores com peso `nota - média da pessoa`, com decaimento no tempo. Querer ver conta como sinal implícito fraco, e "Não temos interesse" desconta.
-4. **Casal:** `0,6 * média + 0,4 * mínimo` das duas afinidades, para evitar o que só um vai gostar. Entram também a proximidade com cada título de que gostam, a nota do público (média bayesiana) e a disponibilidade em streaming no Brasil.
+4. **Casal:** `0,6 * média + 0,4 * mínimo` das duas afinidades, para evitar o que só um vai gostar. Essa afinidade e a proximidade com cada título de que gostam somam 40% da nota final; o resto é a nota do público (44%, média bayesiana medida contra a média do próprio tipo, porque no TMDB as séries recebem cerca de um ponto a mais que os filmes), o sinal coletivo do TMDB (10%) e a disponibilidade em streaming no Brasil (6%).
 5. **Diversidade:** seleção por relevância marginal (MMR), com até três sugestões por motivo a cada dez e uma por franquia.
 6. **Explicação:** cada sugestão mostra o título que mais pesou na escolha.
 
-O carregamento tem duas etapas. A primeira consulta só os dez títulos de que o casal mais gosta e mostra ideias logo, com fichas leves (gêneros, nota do público e sinal do TMDB). Ela é adiantada uma vez, com a lista aberta e parada, e depois fica guardada. A segunda lê as fichas completas enquanto a área está aberta e refina a seleção. Cada pedido tem prazo e endereço reserva, para um atraso isolado não segurar a tela.
+O carregamento tem duas etapas. A primeira consulta só os dez títulos de que o casal mais gosta e mostra ideias logo, com fichas leves (gêneros, nota do público e sinal do TMDB). A segunda lê as fichas completas enquanto a área está aberta e refina a seleção. Cada pedido tem prazo e endereço reserva, para um atraso isolado não segurar a tela. Nada disso roda com a área fechada: fechar cancela os pedidos em andamento, e uma nota nova só refaz as contas na próxima abertura.
 
-"Comecem por" ordena o que já está na lista só com dados do aparelho, sem internet.
+"Comecem por" ordena o que já está na lista só com dados do aparelho, sem internet, usando a nota do público que veio nas fichas já guardadas.
 
-O resultado fica guardado no aparelho por um dia e é refeito quando uma nota muda. Os pesos foram escolhidos à mão; ainda não há avaliação offline.
+O resultado fica guardado no aparelho por um dia e é refeito quando uma nota muda.
+
+**Avaliação offline.** Com notas reais de mil duplas de pessoas ([MovieLens](https://grouplens.org/datasets/movielens/) e [MovieTweetings](https://github.com/sidooms/MovieTweetings)) e as fichas do TMDB, parte dos filmes que os dois avaliaram foi escondida para ver o que cada versão colocaria no topo. Os pesos foram escolhidos em metade das duplas e conferidos na outra metade:
+
+| Entre os dez primeiros | 6 notas em comum | 15 notas | 30 notas |
+|---|---|---|---|
+| Os dois gostaram | 53% → 62% | 55% → 63% | 56% → 62% |
+| Alguém não gostou | 17% → 12% | 16% → 12% | 15% → 12% |
+
+Também foram testados diretor e elenco, década, descontos por títulos de que não gostaram e outras proporções entre gênero e tema: o ganho ficou perto de zero, então não entraram. O limite do teste: os dados públicos só têm filmes, e pessoas sorteadas não são casais de verdade.
 
 ## Rodar localmente
 
