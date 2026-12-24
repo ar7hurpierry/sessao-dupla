@@ -278,13 +278,13 @@ function rosto(ela,modo){return canvas(1024,1024,(g,W)=>{
     g.lineWidth=.016;g.beginPath();g.moveTo(-w-.018,my+.074);g.quadraticCurveTo(-w-.012,my+.045,-w+.016,my+.036);g.moveTo(w+.018,my+.082);g.quadraticCurveTo(w+.012,my+.053,w-.016,my+.044);g.stroke();mancha(0,my-.125,.10,'#b8604a44',.03)}
   if(!ela){g.fillStyle='#4a2a20';for(const [x,y,r]of[[.60,-.40,.022],[.43,-.60,.010],[-.55,-.42,.009]]){g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
 })}
-const pelos=[],FACES={},juntas={};let modelo=null;
+const VER='?v=3',pelos=[],FACES={},juntas={};let modelo=null;
 const carregando=(async()=>{
-  const tl=new THREE.TextureLoader(),tx=async n=>{const t=await tl.loadAsync('modelo/'+n+'.webp');t.flipY=false;t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;return t};
+  const tl=new THREE.TextureLoader(),tx=async n=>{const t=await tl.loadAsync('modelo/'+n+'.webp'+VER);t.flipY=false;t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;return t};
   const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
-  const [gl,casal,casal2,bichos,mundo,info]=await Promise.all([L.loadAsync('modelo/globo.glb'),tx('casal'),tx('casal2'),tx('bichos'),tx('mundo'),fetch('modelo/info.json').then(r=>r.json())]);
-  const mt={a:pronta(casal,.16,26,.20),c:pronta(casal2,.16,26,.20),d:pronta(bichos,.22,40,.14),h:pronta(bichos,.30,50,.14),m:pronta(mundo,.10,30,.10)},tm={a:casal,c:casal2,d:bichos,h:bichos,m:mundo};
-  gl.scene.updateMatrixWorld(true);const pecas=[];gl.scene.traverse(o=>{if(o.isMesh)pecas.push(o)});
+  const [gl,caes,casal,casal2,bichos,mundo,info]=await Promise.all([L.loadAsync('modelo/globo.glb'+VER),L.loadAsync('modelo/caes.glb'+VER),tx('casal'),tx('casal2'),tx('bichos'),tx('mundo'),fetch('modelo/info.json'+VER).then(r=>r.json())]);
+  const mt={a:pronta(casal,.16,26,.20),c:pronta(casal2,.16,26,.20),d:pronta(bichos,.14,34,.12),h:pronta(bichos,.16,40,.16),m:pronta(mundo,.10,30,.10)},tm={a:casal,c:casal2,d:bichos,h:bichos,m:mundo};
+  gl.scene.add(...caes.scene.children);gl.scene.updateMatrixWorld(true);const pecas=[];gl.scene.traverse(o=>{if(o.isMesh)pecas.push(o)});
   for(const o of pecas){const nome=/^[acdhm]_|^luzes|^mundo/.test(o.name)?o.name:o.parent.name;
     // desfaz a quantização: posição direta em unidades do globo
     const g=o.geometry,p=g.attributes.position,q=new Float32Array(p.count*3),v=V();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);v.toArray(q,i*3)}g.setAttribute('position',new THREE.BufferAttribute(q,3));
