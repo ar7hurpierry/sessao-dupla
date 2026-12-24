@@ -583,6 +583,8 @@ function openCard(btn,kind,title,html,setup,end,out){if(!$('ca').hidden&&!K.solt
  const inn=[$('cx'),...s.querySelectorAll('.pl [data-i],.ct>*:not(.pl)')];
  if(ve){
   an(c,{transform:[de?.t??m.t,'translate(0px,0px)']},{duration:T,easing:CARD});an(cf,{clipPath:[de?.c??m.c,`inset(0px 0px 0px 0px round ${m.R}px)`]},{duration:T,easing:CARD});if(bc!==bg)an(cf,{backgroundColor:[de?.bg??bc,bg]},{duration:ms(260)});
+  // a barra de rolagem cresce com a janela: o conteúdo recebe o mesmo recorte da superfície. No celular ela não ocupa lugar e não precisa
+  if(rc&&s.offsetWidth>s.clientWidth)an(s,{clipPath:[de?.c??m.c,`inset(0px 0px 0px 0px round ${m.R}px)`]},{duration:T,easing:CARD});
   if(rc){const[ic,tx,sm]=letreiro(btn,mo.css),[i,x,q]=de?.lt||[];an(tx,{transform:[x?.t??'none',rm.titulo]},{duration:T,easing:CARD});an(tx,[{color:x?.cor??bt},{color:x?.cor??bt,offset:.47},{color:rm.tinta,offset:.53},{color:rm.tinta}],{duration:ms(260)});an(tx,[{opacity:x?.o??1},{opacity:1,offset:.12},{opacity:1,offset:.5},{opacity:0,offset:.72},{opacity:0}],{duration:T});
    for(const[e,p]of[[ic,i],[sm,q]]){an(e,{transform:[p?.t??'none',rm.junto]},{duration:T,easing:CARD});an(e,{opacity:[p?.o??1,0]},{duration:ms(110),easing:'ease-out'})}
    an(h,[{opacity:0},{opacity:0,offset:.5},{opacity:1,offset:.72},{opacity:1}],{duration:T},C)}
@@ -600,14 +602,14 @@ async function closeCard(drop){if($('ca').hidden||K.busy==='out')return false;
  // o conteúdo que ainda estava entrando para onde está e some junto; a superfície é medida em repouso
  K.C.forEach(a=>a.pause());A.splice(0).forEach(a=>a.cancel());K.lt?.remove();K.lt=null;
  // lê tudo de uma vez, com a página ainda quieta; daqui para baixo só escreve
- const F=rc?[]:[...s.children].map(x=>[x,meio?getComputedStyle(x).opacity:1]),b=n?.getBoundingClientRect(),ve=seeable(b),r=c.getBoundingClientRect(),R=ca.getBoundingClientRect(),X=scrollX,Y=scrollY,rolou=s.scrollTop>12,m=ve&&morph(b,r),rm=rc&&ve&&rumo(n,b,r),mo=ve&&molde(n),bg=getComputedStyle(cf).backgroundColor;
+ const F=rc?[]:[...s.children].map(x=>[x,meio?getComputedStyle(x).opacity:1]),b=n?.getBoundingClientRect(),ve=seeable(b),r=c.getBoundingClientRect(),R=ca.getBoundingClientRect(),X=scrollX,Y=scrollY,rolou=s.scrollTop>12,rola=rc&&s.offsetWidth>s.clientWidth,m=ve&&morph(b,r),rm=rc&&ve&&rumo(n,b,r),mo=ve&&molde(n),bg=getComputedStyle(cf).backgroundColor;
  if(document.activeElement?.closest?.('#ca'))document.activeElement.blur();
  // sugestões: a busca em andamento para, a página volta a responder na hora e o cartão passa a rolar com ela até pousar
  if(rc){K.out?.();K.out=null;K.solto=true;K.y=Y;document.body.style.overflow=$('ov').hidden?'':'hidden';ca.className='sol';ca.style.cssText=`top:${R.top+Y}px;left:${R.left+X}px;width:${R.width}px;height:${R.height}px`;if(n){n.style.visibility='';n.classList.add('oco')}}
  const curto=meio?.75:1,o={duration:ms((rc?480:460)*curto),easing:rc?VOLTA:CARD,fill:'both'},an=(x,k,o)=>{const a=x.animate(k,{fill:'both',...o});A.push(a);return a};let last;
  an($('cb'),{opacity:[de?.cb??1,0]},{duration:ms(rc?400*curto:360)});an($('cs'),{opacity:[de?.cs??1,0]},{duration:ms(80)});
  if(rc)an(s,{opacity:[1,0]},{duration:ms(110),easing:'ease-out'});else for(const[x,p]of F)an(x,{opacity:[p,0]},{duration:ms(150)});
- if(ve){last=an(c,{transform:[de?.t??'translate(0px,0px)',m.t]},o);an(cf,{clipPath:[de?.c??zero+m.R+'px)',m.c],backgroundColor:[de?.bg??bg,mo.bg]},o);
+ if(ve){last=an(c,{transform:[de?.t??'translate(0px,0px)',m.t]},o);an(cf,{clipPath:[de?.c??zero+m.R+'px)',m.c],backgroundColor:[de?.bg??bg,mo.bg]},o);if(rola)an(s,{clipPath:[de?.c??zero+m.R+'px)',m.c]},o);
   if(rc){const[ic,tx,sm]=letreiro(n,mo.css),[i,x,q]=de?.lt||[];if(x||!rolou){an(tx,{transform:[x?.t??rm.titulo,'none']},o);const u=mo.cor,z=x?.cor??rm.tinta;an(tx,[{color:z},{color:z,offset:.47},{color:u,offset:.53},{color:u}],o);an(tx,{opacity:[x?.o??1,1]},{duration:ms(90)});if(!x)K.C.push(s.querySelector('h2').animate({opacity:[0,0]},{duration:1,fill:'both'}))}else an(tx,{opacity:[0,1]},{duration:ms(200),delay:o.duration*.5,fill:'both'});
    for(const[e,p]of[[ic,i],[sm,q]]){an(e,{transform:[p?.t??(rolou?'none':rm.junto),'none']},o);an(e,{opacity:[p?.o??0,1]},{duration:o.duration*.45,delay:p?.o>.1?0:o.duration*.5,fill:'both',easing:'ease-out'})}}}
  else last=an(c,{transform:[de?.t??'none','translateY(24px) scale(.94)'],opacity:[de?.o??1,0]},{...o,duration:ms(260)});
