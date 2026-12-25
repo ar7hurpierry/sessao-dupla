@@ -280,7 +280,7 @@ function rosto(ela,modo){return canvas(1024,1024,(g,W)=>{
     g.lineWidth=.016;g.beginPath();g.moveTo(-w-.018,my+.074);g.quadraticCurveTo(-w-.012,my+.045,-w+.016,my+.036);g.moveTo(w+.018,my+.082);g.quadraticCurveTo(w+.012,my+.053,w-.016,my+.044);g.stroke();mancha(0,my-.125,.10,'#b8604a44',.03)}
   if(!ela){g.fillStyle='#4a2a20';for(const [x,y,r]of[[.60,-.40,.022],[.43,-.60,.010],[-.55,-.42,.009]]){g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
 })}
-const VER='?v=7',pelos=[],FACES={},juntas={};let modelo=null;
+const VER='?v=8',pelos=[],FACES={},juntas={};let modelo=null;
 const carregando=(async()=>{
   const tl=new THREE.TextureLoader(),tx=async n=>{const t=await tl.loadAsync('modelo/'+n+'.webp'+VER);t.flipY=false;t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;return t};
   const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
@@ -485,15 +485,22 @@ const som=(()=>{let x,mst,rev,lig=true,prox=0,i=0,h=0;
   const baixo='C C C C G G C C F C C C F C C C G G C C C G C C'.split(' ').map(k=>({C:[261.6,329.6,392],G:[196,293.7,349.2],F:[174.6,261.6,349.2]})[k]);
   const nota=(f,t,v,d=1.9)=>{for(const[m,a,q]of[[1,1,d],[2.003,.32,d*.5],[4.02,.14,d*.22]]){const o=x.createOscillator(),g=x.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+q);o.connect(g);g.connect(mst);g.connect(rev);o.start(t);o.stop(t+q+.05)}};
   let tb=0,ib=0;const U=.235;
-  const agenda=()=>{if(!x||x.state!=='running')return;if(prox<x.currentTime)  {prox=tb=max(x.currentTime+.1,prox)}
+  const agenda=()=>{if(!x||x.state!=='running')return;{const a=min(prox,tb);if(a<x.currentTime){const d=x.currentTime+.1-a;prox+=d;tb+=d}}
     while(prox<x.currentTime+.7){const[f,d]=mus[i];nota(f,prox,.12);prox+=d*U;if(++i>=mus.length){i=0;prox+=6*U}}
     while(tb<x.currentTime+.7){const a=baixo[ib%baixo.length];for(let k=0;k<3;k++)nota(a[k],tb+k*2*U,.035,1.4);tb+=6*U;if(++ib>=baixo.length){ib=0;tb+=6*U}}};
-  return{liga(){try{if(!x){x=new(window.AudioContext||webkitAudioContext)();mst=x.createGain();mst.gain.value=lig?.8:0;mst.connect(x.destination);rev=x.createConvolver();const L=x.sampleRate*2.2|0,b=x.createBuffer(2,L,x.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let k=0;k<L;k++)d[k]=(Math.random()*2-1)*(1-k/L)**3}rev.buffer=b;const w=x.createGain();w.gain.value=.28;rev.connect(w);w.connect(mst)}x.resume()}catch(e){}},
-  retoma(){x?.resume().catch(()=>{})},
-  magia(){if(!x)return;const t=x.currentTime;for(let k=0;k<26;k++)nota([1046.5,1174.7,1318.5,1568,1760][k%5]*(1+(k/5|0)*.25),t+.1+k*.1,.02+.0012*k,.9);nota(523.25,t+2.8,.12,3);nota(783.99,t+2.85,.1,3);nota(1046.5,t+2.9,.1,3);if(!h){prox=tb=t+5.4;h=setInterval(agenda,200)}},
+  let preso=false,vig=0,tv=0;
+  /* iOS: toca mesmo com a chave de silencioso, e volta sozinho depois de ligação, aviso ou troca de app */
+  const vigia=()=>{clearTimeout(vig);const y=x,t=x.currentTime;vig=setTimeout(()=>{if(x===y&&!document.hidden){tv=x.currentTime;preso=x.state!=='running'||tv===t}},700)};
+  const cria=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{if(!x){prox=tb=i=ib=0;x=new(window.AudioContext||webkitAudioContext)();mst=x.createGain();mst.gain.value=lig?.8:0;mst.connect(x.destination);rev=x.createConvolver();const L=x.sampleRate*2.2|0,b=x.createBuffer(2,L,x.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let k=0;k<L;k++)d[k]=(Math.random()*2-1)*(1-k/L)**3}rev.buffer=b;const w=x.createGain();w.gain.value=.28;rev.connect(w);w.connect(mst)}x.resume()?.catch(()=>{});vigia()}catch(e){}};
+  return{liga:cria,
+  acorda(){if(preso&&x?.state==='running'&&x.currentTime!==tv)preso=false;if(preso&&x){try{x.close()?.catch(()=>{})}catch(e){}x=null;preso=false}if(!x||x.state!=='running')cria();else vigia()},
+  retoma(){x?.resume()?.catch(()=>{});if(x)vigia()},
+  magia(){if(!h)h=setInterval(agenda,200);if(!x)return;const t=x.currentTime;for(let k=0;k<26;k++)nota([1046.5,1174.7,1318.5,1568,1760][k%5]*(1+(k/5|0)*.25),t+.1+k*.1,.02+.0012*k,.9);nota(523.25,t+2.8,.12,3);nota(783.99,t+2.85,.1,3);nota(1046.5,t+2.9,.1,3);prox=tb=t+5.4},
   sinos(){if(!x||x.state!=='running')return;const t=x.currentTime;for(let k=0;k<7;k++)nota(2093*(1+Math.random()*.8),t+k*.055+Math.random()*.02,.018,.5)},
-  troca(){lig=!lig;if(mst)mst.gain.setTargetAtTime(lig?.8:0,x.currentTime,.05);return lig},
-  pausa(p){if(x)p?x.suspend():x.resume()}}})();
+  troca(){lig=!lig;if(x)mst.gain.setTargetAtTime(lig?.8:0,x.currentTime,.05);return lig},
+  pausa(p){if(x)(p?x.suspend():x.resume())?.catch(()=>{});if(x&&!p)vigia()}}})();
+for(const n of['touchend','pointerup','keydown'])addEventListener(n,()=>{if(abriu)som.acorda()},{capture:true,passive:true});
+addEventListener('pageshow',()=>{if(abriu)som.pausa(false)});
 $('som').onclick=e=>e.currentTarget.setAttribute('aria-pressed',som.troca());
 document.addEventListener('visibilitychange',()=>som.pausa(document.hidden));
 
