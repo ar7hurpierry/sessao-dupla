@@ -280,7 +280,7 @@ function rosto(ela,modo){return canvas(1024,1024,(g,W)=>{
     g.lineWidth=.016;g.beginPath();g.moveTo(-w-.018,my+.074);g.quadraticCurveTo(-w-.012,my+.045,-w+.016,my+.036);g.moveTo(w+.018,my+.082);g.quadraticCurveTo(w+.012,my+.053,w-.016,my+.044);g.stroke();mancha(0,my-.125,.10,'#b8604a44',.03)}
   if(!ela){g.fillStyle='#4a2a20';for(const [x,y,r]of[[.60,-.40,.022],[.43,-.60,.010],[-.55,-.42,.009]]){g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
 })}
-const VER='?v=6',pelos=[],FACES={},juntas={};let modelo=null;
+const VER='?v=7',pelos=[],FACES={},juntas={};let modelo=null;
 const carregando=(async()=>{
   const tl=new THREE.TextureLoader(),tx=async n=>{const t=await tl.loadAsync('modelo/'+n+'.webp'+VER);t.flipY=false;t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;return t};
   const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
