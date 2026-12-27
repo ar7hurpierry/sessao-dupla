@@ -8,7 +8,7 @@ Lista de filmes, séries e animações para duas pessoas. As duas adicionam o qu
 
 **[Abrir a demonstração](https://ar7hurpierry.github.io/sessao-dupla/)**, com dados fictícios e sem conta, com a busca do TMDB funcionando: digite o nome e escolha o pôster para preencher o resto. O que você mudar fica só no seu navegador, e o botão "Restaurar exemplo" volta tudo ao começo.
 
-![Mural da lista](imagens/mural.png)
+![Mural da lista](imagens/capa.jpg)
 
 ## O que ele faz
 
