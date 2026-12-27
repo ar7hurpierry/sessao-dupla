@@ -2,7 +2,9 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sessão dupla</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="Lista de filmes, séries e animações para duas pessoas: o que querem ver, onde assistir e a nota de cada um.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ar7hurpierry.github.io/sessao-dupla/"><meta property="og:title" content="Sessão dupla"><meta property="og:description" content="Lista de filmes, séries e animações para duas pessoas: o que querem ver, onde assistir e a nota de cada um."><meta property="og:image" content="https://ar7hurpierry.github.io/sessao-dupla/imagens/capa.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link data-f media="print" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Bowlby+One&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Syne:wght@800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#262626,#f1f1f1);--mut:light-dark(#6b6b6b,#a3a3a3);--soft:light-dark(#f6f6f6,#1e1e1e);--line:light-dark(#e6e6e6,#303030);--btn:light-dark(#262626,#f1f1f1);--onbtn:light-dark(#fff,#161616);--red:light-dark(#c92a12,#ff8068);--out:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.5,.64,1)}
@@ -18,8 +20,13 @@ h1,h2,p{margin:0}svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stro
 .b.o{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
 .av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c,#777);color:var(--ct,#fff);font-weight:600;font-size:13px;flex:none;box-shadow:0 0 0 2px var(--bg)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tm{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:-6px -2px 0;padding:2px}.tm::-webkit-scrollbar{display:none}
+.tm button{flex:none;width:104px;display:grid;gap:5px;text-align:left;font-size:13px;line-height:1.25;border-radius:8px;padding:0}
+.tm img,.tm i{width:104px;aspect-ratio:2/3;border-radius:7px;object-fit:cover;background:var(--soft);display:block;transition:transform .35s var(--pop)}
+.tm button:hover img{transform:translateY(-3px)}.tm b{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tm span{color:var(--mut)}
+.tm .q{font-size:14px;color:var(--mut);padding:6px 2px}
 </style></head><body>
-<div id="demo" style="display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;padding:8px 16px;font-size:14px;background:var(--soft);color:var(--mut)"><span>Demonstração com dados fictícios. O que você mudar fica só neste navegador.</span><button onclick="restaurarDemo()" style="text-decoration:underline;text-underline-offset:3px;color:var(--ink);min-height:32px">Restaurar exemplo</button></div>
+<div id="demo" style="display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;padding:8px 16px;font-size:14px;background:var(--soft);color:var(--mut)"><span>Demonstração com dados fictícios. O que você mudar fica só neste navegador.</span><button onclick="restaurarDemo()" style="text-decoration:underline;text-underline-offset:3px;color:var(--ink);min-height:32px">Restaurar exemplo</button><a href="app/privacidade.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Dados e pôsteres: TMDB e JustWatch</a></div>
 <div id="app">
 <style>
 /* base: celular. Telas largas ganham ajustes no fim do bloco */
@@ -178,8 +185,22 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(420px,calc(100vw - 32p
 (()=>{
 const KEY='sessaoDuplaDemo',EU='demo_ana';
 const dia=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+// pôsteres oficiais dos exemplos: código no TMDB, arquivo e cor do rosto
+const PO={t1:['movie:157336','tR1XVa5bxgdh2bRw2u0DzrgkO2l','#d8f4ff'],
+ t2:['movie:598','gfnXixcGC060QcG6JPxN6AMdVsq','#ff8d54'],
+ t3:['movie:129','hhoKhsyJ3hFaxEm5pMdZRiTu2lJ','#ff886a'],
+ t4:['tv:70523','gw8ZlIXEg6SIx3FgMEQqmBkPYKV','#ffe2ac'],
+ t5:['movie:40096','y3IhuITELtprMhUd7bccu629rba','#ffc77a'],
+ t6:['movie:862','686F0CEPmI4ZXjFbWtIHQOBwnfI','#e1e0ff'],
+ t7:['movie:693134','8LJJjLjAzAwXS40S5mx79PJ2jSs','#ff8c45'],
+ t8:['tv:94605','m3Tzf6k537PnhOEwaSRNCSxedLS','#ffcad7'],
+ t9:['movie:496243','bNGW8zYA91VqTZfV3jnKHPEKKvB','#a3ffcc'],
+ t10:['movie:1000837','zNAw7jK8bwCK56rIW676pdgkwhd','#c6e1ff'],
+ t11:['tv:97546','uRHsiw1wLxPHFXkkv4Ix1s0O6f4','#ffc1d6'],
+ t12:['tv:209867','qykTIEJQF8cunKD0CKOqab15wns','#ffeab2']};
+const capa=id=>{const[tid,p,tc]=PO[id],img=`https://image.tmdb.org/t/p/w500/${p}.jpg`;return{tid,img,src:img,tc}};
 function exemplo(){
- const t=(o,id)=>[id,{y:'',gs:[],s:[],u:'',ep:'',w:'',img:'',src:'',cp:null,tc:'',r:{},...o}];
+ const t=(o,id)=>[id,{y:'',gs:[],s:[],u:'',ep:'',w:'',cp:null,r:{},...capa(id),...o}];
  const titles=Object.fromEntries([
   t({t:'Interestelar',k:'filme',y:'2014',gs:['Ficção científica','Drama'],s:['prime'],a:4127,at:1,w:dia(41),r:{demo_ana:{n:9.5,c:'A cena da estante ainda me pega.'},demo_leo:{n:9,c:''}}},'t1'),
   t({t:'Cidade de Deus',k:'filme',y:'2002',gs:['Brasileiro','Crime','Drama'],s:['globoplay'],a:2210,at:2,w:dia(33),r:{demo_ana:{n:9,c:''},demo_leo:{n:10,c:'Melhor filme brasileiro.'}}},'t2'),
@@ -195,6 +216,9 @@ function exemplo(){
   t({t:'Frieren',k:'animacao',y:'2023',gs:['Anime','Aventura'],s:['crunchy'],a:7012,at:12},'t12')]);
  return{titles,people:{demo_ana:{n:'Ana',c:'#e8472b',at:1},demo_leo:{n:'Léo',c:'#2457e6',at:2}},blobs:{}}}
 let S;try{S=JSON.parse(localStorage[KEY]||'null')}catch{}if(!S||!S.titles||!S.people)S=exemplo();
+// quem abriu a demonstração antes dos pôsteres oficiais: completa só os exemplos que continuam sem imagem
+else if(!S.po){const X=exemplo().titles;for(const id in PO){const d=S.titles[id];if(d&&!d.img&&d.t===X[id].t)Object.assign(d,capa(id))}}
+S.po=1;
 const salvar=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch{}};salvar();
 const plano=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const juntar=(a,b)=>{const o={...a};for(const k in b)o[k]=plano(b[k])&&plano(a?.[k])?juntar(a[k],b[k]):b[k];return o};
@@ -211,7 +235,7 @@ const db={collection:c=>({onSnapshot(f){ouvintes[c].add(f);setTimeout(()=>f(foto
 const ler=b=>new Promise((ok,erro)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=erro;r.readAsDataURL(b)});
 const arquivos={upload:async b=>{const id='b'+Math.random().toString(36).slice(2,10);S.blobs[id]=await ler(b);salvar();return{id}},
  delete:async id=>{delete S.blobs[id];salvar()}};
-window.imagemDemo=id=>S.blobs[id]||'';
+window.imagemDemo=id=>S.blobs[id]||(/^https:\/\/image\.tmdb\.org\/t\/p\/w\d+\/[\w.-]+$/.test(id||'')?id:'');
 const conta={id:async()=>EU,can:async()=>true,canEdit:async()=>true};
 window.backend={use:async n=>({db,user:conta,assets:arquivos})[n]};
 window.restaurarDemo=()=>{try{localStorage.removeItem(KEY)}catch{}location.reload()};
@@ -265,7 +289,7 @@ const DU=v=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v||''),LOC=new Map,
 const pk=d=>d.img||d.loc?'po im':'po';
 function poster(d,fix,now){
  const n=Math.abs(d.a|0),r=fix||ar(d);
- const im=(/^blob:/.test(d.loc)?d.loc:'')||LOC.get(d.img)||(DU(d.img)?d.img:/^[\w.~:@+-]+$/.test(d.img||'')?(window.imagemDemo?.(d.img)||'/_blob/'+d.img):'');if(im)return`<img src="${E(im)}" alt="" draggable="false" ${now?'decoding="sync"':'loading="lazy" decoding="async"'}>`;
+ const im=(/^blob:/.test(d.loc)?d.loc:'')||LOC.get(d.img)||window.imagemDemo?.(d.img)||(DU(d.img)?d.img:/^[\w.~:@+-]+$/.test(d.img||'')?(window.imagemDemo?.(d.img)||'/_blob/'+d.img):'');if(im)return`<img src="${E(im)}" alt="" draggable="false" crossorigin="anonymous" ${now?'decoding="sync"':'loading="lazy" decoding="async"'}>`;
  const H=300/r,p=PAL[n%10],f=FONT[Math.floor(R(n,3)*5)],A=ART[Math.floor(R(n,9)*10)],t=(d.t||'').trim();
  const wd=Math.max(3,...t.split(/\s+/).map(w=>w.length)),room=Math.max(22,(H-212)/3),
  sz=Math.min(26,84/(wd*f[1]*1.06),Math.sqrt(84*room/(Math.max(4,t.length)*f[1]))*.86);
@@ -524,10 +548,11 @@ $('cb').onclick=()=>{if(!D||!(D.t||D.img||D.u))closeCard()};
 const fresh=()=>({t:'',k:F().k||'filme',y:'',gs:[...F().g],s:[...F().s],u:'',ep:'',w:V.tab==='v'?today():'',a:Math.floor(Math.random()*9000),img:'',src:'',cp:null,tc:'',id:null});
 function pv(){const x=$('pv');x.style.setProperty('--ar',ar(D));x.innerHTML=`<div class="po" style="aspect-ratio:${ar(D)}">${poster(D,0,1)}</div>`}
 function openForm(d,raw,btn){if(ro)return toast('Este acesso só deixa ver.');if(hold||!$('ca').hidden||K.busy)return;
- D=raw||(d?{...fresh(),...d,s:[...sv(d)],gs:[...gens(d)],w:d.w||'',was:[d.img,d.src]}:fresh());const ok=openCard(btn||$('add'),'fo',D.id?'Editar título':'Adicionar título',formHTML(),form,()=>{uncrop();if(D&&!D.ok)tidy(D.ups||[],[]);D=null;if(uid&&ready&&!who(uid))ask()});
+ D=raw||(d?{...fresh(),...d,s:[...sv(d)],gs:[...gens(d)],w:d.w||'',was:[d.img,d.src],tq:d.t}:fresh());const ok=openCard(btn||$('add'),'fo',D.id?'Editar título':'Adicionar título',formHTML(),form,()=>{uncrop();if(D&&!D.ok)tidy(D.ups||[],[]);D=null;if(uid&&ready&&!who(uid))ask()});
  if(ok&&!matchMedia('(pointer:coarse)').matches)K.done=()=>{if(!document.activeElement?.closest?.('.ct'))$('ft1')?.focus({preventScroll:true})}}
 const formHTML=()=>`<div class="pl"><div id="pv"></div><div class="pb" data-i><div id="fv" contenteditable="true" inputmode="none" role="textbox" aria-label="Colar imagem do pôster" spellcheck="false" data-p="Colar imagem"></div><button class="b" id="fi">Escolher foto</button><button class="b k" id="fq">Ajustar</button><button class="b" id="fa">Trocar arte</button><button class="b" id="fr">Tirar imagem</button></div><p class="hp" id="fh" data-i></p><input type="file" id="ff" accept="image/*" hidden></div>
  <div class="fs"><label class="l" for="ft1" data-i>Título<input class="f" id="ft1" maxlength="120" autocomplete="off" value="${E(D.t)}" placeholder="Nome do filme, série ou animação"></label>
+ <div id="tm" class="tm" hidden></div>
  <div class="seg" id="fk" role="group" aria-label="Tipo" data-i><i></i>${Object.keys(KIND).map(k=>`<button data-k="${k}" aria-pressed="${D.k===k}">${KIND[k]}</button>`).join('')}</div>
  <div class="l" data-i><span>Onde está disponível</span><div class="ch" id="fc">${Object.keys(ST).map(k=>`<button data-s="${k}" style="--s:${ST[k][1]}" aria-pressed="${D.s.includes(k)}">${ST[k][0]}</button>`).join('')}</div><a class="lk" id="fj" target="_blank" rel="noopener" style="color:var(--mut)">Não sabe onde tem? Procure no JustWatch</a></div>
  <div data-i><label class="l" for="fu">Link direto para assistir<input class="f" id="fu" inputmode="url" autocomplete="off" maxlength="1500" value="${E(D.u)}" placeholder="Cole o link da página do título"></label><p class="er" id="fe" role="alert"></p></div>
@@ -541,7 +566,7 @@ function form(){pv();
  up=()=>{if(!D||!$('fk'))return;$('fj').href=D.t.trim()?JW+encodeURIComponent(D.t.trim()):'https://www.justwatch.com/br';$('fpl').hidden=D.k==='filme'||!!D.w;$('fd').hidden=!D.w;$('fw').innerHTML=D.w?ICO.ok+'Já assistimos':'Já assistimos?';$('fw').classList.toggle('k',!!D.w);$('fw').setAttribute('aria-pressed',!!D.w);const i=!!(D.img||D.loc);$('fa').hidden=i;$('fr').hidden=$('fq').hidden=!i;$('fi').hidden=$('fv').hidden=$('fh').hidden=false;$('fk').style.setProperty('--k',Object.keys(KIND).indexOf(D.k))};up();
  $('fh').textContent=matchMedia('(pointer:coarse)').matches?'Copie a imagem em qualquer site ou app, toque e segure em Colar imagem e escolha Colar.':'Copie a imagem em qualquer site e aperte Ctrl V aqui.';
  const bind=(id,k,f)=>$(id).oninput=e=>{D[k]=e.target.value;f&&f()};
- bind('ft1','t',()=>{if(!D.img&&!D.loc)pv();up()});bind('fy','y');genre();$('fq').onclick=adjust;bind('fp','ep');bind('fd','w');
+ bind('ft1','t',()=>{if(!D.img&&!D.loc)pv();up();tmdb.busca()});tmdb.liga();bind('fy','y');genre();$('fq').onclick=adjust;bind('fp','ep');bind('fd','w');
  $('fu').oninput=e=>{D.u=e.target.value;$('fe').textContent='';const u=url(D.u),k=u&&svc(u);if(k&&k!=='outro'&&!D.s.includes(k)){D.s.push(k);$('fc').querySelector(`[data-s=${k}]`).setAttribute('aria-pressed',true)}};
  $('fk').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.k=b.dataset.k;for(const x of $('fk').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);up()};
  $('fc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s,on=D.s.includes(k);D.s=on?D.s.filter(x=>x!==k):[...D.s,k];b.setAttribute('aria-pressed',!on)};
@@ -562,8 +587,30 @@ function genre(){let all=false;const box=$('fg'),inp=$('fx'),A=[...new Set([...c
  draw();inp.oninput=draw;$('fm').onclick=()=>{all=!all;draw()};box.onclick=e=>{const b=e.target.closest('button');b&&pick(b)};
  // Enter escolhe o que combina; se já estava marcado, continua marcado
  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=box.querySelector('button');if(inp.value.trim()&&b)pick(b,true);else inp.blur()}}}
+// Busca de títulos no TMDB: pôster oficial, ano, gênero e onde assistir no Brasil
+window.tmdb=(()=>{const K='0d9878c4d26ad4fceecc0ed43383d0ae',A='https://api.themoviedb.org/3',I='https://image.tmdb.org/t/p/';
+ const PV={8:'netflix',119:'prime',9:'prime',337:'disney',1899:'hbo',384:'hbo',307:'globoplay',350:'apple',2:'apple',531:'paramount',283:'crunchy',11:'mubi',192:'youtube',1796:'netflix',2100:'prime',1825:'hbo',2243:'apple',1853:'paramount'};
+ let tm,ctl;
+ const box=()=>document.getElementById('tm');
+ function busca(){clearTimeout(tm);const q=(D?.t||'').trim();if(!box())return;if(D.tid&&q===D.tq)return;if(q.length<2){box().hidden=true;return}
+  tm=setTimeout(async()=>{ctl?.abort();ctl=new AbortController();
+   try{const r=await pede('/search/multi','&include_adult=false&query='+encodeURIComponent(q),ctl.signal),L=r.results.filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,8),b=box();if(!b||!D)return;
+    b.innerHTML=L.length?L.map(x=>{const n=x.title||x.name,y=(x.release_date||x.first_air_date||'').slice(0,4);return`<button type="button" data-id="${+x.id}" data-m="${x.media_type}"><img src="${I}w185${E(x.poster_path)}" alt="" loading="lazy"><b>${E(n)}</b><span>${E([y,x.media_type==='tv'?'Série':'Filme'].filter(Boolean).join(' · '))}</span></button>`}).join(''):'<p class="q">Nada encontrado. Você pode colar a imagem do pôster.</p>';b.hidden=false}catch(e){const b=box();if(e?.name!=='AbortError'&&b){b.innerHTML='<p class="q">Não consegui buscar agora. Você pode preencher à mão.</p>';b.hidden=false}}},280)}
+ async function pega(id,m){clearTimeout(tm);ctl?.abort();const me=D;let d;try{d=await pede(`/${m}/${id}`,'&append_to_response=watch/providers')}catch{toast('Não consegui buscar esse título. Tente de novo.');return}if(D!==me)return;
+  const nome=d.title||d.name,g=(d.genres||[]).map(x=>x.name),ani=(d.genres||[]).some(x=>x.id===16),ps=onde(d);
+  me.t=nome;me.tq=nome;me.tid=m+':'+id;me.y=(d.release_date||d.first_air_date||'').slice(0,4);me.k=ani?'animacao':m==='tv'?'serie':'filme';
+  for(const x of g.flatMap(canon))if(!me.gs.includes(x))me.gs.push(x);for(const x of ps)if(!me.s.includes(x))me.s.push(x);me.sa=ps;me.tr=Date.now();
+  if(d.poster_path){me.img=me.src=`${I}w500${d.poster_path}`;me.loc='';me.cp=null;me.job=null;try{const i=await load(me.img);me.tc=vivid(tiny(i))}catch{me.tc=''}}
+  if(D!==me)return;const ct=document.querySelector('#sf .ct');if(ct){ct.innerHTML=formHTML();form()}bump();toast(ps.length?'Preenchido, com onde assistir.':'Preenchido. Confira onde assistir.')}
+ function liga(){const b=box();if(!b)return;b.onclick=e=>{const x=e.target.closest('button[data-id]');if(x)pega(x.dataset.id,x.dataset.m)}}
+ const onde=d=>{const br=d['watch/providers']?.results?.BR;return[...new Set([...(br?.flatrate||[]),...(br?.free||[]),...(br?.ads||[])].map(p=>PV[p.provider_id]).filter(Boolean))]};
+ // pedido avulso com prazo: se travar ou falhar, tenta de novo pelo endereço reserva do TMDB
+ const pede=async(p,q,signal)=>{for(let i=0;i<3;i++){if(signal?.aborted)throw new DOMException('','AbortError');const c=new AbortController(),para=()=>c.abort(),t=setTimeout(para,3500+i*1500);signal?.addEventListener('abort',para);let r=null;
+  try{r=await fetch(`${i%2?'https://api.tmdb.org/3':A}${p}?api_key=${K}&language=pt-BR${q||''}`,{signal:c.signal});if(r.ok)return await r.json()}catch{}finally{clearTimeout(t);signal?.removeEventListener('abort',para)}
+  if(signal?.aborted)throw new DOMException('','AbortError');if(r&&r.status>399&&r.status<429)throw r.status;await new Promise(o=>setTimeout(o,r?.status===429?700*(i+1):60))}throw 0};
+ return{busca,liga,pede,onde}})();
 /* ---- pôster: todo mundo 2 por 3, com enquadramento ajustável ---- */
-const load=u=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=u});
+const load=u=>new Promise((r,j)=>{const i=new Image;i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src=u});
 const shrink=(b,max)=>{const w=b.naturalWidth||b.width,h=b.naturalHeight||b.height,s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c};
 const blobOf=(c,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',q));
 // sem envio de arquivos: pôster menor, guardado como texto no próprio título
@@ -605,7 +652,7 @@ let sending=false;async function send(){if(sending)return;const t=D.t.trim(),u=u
  if(u===null){$('fe').textContent='Esse link não parece certo. Copie de novo do navegador.';$('fu').focus();return}
  if(!D.id){const x=[...items.values()].find(x=>flat(x.t)===flat(t)&&x.k===D.k&&(x.y||'')===D.y.trim());if(x&&!D.dup){D.dup=1;toast('Esse já está na lista. Toque de novo para adicionar assim mesmo.');return}}
  sending=true;const z=$('fz'),lbl=z.textContent;z.textContent='Salvando';const me=D;if(me.job&&!await me.job){sending=false;if(z.isConnected)z.textContent=lbl;return}
- const o={t,k:me.k,y:me.y.trim(),g:me.gs.join(', '),gs:me.gs,s:me.s,u:u||'',ep:me.ep.trim(),w:me.w||'',a:me.a,img:me.img||'',src:me.src||'',cp:me.cp||null,tc:me.tc||''},id=me.id;
+ const o={t,k:me.k,y:me.y.trim(),g:me.gs.join(', '),gs:me.gs,s:me.s,u:u||'',ep:me.ep.trim(),w:me.w||'',a:me.a,img:me.img||'',src:me.src||'',cp:me.cp||null,tc:me.tc||'',tid:me.tid&&t===me.tq?me.tid:'',...(me.sa?{sa:me.sa,tr:me.tr||0}:{})},id=me.id;
  if(id){const ok=await patch(id,o);sending=false;if(!ok){if(z.isConnected)z.textContent=lbl;return}const was=items.get(id);items.set(id,{...was,...o});me.ok=1;tidy([...(me.ups||[]),...(me.was||[])],[o.img,o.src]);draw();sync(was);if(D===me)closeCard();else toast('Alterações salvas.');return}
  hold=true;const ref=db?.collection('titles').doc(),full={...o,by:uid||'',at:Date.now(),r:{}},ok=await save(()=>ref.set(full));sending=false;hold=false;if(!ok){if(z.isConnected)z.textContent=lbl;draw();return}
  if(D!==me){me.ok=1;tidy(me.ups||[],[o.img,o.src]);draw();toast('Adicionado à lista.');return}
