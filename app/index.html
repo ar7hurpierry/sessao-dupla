@@ -50,6 +50,12 @@ nav span.rl{display:inline-grid;overflow:hidden}nav span em{grid-area:1/1;font-s
 .seg i{position:absolute;inset:0 auto 0 0;width:100px;border-radius:10px;background:var(--btn);transition:transform .5s var(--out),width .5s var(--out)}
 .kr{display:flex;gap:6px}.kr .st{flex:1;margin-right:0;padding-right:0}
 .so{position:relative;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 8px;border-radius:10px;font-size:14px;font-weight:500;background:var(--soft);white-space:nowrap;flex:none}.so #sl>:first-child{display:none}.so select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}.so:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+/* menu de ordenar no computador: a caixinha do próprio navegador, com o espaço e as cores do site. No celular continua a lista do aparelho */
+.so select{padding:0 14px}
+@media(hover:hover) and (pointer:fine){@supports(appearance:base-select){.so select,.so select::picker(select){appearance:base-select}.so select::picker-icon{display:none}
+.so select::picker(select){inset:auto;position-area:block-end span-inline-end;margin:8px 0;width:max-content;min-width:max(anchor-size(width),210px);position-try-fallbacks:block-end span-inline-start,block-start span-inline-end;padding:6px;border:0;border-radius:14px;background:light-dark(#fff,#262626);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 14px 34px -10px #0007;font-size:15px;font-weight:500;overflow:auto}
+.so option{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:42px;padding:0 12px 0 14px;border-radius:9px;background:none;color:var(--ink);cursor:pointer;outline:0}.so option:hover,.so option:focus-visible{background:light-dark(#f1f1f1,#363636)}.so option:checked{font-weight:600}
+.so option::checkmark{content:"";order:1;width:6px;height:11px;margin:-3px 3px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}}}
 @media(max-width:600px){.st .seg{gap:4px}.st .seg button{padding:0 7px;font-size:14px}.kr .so{gap:2px;padding:0 8px 0 4px}.ph .ac a{display:none}}
 @media(max-width:400px){nav button{font-size:14px;gap:6px}}@media(max-width:340px){nav button{font-size:13px;gap:3px}nav span{min-width:18px;padding:1px 4px;font-size:13px}}
 @media(max-width:380px){.st .seg{gap:3px}.st .seg button{padding:0 6px;font-size:13px}.kr .so{font-size:13px}}
@@ -635,7 +641,7 @@ function openCard(btn,kind,title,html,setup,end,out){if(!$('ca').hidden&&!K.solt
    for(const[e,p]of[[ic,i],[sm,q]]){an(e,{transform:[p?.t??'none',rm.junto]},{duration:T,easing:CARD});an(e,{opacity:[p?.o??1,0]},{duration:ms(110),easing:'ease-out'})}
    an(h,[{opacity:0},{opacity:0,offset:.999},{opacity:1}],{duration:T},C)}
   else{l.style.color=bt;const ox=hb.left-r.left-(r.width-lw)/2,oy=hb.top-r.top+hb.height/2-r.height/2;
-   an(l,{transform:['translate(-50%,-50%)',`translate(calc(-50% + ${ox}px),calc(-50% + ${oy}px))`]},{duration:T,easing:CARD},C).finished.catch(()=>{}).then(()=>l.remove());an(l,[{opacity:1},{opacity:1,offset:.35},{opacity:0,offset:.62},{opacity:0}],{duration:T},C);
+   an(l,{transform:['translate(-50%,-50%)',`translate(calc(-50% + ${ox}px),calc(-50% + ${oy}px))`]},{duration:T,easing:CARD},C).finished.catch(()=>{}).then(()=>l.remove());an(l,[{opacity:1},{opacity:1,offset:.2},{opacity:0,offset:.42},{opacity:0}],{duration:T},C);
    an(h,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.75},{opacity:1}],{duration:T},C)}}
  else l?.remove(),an(c,{transform:['translateY(40px) scale(.94)','none'],opacity:[0,1]},{duration:T,easing:CARD});
  const vista=de?.sf>.05;inn.forEach((x,i)=>an(x,{opacity:[vista?de.sf:0,1],transform:[vista?'translateY(0px)':'translateY(18px)','translateY(0px)']},{duration:ms(460),delay:ms(vista?0:190+Math.min(i,5)*40),easing:CARD},C));
