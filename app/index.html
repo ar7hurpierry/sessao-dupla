@@ -713,7 +713,7 @@ const RT=(()=>{const COR=['#1f8a3a','#7b4fc8','#f07a1a','#0098a6','#d6457e','#c7
   const c=so&&$('rtb').querySelector('[data-c]>i')?.style.cssText;pinta(so);if(c){const i=$('rtb').querySelector('[data-c]>i'),f=i.style.cssText;i.style.transition='none';i.style.cssText=c+';transition:none';i.offsetWidth;i.style.cssText=f}olha()}
 /* A retrospectiva é uma página, como Queremos ver e Já vimos: o mural sai de cena sem ser desmontado e volta no mesmo ponto.
     O que sai fica preso onde estava na tela e se apaga por baixo do que entra. */
- let on=false,ys=0,sol=[],tm=0;const PG=()=>['bar','pvc','main'].map($);
+ let on=false,ys=0,sol=[],tm=0;const PG=()=>['bar','pvc','main'].map($).filter(Boolean);
  const limpa=()=>{for(const[e,a]of sol){a.cancel();e.classList.remove('solto');e.style.cssText=e._css||''}sol=[]};
  function solta(L,fim){const M=L.filter(e=>!e.hidden).map(e=>[e,e.getBoundingClientRect()]).filter(([,r])=>r.width&&r.bottom>0&&r.top<innerHeight);
   sol=M.map(([e,r])=>{e._css=e.style.cssText;e.classList.add('solto');e.style.cssText+=`;top:${r.top}px;left:${r.left}px;width:${r.width}px`;return[e,e.animate({opacity:[1,0]},{duration:ms(150),easing:'ease-out',fill:'both'})]});const v=sol;Promise.all(v.map(x=>x[1].finished)).then(()=>{if(v===sol){limpa();fim?.()}},()=>{})}
