@@ -566,8 +566,8 @@ function openCard(btn,kind,title,html,setup,end){if(!$('ca').hidden||K.busy)retu
  const inn=[$('cx'),...s.querySelectorAll('.pl [data-i],.ct>*:not(.pl)')];
  if(seeable(b)){const m=morph(b,r);
   an(c,{transform:[m.t,'translate(0px,0px)']},{duration:T,easing:CARD});an(cf,{clipPath:[m.c,`inset(0px 0px 0px 0px round ${m.R}px)`]},{duration:T,easing:CARD});if(bc!==bg)an(cf,{backgroundColor:[bc,bg]},{duration:ms(260)});
-  // a barra de rolagem cresce com a janela
-  if(s.offsetWidth>s.clientWidth)an(s,{clipPath:[m.c,`inset(0px 0px 0px 0px round ${m.R}px)`]},{duration:T,easing:CARD});
+  // o conteúdo recebe o mesmo recorte da superfície: nada dele aparece fora da janela
+  an(s,{clipPath:[m.c,`inset(0px 0px 0px 0px round ${m.R}px)`]},{duration:T,easing:CARD});
   const h=s.querySelector('h2');l.style.color=bt;const ox=hb.left-r.left-(r.width-lw)/2,oy=hb.top-r.top+hb.height/2-r.height/2;
   an(l,{transform:['translate(-50%,-50%)',`translate(calc(-50% + ${ox}px),calc(-50% + ${oy}px))`]},{duration:T,easing:CARD}).finished.catch(()=>{}).then(()=>l.remove());an(l,[{opacity:1},{opacity:1,offset:.2},{opacity:0,offset:.42},{opacity:0}],{duration:T});
   an(h,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.75},{opacity:1}],{duration:T})}
@@ -581,11 +581,11 @@ const morph=(b,r)=>{const R=innerWidth<600?26:24,v=Math.max(0,(r.height-b.height
 async function closeCard(drop){if($('ca').hidden||K.busy==='out')return;const meio=K.busy===true,c=$('cd'),s=$('sf'),cf=$('cf'),g=x=>getComputedStyle(x),de=meio?{t:g(c).transform,o:g(c).opacity,c:g(cf).clipPath,bg:g(cf).backgroundColor,cb:g($('cb')).opacity,cs:g($('cs')).opacity,f:[...s.children].map(x=>g(x).opacity)}:null,A=K.A||[];K.busy='out';K.done=null;
  // no meio da abertura: o conteúdo para onde está, e a superfície é medida em repouso para pousar exatamente no botão
  if(meio)for(const a of A)[c,cf].includes(a.effect.target)?a.cancel():a.pause();
- const n=K.btn?.isConnected&&!drop?K.btn:null,b=n?.getBoundingClientRect(),r=c.getBoundingClientRect(),rola=s.offsetWidth>s.clientWidth;
+ const n=K.btn?.isConnected&&!drop?K.btn:null,b=n?.getBoundingClientRect(),r=c.getBoundingClientRect();
  if(document.activeElement?.closest?.('#ca'))document.activeElement.blur();
  A.push($('cb').animate({opacity:[de?.cb??1,0]},{duration:ms(360),fill:'both'}),$('cs').animate({opacity:[de?.cs??1,0]},{duration:ms(80),fill:'both'}));[...s.children].forEach((x,i)=>A.push(x.animate({opacity:[de?.f[i]??1,0]},{duration:ms(150),fill:'both'})));
  const o={duration:ms(460),easing:CARD,fill:'both'};let last;
- if(seeable(b)){const m=morph(b,r);A.push(last=c.animate({transform:[de?.t??'none',m.t]},o),cf.animate({clipPath:[de&&de.c!=='none'?de.c:`inset(0px 0px 0px 0px round ${m.R}px)`,m.c],backgroundColor:[de?.bg??getComputedStyle(cf).backgroundColor,getComputedStyle(n).backgroundColor]},o));if(rola)A.push(s.animate({clipPath:[de&&de.c!=='none'?de.c:`inset(0px 0px 0px 0px round ${m.R}px)`,m.c]},o))}
+ if(seeable(b)){const m=morph(b,r);A.push(last=c.animate({transform:[de?.t??'none',m.t]},o),cf.animate({clipPath:[de&&de.c!=='none'?de.c:`inset(0px 0px 0px 0px round ${m.R}px)`,m.c],backgroundColor:[de?.bg??getComputedStyle(cf).backgroundColor,getComputedStyle(n).backgroundColor]},o));A.push(s.animate({clipPath:[de&&de.c!=='none'?de.c:`inset(0px 0px 0px 0px round ${m.R}px)`,m.c]},o))}
  else A.push(last=c.animate({transform:[de?.t??'none','translateY(24px) scale(.94)'],opacity:[de?.o??1,0]},{...o,duration:ms(260)}));
  await last.finished.catch(()=>{});if(K.btn)K.btn.style.visibility='';$('ca').hidden=true;A.forEach(a=>a.cancel());K.end?.();K.end=null;s.innerHTML='';s.style.overflowY='';K.busy=false;lock();idle();n?.focus({preventScroll:true})}
 $('cb').onclick=()=>{if(!D||!(D.t||D.img||D.u))closeCard()};
