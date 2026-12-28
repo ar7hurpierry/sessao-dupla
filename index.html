@@ -555,6 +555,8 @@ function openCard(btn,kind,title,html,setup,end){if(!$('ca').hidden||K.busy)retu
  let l=null;if(btn){l=document.createElement('span');l.className='lb';l.innerHTML=btn.innerHTML;s.append(l)}
  // só superfície lisa é recortada; o conteúdo já está pintado em camadas próprias e apenas aparece
  const cf=$('cf'),b=btn?.getBoundingClientRect(),r=c.getBoundingClientRect(),hb=s.querySelector('h2').getBoundingClientRect(),lw=l?.offsetWidth,bs=btn&&getComputedStyle(btn),bc=bs?.backgroundColor,bt=bs?.color,bg=getComputedStyle($('cf')).backgroundColor,T=ms(620),A=[],an=(x,k,o)=>{const a=x.animate(k,{fill:'both',...o});a.pause();A.push(a);return a};an($('cb'),{opacity:[0,1]},{duration:ms(260),easing:'linear'});an($('cs'),{opacity:[0,1]},{duration:ms(220),delay:ms(440)});
+ // se o conteúdo cabe em repouso, a janela abre sem barra: ele entra deslizando, e isso criava uma barra temporária, solta da janela
+ if(s.scrollHeight<=s.clientHeight)s.style.overflowY='hidden';
  const inn=[$('cx'),...s.querySelectorAll('.pl [data-i],.ct>*:not(.pl)')];
  if(seeable(b)){const m=morph(b,r);
   an(c,{transform:[m.t,'translate(0px,0px)']},{duration:T,easing:CARD});an(cf,{clipPath:[m.c,`inset(0px 0px 0px 0px round ${m.R}px)`]},{duration:T,easing:CARD});if(bc!==bg)an(cf,{backgroundColor:[bc,bg]},{duration:ms(260)});
@@ -567,7 +569,7 @@ function openCard(btn,kind,title,html,setup,end){if(!$('ca').hidden||K.busy)retu
  inn.forEach((x,i)=>an(x,{opacity:[0,1],transform:['translateY(18px)','translateY(0px)']},{duration:ms(460),delay:ms(190+Math.min(i,5)*40),easing:CARD}));
  const pv=s.querySelector('#pv');if(pv)an(pv,{opacity:[0,1],transform:['translateY(26px) scale(.82)','none']},{duration:ms(620),delay:ms(210),easing:CARD});
  // dois quadros para o navegador pintar tudo antes do primeiro movimento
- requestAnimationFrame(()=>requestAnimationFrame(()=>{if(btn)btn.style.visibility='hidden';A.forEach(a=>a.play());Promise.all(A.map(a=>a.finished)).then(()=>{A.forEach(a=>a.cancel());if(K.busy!=='out'){K.busy=false;K.done?.();K.done=null}},()=>{})}));K.A=A;return true}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(btn)btn.style.visibility='hidden';A.forEach(a=>a.play());Promise.all(A.map(a=>a.finished)).then(()=>{A.forEach(a=>a.cancel());if(K.busy!=='out'){s.style.overflowY='';K.busy=false;K.done?.();K.done=null}},()=>{})}));K.A=A;return true}
 const CARD='cubic-bezier(.32,.72,0,1)';
 const morph=(b,r)=>{const R=innerWidth<600?26:24,v=Math.max(0,(r.height-b.height)/2),h=Math.max(0,(r.width-b.width)/2);return{R,t:`translate(${b.left+b.width/2-r.left-r.width/2}px,${b.top+b.height/2-r.top-r.height/2}px)`,c:`inset(${v}px ${h}px ${v}px ${h}px round ${Math.min(b.height/2,R)}px)`}};
 async function closeCard(drop){if($('ca').hidden||K.busy==='out')return;const meio=K.busy===true,c=$('cd'),s=$('sf'),cf=$('cf'),g=x=>getComputedStyle(x),de=meio?{t:g(c).transform,o:g(c).opacity,c:g(cf).clipPath,bg:g(cf).backgroundColor,cb:g($('cb')).opacity,cs:g($('cs')).opacity,f:[...s.children].map(x=>g(x).opacity)}:null,A=K.A||[];K.busy='out';K.done=null;
@@ -579,7 +581,7 @@ async function closeCard(drop){if($('ca').hidden||K.busy==='out')return;const me
  const o={duration:ms(460),easing:CARD,fill:'both'};let last;
  if(seeable(b)){const m=morph(b,r);A.push(last=c.animate({transform:[de?.t??'none',m.t]},o),cf.animate({clipPath:[de&&de.c!=='none'?de.c:`inset(0px 0px 0px 0px round ${m.R}px)`,m.c],backgroundColor:[de?.bg??getComputedStyle(cf).backgroundColor,getComputedStyle(n).backgroundColor]},o));if(rola)A.push(s.animate({clipPath:[de&&de.c!=='none'?de.c:`inset(0px 0px 0px 0px round ${m.R}px)`,m.c]},o))}
  else A.push(last=c.animate({transform:[de?.t??'none','translateY(24px) scale(.94)'],opacity:[de?.o??1,0]},{...o,duration:ms(260)}));
- await last.finished.catch(()=>{});if(K.btn)K.btn.style.visibility='';$('ca').hidden=true;A.forEach(a=>a.cancel());K.end?.();K.end=null;s.innerHTML='';K.busy=false;lock();idle();n?.focus({preventScroll:true})}
+ await last.finished.catch(()=>{});if(K.btn)K.btn.style.visibility='';$('ca').hidden=true;A.forEach(a=>a.cancel());K.end?.();K.end=null;s.innerHTML='';s.style.overflowY='';K.busy=false;lock();idle();n?.focus({preventScroll:true})}
 $('cb').onclick=()=>{if(!D||!(D.t||D.img||D.u))closeCard()};
 
 /* ---- retrospectiva: o que os títulos já vistos contam sobre os dois ----

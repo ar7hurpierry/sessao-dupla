@@ -613,7 +613,7 @@ const rumo=(btn,b,r)=>{const t=$('sf').querySelector('h2'),h=t.getBoundingClient
 const molde=btn=>{const b=getComputedStyle(btn),w=parseFloat(b.width),h=parseFloat(b.height);return{bg:b.backgroundColor,cor:b.color,css:`width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;color-scheme:${b.colorScheme};color:${b.color}`}};
 function letreiro(btn,css){const l=K.lt=document.createElement('span');l.className='lt';l.ariaHidden=true;l.innerHTML=btn.innerHTML;l.style.cssText=css;$('cd').append(l);return[...l.children]}
 // fim do fechamento: tudo volta ao repouso no mesmo quadro
-function repousa(){const s=$('sf'),ca=$('ca'),b=K.btn,sol=K.solto;if(b){b.style.visibility='';b.classList.remove('oco')}ca.hidden=true;ca.className='';ca.removeAttribute('style');for(const x of[...K.A,...K.C])x.cancel();K.A=[];K.C=[];K.lt?.remove();K.lt=null;K.end?.();K.end=K.out=null;s.innerHTML='';K.busy=K.solto=false;lock(sol&&!$('ov').hidden);idle()}
+function repousa(){const s=$('sf'),ca=$('ca'),b=K.btn,sol=K.solto;if(b){b.style.visibility='';b.classList.remove('oco')}ca.hidden=true;ca.className='';ca.removeAttribute('style');for(const x of[...K.A,...K.C])x.cancel();K.A=[];K.C=[];K.lt?.remove();K.lt=null;K.end?.();K.end=K.out=null;s.innerHTML='';s.style.overflowY='';K.busy=K.solto=false;lock(sol&&!$('ov').hidden);idle()}
 function rastro(a){const r=$('cd').getBoundingClientRect(),x=document.createElement('i');x.className='rs';x.style.cssText=`top:${r.top}px;left:${r.left}px;width:${r.width}px;height:${r.height}px;background:${a.bg};clip-path:${a.c||'none'}`;$('cd').before(x);x.animate({opacity:[a.o,0]},{duration:ms(200),easing:'ease-out',fill:'both'}).finished.catch(()=>{}).then(()=>x.remove())}
 function openCard(btn,kind,title,html,setup,end,out){if(!$('ca').hidden&&!K.solto||K.busy===true)return false;
  // ainda fechando: a mesma barra retoma de onde está; com outro botão, o que resta do cartão se dissolve ali mesmo
@@ -624,14 +624,16 @@ function openCard(btn,kind,title,html,setup,end,out){if(!$('ca').hidden&&!K.solt
  const rc=kind==='rc'&&btn;let l=null;if(btn&&!rc){l=document.createElement('span');l.className='lb';l.innerHTML=btn.innerHTML;s.append(l)}
  // só superfície lisa é recortada; o conteúdo já está pintado em camadas próprias e apenas aparece
  const cf=$('cf'),h=s.querySelector('h2'),b=btn?.getBoundingClientRect(),r=c.getBoundingClientRect(),hb=h.getBoundingClientRect(),lw=l?.offsetWidth,ve=seeable(b),m=ve&&morph(b,r),rm=rc&&ve&&rumo(btn,b,r),mo=btn&&molde(btn),bc=mo?.bg,bt=mo?.cor,bg=getComputedStyle(cf).backgroundColor,T=ms(620),A=K.A,C=K.C,an=(x,k,o,L=A)=>{const a=x.animate(k,{fill:'both',...o});a.pause();L.push(a);return a};an($('cb'),{opacity:[veu,1]},{duration:ms(260),easing:'linear'});an($('cs'),{opacity:[de?.cs??0,1]},{duration:ms(220),delay:ms(440)});
+ // se o conteúdo cabe em repouso, a janela abre sem barra: ele entra deslizando, e isso criava uma barra temporária, solta da janela
+ if(s.scrollHeight<=s.clientHeight)s.style.overflowY='hidden';
  const inn=[$('cx'),...s.querySelectorAll('.pl [data-i],.ct>*:not(.pl)')];
  if(ve){
   an(c,{transform:[de?.t??m.t,'translate(0px,0px)']},{duration:T,easing:CARD});an(cf,{clipPath:[de?.c??m.c,`inset(0px 0px 0px 0px round ${m.R}px)`]},{duration:T,easing:CARD});if(bc!==bg)an(cf,{backgroundColor:[de?.bg??bc,bg]},{duration:ms(260)});
   // a barra de rolagem cresce com a janela: o conteúdo recebe o mesmo recorte da superfície. No celular ela não ocupa lugar e não precisa
   if(s.offsetWidth>s.clientWidth)an(s,{clipPath:[de?.c??m.c,`inset(0px 0px 0px 0px round ${m.R}px)`]},{duration:T,easing:CARD});
-  if(rc){const[ic,tx,sm]=letreiro(btn,mo.css),[i,x,q]=de?.lt||[];an(tx,{transform:[x?.t??'none',rm.titulo]},{duration:T,easing:CARD});an(tx,[{color:x?.cor??bt},{color:x?.cor??bt,offset:.47},{color:rm.tinta,offset:.53},{color:rm.tinta}],{duration:ms(260)});an(tx,[{opacity:x?.o??1},{opacity:1,offset:.12},{opacity:1,offset:.5},{opacity:0,offset:.72},{opacity:0}],{duration:T});
+  if(rc){const[ic,tx,sm]=letreiro(btn,mo.css),[i,x,q]=de?.lt||[];an(tx,{transform:[x?.t??'none',rm.titulo]},{duration:T,easing:CARD});an(tx,[{color:x?.cor??bt},{color:x?.cor??bt,offset:.47},{color:rm.tinta,offset:.53},{color:rm.tinta}],{duration:ms(260)});an(tx,[{opacity:x?.o??1},{opacity:1,offset:.12},{opacity:1,offset:.999},{opacity:0}],{duration:T});
    for(const[e,p]of[[ic,i],[sm,q]]){an(e,{transform:[p?.t??'none',rm.junto]},{duration:T,easing:CARD});an(e,{opacity:[p?.o??1,0]},{duration:ms(110),easing:'ease-out'})}
-   an(h,[{opacity:0},{opacity:0,offset:.5},{opacity:1,offset:.72},{opacity:1}],{duration:T},C)}
+   an(h,[{opacity:0},{opacity:0,offset:.999},{opacity:1}],{duration:T},C)}
   else{l.style.color=bt;const ox=hb.left-r.left-(r.width-lw)/2,oy=hb.top-r.top+hb.height/2-r.height/2;
    an(l,{transform:['translate(-50%,-50%)',`translate(calc(-50% + ${ox}px),calc(-50% + ${oy}px))`]},{duration:T,easing:CARD},C).finished.catch(()=>{}).then(()=>l.remove());an(l,[{opacity:1},{opacity:1,offset:.35},{opacity:0,offset:.62},{opacity:0}],{duration:T},C);
    an(h,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.75},{opacity:1}],{duration:T},C)}}
@@ -639,7 +641,7 @@ function openCard(btn,kind,title,html,setup,end,out){if(!$('ca').hidden&&!K.solt
  const vista=de?.sf>.05;inn.forEach((x,i)=>an(x,{opacity:[vista?de.sf:0,1],transform:[vista?'translateY(0px)':'translateY(18px)','translateY(0px)']},{duration:ms(460),delay:ms(vista?0:190+Math.min(i,5)*40),easing:CARD},C));
  const pv=s.querySelector('#pv');if(pv)an(pv,{opacity:[0,1],transform:['translateY(26px) scale(.82)','none']},{duration:ms(620),delay:ms(210),easing:CARD},C);
  // dois quadros para o navegador pintar tudo antes do primeiro movimento; ao retomar já está tudo pintado
- const vai=()=>{if(K.v!==v)return;if(btn)btn.style.visibility='hidden';const T=[...A,...C];T.forEach(a=>a.play());Promise.all(T.map(a=>a.finished)).then(()=>{if(K.v!==v)return;T.forEach(a=>a.cancel());A.length=C.length=0;K.lt?.remove();K.lt=null;K.busy=false;K.done?.();K.done=null},()=>{})};
+ const vai=()=>{if(K.v!==v)return;if(btn)btn.style.visibility='hidden';const T=[...A,...C];T.forEach(a=>a.play());Promise.all(T.map(a=>a.finished)).then(()=>{if(K.v!==v)return;T.forEach(a=>a.cancel());s.style.overflowY='';A.length=C.length=0;K.lt?.remove();K.lt=null;K.busy=false;K.done?.();K.done=null},()=>{})};
  if(de)vai();else requestAnimationFrame(()=>requestAnimationFrame(vai));return true}
 async function closeCard(drop){if($('ca').hidden||K.busy==='out')return false;
  const meio=K.busy===true,de=meio?agora():null,v=++K.v,ca=$('ca'),c=$('cd'),s=$('sf'),cf=$('cf'),n=K.btn?.isConnected&&!drop?K.btn:null,rc=K.kind==='rc'&&!drop,A=K.A,zero='inset(0px 0px 0px 0px round ';K.busy='out';K.done=null;
