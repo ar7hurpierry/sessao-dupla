@@ -458,7 +458,9 @@ function draw(jump,aba){if(hold)return;
  place(L,jump,true);g.append(fr);const cena=still.matches?[]:nw.filter(([x,i])=>P.has(x)||i>=ONS[0]&&i<ONS[1]).map(e=>e[0]),passo=aba?Math.min(32,150/Math.max(1,cena.length-1)):32;for(const[x]of nw)if(!cena.includes(x))mexe(x.firstChild,null);cena.forEach((x,i)=>chega(x,P.get(x),i*passo+(aba&&vis?50:0)));
  clearTimeout(rt);RL=falta?L:null;if(falta)rt=setTimeout(resto,700)}
 let swept=false;
-const fill=(x,d)=>{if(x._d===d&&x._p===PV)return;const f=x.contains(document.activeElement);x._d=d;x._p=PV;x.firstChild.innerHTML=card(d);x._h=x.firstChild.firstChild;if(f)x.querySelector('[data-o]').focus()};
+const fill=(x,d)=>{if(x._d===d&&x._p===PV)return;x._d=d;x._p=PV;
+ // só refaz se algo que aparece no cartão mudou: sinopse, duração e data de conferência não aparecem
+ const h=card(d);if(x._t===h)return;x._t=h;const f=x.contains(document.activeElement);x.firstChild.innerHTML=h;x._h=x.firstChild.firstChild;if(f)x.querySelector('[data-o]').focus()};
 function make(d){let x=pool.get(d.id);if(x){pool.delete(d.id);SAI.delete(x);x.classList.remove('bye')}else{x=document.createElement('article');x.className='cd';x.dataset.id=d.id;x.innerHTML='<div class="in"></div>'}fill(x,d);return x}
 // lista grande: o que falta entra aos poucos com a página parada, ou na hora em que a pessoa rola até lá
 let rt,RL=null;const monta=(a,b,max=1e9)=>{let n=0,i=Math.max(0,a),k=i-1;while(k>=0&&!els.has(RL[k].id))k--;let ant=k<0?null:els.get(RL[k].id);for(;i<Math.min(b,RL.length)&&max;i++){const d=RL[i];let x=els.get(d.id);if(!x){x=make(d);els.set(d.id,x);mexe(x.firstChild,null);pousa(x,i);if(!x.isConnected)ant?ant.after(x):$('grid').prepend(x);max--;n++}ant=x}return n};

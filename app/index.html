@@ -506,7 +506,9 @@ function paraVoces(fora,aba){const b=$('pvc'),indo=b.classList.contains('bye');i
  if(fora){b.classList.add('bye');b.style.cssText=`top:${aba.p.t}px;left:${aba.p.l}px;width:${aba.p.w}px`;const de=p||ENT[1];mexe(b,[b.animate([de,{opacity:0,transform:'scale(.98)'}],{duration:Math.max(90,190*de.opacity),easing:SAIDA,fill:'both'})],()=>{b.hidden=true;limpa()})}
  else{limpa();b.hidden=false;mexe(b,[b.animate([p||{opacity:0,transform:'translateY(14px) scale(.98)'},ENT[1]],{duration:p?500-220*p.opacity:500,delay:p?0:50,easing:OUT,fill:'backwards'})])}}
 let swept=false;
-const fill=(x,d)=>{if(x._d===d&&x._p===PV)return;const f=x.contains(document.activeElement);x._d=d;x._p=PV;x.firstChild.innerHTML=card(d);x._h=x.firstChild.firstChild;if(f)x.querySelector('[data-o]').focus()};
+const fill=(x,d)=>{if(x._d===d&&x._p===PV)return;x._d=d;x._p=PV;
+ // só refaz se algo que aparece no cartão mudou: sinopse, duração e data de conferência não aparecem
+ const h=card(d);if(x._t===h)return;x._t=h;const f=x.contains(document.activeElement);x.firstChild.innerHTML=h;x._h=x.firstChild.firstChild;if(f)x.querySelector('[data-o]').focus()};
 function make(d){let x=pool.get(d.id);if(x){pool.delete(d.id);SAI.delete(x);x.classList.remove('bye')}else{x=document.createElement('article');x.className='cd';x.dataset.id=d.id;x.innerHTML='<div class="in"></div>'}fill(x,d);return x}
 // lista grande: o que falta entra aos poucos com a página parada, ou na hora em que a pessoa rola até lá
 let rt,RL=null;const monta=(a,b,max=1e9)=>{let n=0,i=Math.max(0,a),k=i-1;while(k>=0&&!els.has(RL[k].id))k--;let ant=k<0?null:els.get(RL[k].id);for(;i<Math.min(b,RL.length)&&max;i++){const d=RL[i];let x=els.get(d.id);if(!x){x=make(d);els.set(d.id,x);mexe(x.firstChild,null);pousa(x,i);if(!x.isConnected)ant?ant.after(x):$('grid').prepend(x);max--;n++}ant=x}return n};
