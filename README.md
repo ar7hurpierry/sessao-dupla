@@ -56,6 +56,7 @@ A pasta [`app`](app/) é a versão de uso real, que qualquer casal pode usar. É
 - **Para vocês.** Recomendação híbrida para o casal, descrita abaixo.
 - **Filtros** por tipo, gênero, nota, streaming e por quem adicionou.
 - **Retrospectiva.** Página com o tempo que os dois passaram assistindo, a média de cada um por gênero, a sintonia das notas, a composição da lista e os destaques, por período e nas cores de cada perfil. Os gráficos são SVG e CSS, sem biblioteca. A duração vem do TMDB e fica guardada no título; nas séries, é a soma dos episódios já lançados.
+- **Sinopse.** Vem do TMDB ao escolher o título e pode ser editada. Os títulos antigos são preenchidos sozinhos, uma busca por título, uma vez só; no painel aparecem quatro linhas, com "Ler mais".
 
 O esquema do banco está em [`app/schema.sql`](app/schema.sql).
 
